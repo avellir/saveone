@@ -1,0 +1,45 @@
+# Save One — All SNG Hits (1990–2026)
+
+A faithful **Save One: Music** web game tailored for iconic CIS / SNG hits (Russian, Ukrainian, Belarusian, Kazakh, Moldovan, and post-Soviet classics) spanning **1990 to 2026** (37 years × 10 hits = **370 songs**).
+
+Built with **Next.js (App Router) + TypeScript + Vanilla CSS** for effortless 1-click deployment on **Vercel**.
+
+## Features
+- **All SNG Hits (1990–2026)**: 370 curated tracks with RU / UA / EN interface toggle.
+- **Sequential Audition & Fast Mode**: Cards reveal 1-by-1 with 20-second chorus previews (click to skip, hold click to skip silently, `Space` to pause/resume) or reveal all 10 cards immediately in **Fast Mode**.
+- **Post-Pick Global Rankings**: Instant community percentage breakdown with `YOUR PICK` badge, #1 track highlight, and `3 → 2 → 1` intermission.
+- **Deathmatch ("Last One Standing")**: Head-to-head 1v1 knockout tournament built from your saved yearly picks, with match history and global leaderboard.
+- **Shareable JPEG Posters**: Client-side Canvas generator (`Save My Results`) for both your yearly picks grid and your Deathmatch winner.
+- **Self-Hosted 20-Second Chorus Clips**: Serves `public/media/clips/<songId>.mp3` and `public/media/covers/<songId>.webp` (or any CDN via `NEXT_PUBLIC_MEDIA_BASE_URL`), with graceful bespoke vinyl covers and Web Audio synth preview fallbacks for tracks without files yet.
+
+## Local Development
+```bash
+npm install
+npm run dev
+```
+Open [http://localhost:3000](http://localhost:3000).
+
+## Adding Your Self-Hosted 20-Second Chorus Clips & Covers
+
+1. Check song IDs and suggested chorus start timestamps:
+   ```bash
+   npm run media:status -- --list
+   ```
+2. Trim any raw song into a loudness-normalized **20-second 96 kbps MP3** (`-14 LUFS`, smooth fade-in/out, ~240 KB per clip) and convert cover art to **500×500 WebP** (requires `ffmpeg`):
+   ```bash
+   npm run media:clip -- --id 1990-kino-kukushka --audio ./raw/kukushka.mp3 --start 52 --cover ./raw/kino.jpg
+   ```
+   Or batch-process entire folders (`media-raw/clips/<songId>.mp3` and `media-raw/covers/<songId>.jpg`):
+   ```bash
+   npm run media:clip -- --batch
+   ```
+3. Files are written to:
+   - `public/media/clips/<songId>.mp3`
+   - `public/media/covers/<songId>.webp`
+
+> **Vercel Size Tip**: 370 clips at 96 kbps (~240 KB each ≈ 88 MB) + 370 WebP covers (~25 KB each ≈ 9 MB) can live directly in `public/media/` or be uploaded to **Cloudflare R2 / Vercel Blob** — just set `NEXT_PUBLIC_MEDIA_BASE_URL=https://your-bucket-url` in Vercel Environment Variables.
+
+## Deploy to Vercel (Easiest Setup)
+1. Push this repo to GitHub (`avellir/saveone`).
+2. Import the repository at [vercel.com/new](https://vercel.com/new) and click **Deploy** (zero build configuration required).
+3. *(Optional, for persistent Global Rankings across all players)*: In your Vercel project → **Storage** → connect **Upstash Redis** (free tier). It automatically injects `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`, which `src/lib/store.ts` detects automatically.
