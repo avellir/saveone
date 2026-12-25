@@ -7,6 +7,7 @@ import { audioEngine, type AudioStateSnapshot } from "@/lib/audioEngine";
 import type { Copy } from "@/lib/i18n";
 import { resolveYearMediaClient } from "@/lib/mediaResolver";
 import type { Song, SongVoteStat } from "@/types/game";
+import { SeekBar } from "./SeekBar";
 import { SongCover } from "./SongCover";
 
 const REVEAL_PREVIEW_SEC = 10;
@@ -71,7 +72,7 @@ export function YearRound({
     };
   }, []);
 
-  // Sequential audition reveal loop (10-second smooth preview per song)
+  // Sequential audition reveal loop (10-second hook preview per song)
   useEffect(() => {
     if (phase !== "revealing" || songs.length === 0) return;
 
@@ -86,6 +87,7 @@ export function YearRound({
 
     void audioEngine.play(song.id, {
       maxDurationSec: REVEAL_PREVIEW_SEC,
+      skipDeezerIntro: true,
       demoDurationMs: 3600,
       onEnded: () => {
         if (currentIndex + 1 < songs.length) {
@@ -303,7 +305,7 @@ export function YearRound({
                   {isPlaying ? <Pause size={15} /> : <Play size={15} />}
                 </span>
 
-                {isCurrentAudio && (
+                {isCurrentAudio && phase === "revealing" && (
                   <span className="cover-progress-bar" aria-hidden="true">
                     <span
                       className="cover-progress-fill"
@@ -312,6 +314,13 @@ export function YearRound({
                   </span>
                 )}
               </button>
+
+              {isCurrentAudio && phase !== "revealing" && (
+                <SeekBar
+                  progress={audioState.progress}
+                  label={`Seek ${song.title}`}
+                />
+              )}
 
               <div className="song-meta">
                 <h2 className="song-title" title={song.title}>

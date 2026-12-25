@@ -16,7 +16,9 @@ export interface AudioStateSnapshot {
 type Listener = (snapshot: AudioStateSnapshot) => void;
 type EndCallback = (songId: string) => void;
 
+const FADE_IN_SEC = 0.35;
 const FADE_OUT_SEC = 0.65;
+const DEEZER_INTRO_SKIP_SEC = 14;
 
 function hashString(input: string): number {
   let h = 2166136261;
@@ -29,9 +31,10 @@ function hashString(input: string): number {
 
 /**
  * Singleton audio controller playing:
- * 1) Self-hosted 20-second MP3 clips (/media/clips/<id>.mp3 or CDN)
- * 2) Hybrid Deezer / iTunes official previews (smoothly capped at 20s)
- * 3) Graceful Web Audio synth preview fallback if no audio is available
+ * 1) Self-hosted local clips (/media/clips/<id>.mp3)
+ * 2) Pre-resolved & live iTunes official hook previews
+ * 3) Deezer fallback previews (with smart 14s intro-skip during 10s reveal)
+ * 4) Graceful Web Audio synth fallback if no audio is available
  */
 class SaveOneAudioEngine {
   private audio: HTMLAudioElement | null = null;
@@ -45,6 +48,11 @@ class SaveOneAudioEngine {
   private progress = 0;
   private isDemoFallback = false;
   private source: MediaSource | "synth" = "none";
+
+  // Active playback window (supports Deezer 14s..24s reveal window & full-track seek)
+  private windowStartSec = 0;
+  private windowDurationSec = 30;
+  private capWindowEnd = false;
 
   private listeners = new Set<Listener>();
   private onEndedCb: EndCallback | null = null;
@@ -96,12 +104,18 @@ class SaveOneAudioEngine {
   }
 
   private applyVolume(multiplier = 1): void {
-    const effective = this.muted ? 0 : Math.max(0, Math.min(1, this.volume * multiplier));
+    const effective = this.muted
+      ? 0
+      : Math.max(0, Math.min(1, this.volume * multiplier));
     if (this.audio) {
       this.audio.volume = effective;
     }
     if (this.synthGain && this.audioCtx) {
-      this.synthGain.gain.setTargetAtTime(effective * 0.22, this.audioCtx.currentTime, 0.03);
+      this.synthGain.gain.setTargetAtTime(
+        effective * 0.22,
+        this.audioCtx.currentTime,
+        0.03
+      );
     }
   }
 
@@ -125,11 +139,46 @@ class SaveOneAudioEngine {
     }
   }
 
+  /**
+   * Jump to a fraction (0..1) of the currently playing song.
+   */
+  seek(fraction: number): void {
+    if (!this.currentSongId) return;
+    const clamped = Math.max(0, Math.min(0.99, fraction));
+
+    if (this.audio) {
+      const rawDur =
+        Number.isFinite(this.audio.duration) && this.audio.duration > 0
+          ? this.audio.duration
+          : this.windowStartSec + this.windowDurationSec;
+      const effectiveDur = this.capWindowEnd
+        ? Math.min(this.windowDurationSec, Math.max(1, rawDur - this.windowStartSec))
+        : rawDur;
+      const targetTime = this.windowStartSec + clamped * effectiveDur;
+      try {
+        this.audio.currentTime = Math.min(rawDur - 0.1, Math.max(0, targetTime));
+      } catch {
+        // Ignore if media isn't seekable yet
+      }
+      this.progress = clamped;
+      this.emit();
+      return;
+    }
+
+    if (this.isDemoFallback) {
+      this.synthElapsedMs = clamped * this.synthDurationMs;
+      this.synthStartTime = performance.now();
+      this.progress = clamped;
+      this.emit();
+    }
+  }
+
   async play(
     songId: string,
     options?: {
       onEnded?: EndCallback;
       maxDurationSec?: number | null;
+      skipDeezerIntro?: boolean;
       demoDurationMs?: number;
     }
   ): Promise<void> {
@@ -138,6 +187,8 @@ class SaveOneAudioEngine {
     this.stopInternal(false);
     const token = ++this.playToken;
     const maxDurationSec = options?.maxDurationSec ?? null;
+    const skipDeezerIntro = options?.skipDeezerIntro ?? false;
+
     this.currentSongId = songId;
     this.isPaused = false;
     this.progress = 0;
@@ -145,6 +196,9 @@ class SaveOneAudioEngine {
     this.synthDurationMs = options?.demoDurationMs ?? 6500;
     this.isDemoFallback = false;
     this.source = "none";
+    this.windowStartSec = 0;
+    this.windowDurationSec = maxDurationSec ?? 30;
+    this.capWindowEnd = maxDurationSec !== null;
     this.emit();
 
     const hasCustomMediaBase = Boolean(process.env.NEXT_PUBLIC_MEDIA_BASE_URL?.trim());
@@ -175,9 +229,46 @@ class SaveOneAudioEngine {
       this.preloaded.delete(songId);
     }
 
+    const shouldSkipIntro = skipDeezerIntro && previewSource === "deezer";
+    let introApplied = false;
+
+    const applyStartOffsetIfNeeded = () => {
+      if (introApplied || !shouldSkipIntro) return;
+      const rawDur = audio.duration;
+      if (Number.isFinite(rawDur) && rawDur > 0) {
+        const cap = maxDurationSec ?? 10;
+        const offset =
+          rawDur > cap + 5
+            ? Math.min(DEEZER_INTRO_SKIP_SEC, Math.max(0, rawDur - cap - 0.5))
+            : 0;
+        this.windowStartSec = offset;
+        this.windowDurationSec = cap;
+        introApplied = true;
+        if (offset > 0) {
+          try {
+            audio.currentTime = offset;
+          } catch {
+            // Will retry on canplay if needed
+            introApplied = false;
+          }
+        }
+      }
+    };
+
     audio.currentTime = 0;
     audio.volume = this.muted ? 0 : this.volume * 0.15;
     this.audio = audio;
+
+    if (shouldSkipIntro) {
+      if (audio.readyState >= 1) {
+        applyStartOffsetIfNeeded();
+      } else {
+        audio.onloadedmetadata = () => {
+          if (this.playToken !== token) return;
+          applyStartOffsetIfNeeded();
+        };
+      }
+    }
 
     const finishTrack = () => {
       if (this.playToken !== token) return;
@@ -193,34 +284,42 @@ class SaveOneAudioEngine {
       cb?.(songId);
     };
 
-    const fadeInSec = 0.35;
-
     audio.ontimeupdate = () => {
       if (this.playToken !== token || !this.audio) return;
+      if (shouldSkipIntro && !introApplied) {
+        applyStartOffsetIfNeeded();
+      }
+
       const rawDur =
         Number.isFinite(audio.duration) && audio.duration > 0
           ? audio.duration
-          : maxDurationSec ?? 30;
-      const effectiveDur =
-        maxDurationSec !== null ? Math.min(rawDur, maxDurationSec) : rawDur;
-      const t = audio.currentTime;
+          : this.windowStartSec + (maxDurationSec ?? 30);
 
-      if (maxDurationSec !== null && t >= effectiveDur) {
+      const startSec = this.windowStartSec;
+      const effectiveDur =
+        maxDurationSec !== null
+          ? Math.min(maxDurationSec, Math.max(1, rawDur - startSec))
+          : rawDur;
+      this.windowDurationSec = effectiveDur;
+
+      const elapsedInWindow = Math.max(0, audio.currentTime - startSec);
+
+      if (maxDurationSec !== null && elapsedInWindow >= effectiveDur) {
         finishTrack();
         return;
       }
 
-      // Smooth fade-in at start and fade-out at end
-      const remaining = effectiveDur - t;
-      if (t < fadeInSec) {
-        this.applyVolume(Math.max(0.15, t / fadeInSec));
+      // Smooth fade-in at window start and fade-out at window end
+      const remaining = effectiveDur - elapsedInWindow;
+      if (elapsedInWindow < FADE_IN_SEC) {
+        this.applyVolume(Math.max(0.15, elapsedInWindow / FADE_IN_SEC));
       } else if (remaining < FADE_OUT_SEC) {
         this.applyVolume(Math.max(0.05, remaining / FADE_OUT_SEC));
       } else {
         this.applyVolume(1);
       }
 
-      this.progress = Math.min(1, t / effectiveDur);
+      this.progress = Math.min(1, elapsedInWindow / effectiveDur);
       this.emit();
     };
 
@@ -237,6 +336,9 @@ class SaveOneAudioEngine {
 
     try {
       await audio.play();
+      if (this.playToken === token && shouldSkipIntro && !introApplied) {
+        applyStartOffsetIfNeeded();
+      }
     } catch {
       if (this.playToken !== token) return;
       if (audio.error || audio.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
@@ -252,7 +354,11 @@ class SaveOneAudioEngine {
 
   toggle(
     songId: string,
-    options?: { onEnded?: EndCallback; maxDurationSec?: number | null }
+    options?: {
+      onEnded?: EndCallback;
+      maxDurationSec?: number | null;
+      skipDeezerIntro?: boolean;
+    }
   ): void {
     if (this.currentSongId === songId) {
       if (this.isPaused) {
@@ -309,6 +415,7 @@ class SaveOneAudioEngine {
     this.playToken++;
     this.onEndedCb = null;
     if (this.audio) {
+      this.audio.onloadedmetadata = null;
       this.audio.ontimeupdate = null;
       this.audio.onended = null;
       this.audio.onerror = null;
@@ -321,6 +428,9 @@ class SaveOneAudioEngine {
     this.progress = 0;
     this.isDemoFallback = false;
     this.source = "none";
+    this.windowStartSec = 0;
+    this.windowDurationSec = 30;
+    this.capWindowEnd = false;
     if (emitEvent) {
       this.emit();
     }

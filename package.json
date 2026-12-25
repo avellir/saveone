@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "media:status": "node scripts/media-status.mjs",
-    "media:clip": "node scripts/process-media.mjs"
+    "media:clip": "node scripts/process-media.mjs",
+    "media:prefetch-itunes": "node scripts/prefetch-itunes.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.96.0",

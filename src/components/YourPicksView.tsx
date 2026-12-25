@@ -8,6 +8,7 @@ import type { Copy } from "@/lib/i18n";
 import { resolveSongsBatchClient } from "@/lib/mediaResolver";
 import { exportPicksPoster } from "@/lib/posterGenerator";
 import type { Song, UserPicks } from "@/types/game";
+import { SeekBar } from "./SeekBar";
 import { SongCover } from "./SongCover";
 
 interface YourPicksViewProps {
@@ -110,6 +111,7 @@ export function YourPicksView({
         {savedEntries.map(({ year, song }) => {
           const isPlaying =
             audioState.playingSongId === song.id && !audioState.isPaused;
+          const isCurrent = audioState.playingSongId === song.id;
           return (
             <article key={year} className="pick-card">
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
@@ -134,6 +136,12 @@ export function YourPicksView({
                   {isPlaying ? <Pause size={15} /> : <Play size={15} />}
                 </span>
               </button>
+              {isCurrent && (
+                <SeekBar
+                  progress={audioState.progress}
+                  label={`Seek ${song.title}`}
+                />
+              )}
               <div className="song-meta" style={{ padding: "4px 2px 2px", minHeight: 42 }}>
                 <h3 className="song-title">{song.title}</h3>
                 <p className="song-artist">{song.artist}</p>

@@ -12,6 +12,7 @@ import type {
   DeathmatchState,
   Song,
 } from "@/types/game";
+import { SeekBar } from "./SeekBar";
 import { SongCover } from "./SongCover";
 
 interface DeathmatchViewProps {
@@ -270,15 +271,13 @@ export function DeathmatchView({
                     <span className="cover-play-badge" aria-hidden="true">
                       {isPlaying ? <Pause size={16} /> : <Play size={16} />}
                     </span>
-                    {isCurrent && (
-                      <span className="cover-progress-bar" aria-hidden="true">
-                        <span
-                          className="cover-progress-fill"
-                          style={{ width: `${Math.round(audioState.progress * 100)}%` }}
-                        />
-                      </span>
-                    )}
                   </button>
+                  {isCurrent && (
+                    <SeekBar
+                      progress={audioState.progress}
+                      label={`Seek ${song.title}`}
+                    />
+                  )}
                   <div>
                     <h2 className="song-title" style={{ fontSize: "1.15rem" }}>
                       {song.title}

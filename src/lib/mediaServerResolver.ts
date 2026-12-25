@@ -1,7 +1,16 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { getMediaBaseUrl, getSongById } from "@/data/catalog";
+import preResolvedRaw from "@/data/preResolvedMedia.json";
 import type { Song } from "@/types/game";
+
+interface PreResolvedEntry {
+  coverUrl: string | null;
+  previewUrl: string | null;
+  source?: "itunes" | "deezer";
+}
+
+const PRE_RESOLVED = preResolvedRaw as Record<string, PreResolvedEntry>;
 
 export type MediaSource = "local" | "deezer" | "itunes" | "none";
 
@@ -305,7 +314,7 @@ function checkLocalMedia(songId: string): {
 async function resolveSongInternal(song: Song): Promise<ResolvedSongMedia> {
   const { localCoverUrl, localClipUrl } = checkLocalMedia(song.id);
 
-  // If both self-hosted cover and clip already exist locally, return immediately
+  // 1. Self-hosted local files always win
   if (localCoverUrl && localClipUrl) {
     return {
       songId: song.id,
@@ -317,48 +326,64 @@ async function resolveSongInternal(song: Song): Promise<ResolvedSongMedia> {
     };
   }
 
-  // Hybrid lookup: Deezer first (fast, MP3 previews, high rate limit), then iTunes fallback / gap-filler
-  const deezer = await searchDeezer(song);
+  // 2. Permanent pre-resolved iTunes hook preview + cover manifest (0ms, zero rate limits)
+  const manifestHit = PRE_RESOLVED[song.id];
+  if (manifestHit?.previewUrl && (localCoverUrl || manifestHit.coverUrl)) {
+    return {
+      songId: song.id,
+      coverUrl: localCoverUrl ?? manifestHit.coverUrl,
+      previewUrl: localClipUrl ?? manifestHit.previewUrl,
+      coverSource: localCoverUrl ? "local" : (manifestHit.source ?? "itunes"),
+      previewSource: localClipUrl ? "local" : (manifestHit.source ?? "itunes"),
+      resolvedAt: Date.now(),
+    };
+  }
+
+  // 3. Live hybrid lookup: prefer iTunes (hook/chorus previews), fall back to Deezer (intro-skipped client-side)
   let itunes: { coverUrl: string | null; previewUrl: string | null; score: number } | null = null;
-
-  const needPreviewFromItunes = !localClipUrl && (!deezer?.previewUrl || deezer.score < 62);
-  const needCoverFromItunes = !localCoverUrl && (!deezer?.coverUrl || deezer.score < 62);
-
-  if (needPreviewFromItunes || needCoverFromItunes) {
+  if (!manifestHit?.previewUrl) {
     itunes = await searchItunes(song);
   }
 
-  // Pick best preview
-  let previewUrl: string | null = localClipUrl;
-  let previewSource: MediaSource = localClipUrl ? "local" : "none";
+  let deezer: { coverUrl: string | null; previewUrl: string | null; score: number } | null = null;
+  const needPreviewFromDeezer = !localClipUrl && !manifestHit?.previewUrl && !itunes?.previewUrl;
+  const needCoverFromDeezer = !localCoverUrl && !manifestHit?.coverUrl && !itunes?.coverUrl;
+
+  if (needPreviewFromDeezer || needCoverFromDeezer) {
+    deezer = await searchDeezer(song);
+  }
+
+  let previewUrl: string | null = localClipUrl ?? manifestHit?.previewUrl ?? null;
+  let previewSource: MediaSource = localClipUrl
+    ? "local"
+    : manifestHit?.previewUrl
+      ? (manifestHit.source ?? "itunes")
+      : "none";
 
   if (!previewUrl) {
-    if (itunes?.previewUrl && (!deezer?.previewUrl || itunes.score > deezer.score + 6)) {
+    if (itunes?.previewUrl) {
       previewUrl = itunes.previewUrl;
       previewSource = "itunes";
     } else if (deezer?.previewUrl) {
       previewUrl = deezer.previewUrl;
       previewSource = "deezer";
-    } else if (itunes?.previewUrl) {
-      previewUrl = itunes.previewUrl;
-      previewSource = "itunes";
     }
   }
 
-  // Pick best cover (iTunes 600x600 is super crisp; prefer higher score)
-  let coverUrl: string | null = localCoverUrl;
-  let coverSource: MediaSource = localCoverUrl ? "local" : "none";
+  let coverUrl: string | null = localCoverUrl ?? manifestHit?.coverUrl ?? null;
+  let coverSource: MediaSource = localCoverUrl
+    ? "local"
+    : manifestHit?.coverUrl
+      ? (manifestHit.source ?? "itunes")
+      : "none";
 
   if (!coverUrl) {
-    if (itunes?.coverUrl && (!deezer?.coverUrl || itunes.score >= deezer.score)) {
+    if (itunes?.coverUrl) {
       coverUrl = itunes.coverUrl;
       coverSource = "itunes";
     } else if (deezer?.coverUrl) {
       coverUrl = deezer.coverUrl;
       coverSource = "deezer";
-    } else if (itunes?.coverUrl) {
-      coverUrl = itunes.coverUrl;
-      coverSource = "itunes";
     }
   }
 
