@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { getSongCoverUrl } from "@/data/catalog";
+import { useResolvedSongMedia } from "@/lib/mediaResolver";
 import type { Song } from "@/types/game";
 
 const DECADE_PALETTES: Record<number, [string, string][]> = {
@@ -51,18 +52,24 @@ interface SongCoverProps {
 }
 
 export function SongCover({ song, className }: SongCoverProps) {
-  const [imgFailed, setImgFailed] = useState(false);
+  const resolved = useResolvedSongMedia(song.id);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const [c1, c2] = getSleeveGradient(song);
 
-  if (!imgFailed) {
+  const hasCustomMediaBase = Boolean(process.env.NEXT_PUBLIC_MEDIA_BASE_URL?.trim());
+  const imgSrc =
+    resolved?.coverUrl ??
+    (hasCustomMediaBase ? getSongCoverUrl(song.id) : null);
+
+  if (imgSrc && failedSrc !== imgSrc) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
-        src={getSongCoverUrl(song.id)}
+        src={imgSrc}
         alt={`${song.title} — ${song.artist}`}
         className={className ? `cover-img ${className}` : "cover-img"}
         loading="lazy"
-        onError={() => setImgFailed(true)}
+        onError={() => setFailedSrc(imgSrc)}
       />
     );
   }

@@ -1,5 +1,6 @@
 import { END_YEAR, START_YEAR, getSongById, getSongCoverUrl } from "@/data/catalog";
 import { getSleeveGradient } from "@/components/SongCover";
+import { getCachedSongMedia, resolveSongMediaClient } from "@/lib/mediaResolver";
 import type { DeathmatchMatchRecord, Song, UserPicks } from "@/types/game";
 
 function loadImage(src: string): Promise<HTMLImageElement | null> {
@@ -30,6 +31,16 @@ function drawTruncatedText(
   ctx.fillText(`${trimmed}…`, x, y);
 }
 
+async function resolveCanvasCoverUrl(songId: string): Promise<string | null> {
+  const media = getCachedSongMedia(songId) ?? (await resolveSongMediaClient(songId));
+  const raw = media?.coverUrl ?? (process.env.NEXT_PUBLIC_MEDIA_BASE_URL?.trim() ? getSongCoverUrl(songId) : null);
+  if (!raw) return null;
+  if (raw.startsWith("https://")) {
+    return `/api/cover-proxy?url=${encodeURIComponent(raw)}`;
+  }
+  return raw;
+}
+
 async function drawCoverTile(
   ctx: CanvasRenderingContext2D,
   song: Song,
@@ -37,7 +48,8 @@ async function drawCoverTile(
   y: number,
   size: number
 ): Promise<void> {
-  const img = await loadImage(getSongCoverUrl(song.id));
+  const safeUrl = await resolveCanvasCoverUrl(song.id);
+  const img = safeUrl ? await loadImage(safeUrl) : null;
   ctx.save();
   ctx.beginPath();
   ctx.roundRect(x, y, size, size, 10);

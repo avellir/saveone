@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Download, Flame, Pause, Play, Trophy } from "lucide-react";
 import { YEARS, getSongById } from "@/data/catalog";
 import { audioEngine, type AudioStateSnapshot } from "@/lib/audioEngine";
 import type { Copy } from "@/lib/i18n";
+import { resolveSongsBatchClient } from "@/lib/mediaResolver";
 import { exportPicksPoster } from "@/lib/posterGenerator";
 import type { Song, UserPicks } from "@/types/game";
 import { SongCover } from "./SongCover";
@@ -28,11 +29,21 @@ export function YourPicksView({
 }: YourPicksViewProps) {
   const [exporting, setExporting] = useState(false);
 
-  const savedEntries = YEARS.map((year) => {
-    const id = picks[year];
-    const song = id ? getSongById(id) : undefined;
-    return song ? { year, song } : null;
-  }).filter((item): item is { year: number; song: Song } => item !== null);
+  const savedEntries = useMemo(
+    () =>
+      YEARS.map((year) => {
+        const id = picks[year];
+        const song = id ? getSongById(id) : undefined;
+        return song ? { year, song } : null;
+      }).filter((item): item is { year: number; song: Song } => item !== null),
+    [picks]
+  );
+
+  useEffect(() => {
+    if (savedEntries.length > 0) {
+      void resolveSongsBatchClient(savedEntries.map((e) => e.song.id));
+    }
+  }, [savedEntries]);
 
   const canDeathmatch = savedEntries.length >= 2;
 

@@ -10,7 +10,10 @@ Built with **Next.js (App Router) + TypeScript + Vanilla CSS** for effortless 1-
 - **Post-Pick Global Rankings**: Instant community percentage breakdown with `YOUR PICK` badge, #1 track highlight, and `3 → 2 → 1` intermission.
 - **Deathmatch ("Last One Standing")**: Head-to-head 1v1 knockout tournament built from your saved yearly picks, with match history and global leaderboard.
 - **Shareable JPEG Posters**: Client-side Canvas generator (`Save My Results`) for both your yearly picks grid and your Deathmatch winner.
-- **Self-Hosted 20-Second Chorus Clips**: Serves `public/media/clips/<songId>.mp3` and `public/media/covers/<songId>.webp` (or any CDN via `NEXT_PUBLIC_MEDIA_BASE_URL`), with graceful bespoke vinyl covers and Web Audio synth preview fallbacks for tracks without files yet.
+- **Hybrid Self-Hosted + Deezer + iTunes Media Resolver**:
+  - Automatically checks `public/media/clips/<songId>.mp3` and `public/media/covers/<songId>.webp` (or `NEXT_PUBLIC_MEDIA_BASE_URL`) first so your custom 20-second chorus clips always take priority.
+  - For any song without local files, `/api/media` automatically resolves official album covers and audio previews via **Deezer** and **iTunes (`UA` / `KZ` storefronts)** with Cyrillic-to-Latin fuzzy matching, 1-hour Vercel edge caching, smooth 20-second preview capping, and a CORS-safe `/api/cover-proxy` for JPEG poster exports.
+  - Gracefully falls back to bespoke vinyl-sleeve covers and Web Audio synth previews for any rare track missing from public catalogs.
 
 ## Local Development
 ```bash

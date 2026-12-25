@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import { getSongById } from "@/data/catalog";
 import { audioEngine, type AudioStateSnapshot } from "@/lib/audioEngine";
 import type { Copy } from "@/lib/i18n";
+import { resolveSongsBatchClient } from "@/lib/mediaResolver";
 import type { RankingsPayload, UserPicks } from "@/types/game";
 import { SongCover } from "./SongCover";
 
@@ -22,6 +23,14 @@ export function GlobalRankingsView({
   audioState,
 }: GlobalRankingsViewProps) {
   const [expandedYears, setExpandedYears] = useState<Record<number, boolean>>({});
+
+  useEffect(() => {
+    if (!rankings) return;
+    const decadeIds = rankings.decades.map((d) => d.songId).filter(Boolean);
+    if (decadeIds.length > 0) {
+      void resolveSongsBatchClient(decadeIds);
+    }
+  }, [rankings]);
 
   if (!rankings) {
     return (

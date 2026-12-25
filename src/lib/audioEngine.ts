@@ -1,16 +1,23 @@
 import { getSongClipUrl } from "@/data/catalog";
+import {
+  getCachedSongMedia,
+  resolveSongMediaClient,
+} from "@/lib/mediaResolver";
+import type { MediaSource } from "@/lib/mediaServerResolver";
 
 export interface AudioStateSnapshot {
   playingSongId: string | null;
   isPaused: boolean;
   progress: number; // 0..1
   isDemoFallback: boolean;
+  source: MediaSource | "synth";
 }
 
 type Listener = (snapshot: AudioStateSnapshot) => void;
 type EndCallback = (songId: string) => void;
 
-const CLIP_DURATION_SEC = 20;
+const MAX_CLIP_DURATION_SEC = 20;
+const FADE_OUT_SEC = 0.65;
 
 function hashString(input: string): number {
   let h = 2166136261;
@@ -22,15 +29,15 @@ function hashString(input: string): number {
 }
 
 /**
- * Singleton audio controller that plays self-hosted 20-second MP3 chorus clips
- * from `/media/clips/<songId>.mp3` (or NEXT_PUBLIC_MEDIA_BASE_URL) and falls
- * back gracefully to a unique Web Audio musical synth preview whenever a clip
- * file has not been uploaded yet.
+ * Singleton audio controller playing:
+ * 1) Self-hosted 20-second MP3 clips (/media/clips/<id>.mp3 or CDN)
+ * 2) Hybrid Deezer / iTunes official previews (smoothly capped at 20s)
+ * 3) Graceful Web Audio synth preview fallback if no audio is available
  */
 class SaveOneAudioEngine {
   private audio: HTMLAudioElement | null = null;
   private preloaded = new Map<string, HTMLAudioElement>();
-  private missingClips = new Set<string>();
+  private failedUrls = new Set<string>();
   private volume = 0.625;
   private muted = false;
 
@@ -38,6 +45,7 @@ class SaveOneAudioEngine {
   private isPaused = false;
   private progress = 0;
   private isDemoFallback = false;
+  private source: MediaSource | "synth" = "none";
 
   private listeners = new Set<Listener>();
   private onEndedCb: EndCallback | null = null;
@@ -49,7 +57,7 @@ class SaveOneAudioEngine {
   private synthProgressTimer: number | null = null;
   private synthStartTime = 0;
   private synthElapsedMs = 0;
-  private synthDurationMs = 7000; // crisp 7s demo audition when real MP3 is absent
+  private synthDurationMs = 6500;
   private synthStepIndex = 0;
   private playToken = 0;
 
@@ -67,6 +75,7 @@ class SaveOneAudioEngine {
       isPaused: this.isPaused,
       progress: this.progress,
       isDemoFallback: this.isDemoFallback,
+      source: this.source,
     };
   }
 
@@ -87,8 +96,8 @@ class SaveOneAudioEngine {
     this.applyVolume();
   }
 
-  private applyVolume(): void {
-    const effective = this.muted ? 0 : this.volume;
+  private applyVolume(multiplier = 1): void {
+    const effective = this.muted ? 0 : Math.max(0, Math.min(1, this.volume * multiplier));
     if (this.audio) {
       this.audio.volume = effective;
     }
@@ -99,16 +108,18 @@ class SaveOneAudioEngine {
 
   preload(songId: string): void {
     if (typeof window === "undefined") return;
-    if (this.missingClips.has(songId) || this.preloaded.has(songId)) return;
+    const cached = getCachedSongMedia(songId);
+    const url = cached?.previewUrl;
+    if (!url || this.failedUrls.has(url) || this.preloaded.has(songId)) return;
+
     const el = new Audio();
     el.preload = "auto";
-    el.src = getSongClipUrl(songId);
+    el.src = url;
     el.onerror = () => {
-      this.missingClips.add(songId);
+      this.failedUrls.add(url);
       this.preloaded.delete(songId);
     };
     this.preloaded.set(songId, el);
-    // Keep cache lean
     if (this.preloaded.size > 14) {
       const firstKey = this.preloaded.keys().next().value;
       if (firstKey) this.preloaded.delete(firstKey);
@@ -128,19 +139,35 @@ class SaveOneAudioEngine {
     this.progress = 0;
     this.onEndedCb = options?.onEnded ?? null;
     this.synthDurationMs = options?.demoDurationMs ?? 6500;
+    this.isDemoFallback = false;
+    this.source = "none";
+    this.emit();
 
-    if (this.missingClips.has(songId)) {
+    const hasCustomMediaBase = Boolean(process.env.NEXT_PUBLIC_MEDIA_BASE_URL?.trim());
+    let resolved = getCachedSongMedia(songId);
+    if (!resolved) {
+      resolved = (await resolveSongMediaClient(songId)) ?? undefined;
+      if (this.playToken !== token) return;
+    }
+
+    const candidateUrl =
+      resolved?.previewUrl ??
+      (hasCustomMediaBase ? getSongClipUrl(songId) : null);
+
+    if (!candidateUrl || this.failedUrls.has(candidateUrl)) {
       this.startSynthFallback(songId, token);
       return;
     }
 
+    const previewSource: MediaSource = resolved?.previewSource ?? "local";
+    this.source = previewSource;
     this.isDemoFallback = false;
     this.emit();
 
-    const clipUrl = getSongClipUrl(songId);
-    const cached = this.preloaded.get(songId);
-    const audio = cached ?? new Audio(clipUrl);
-    if (cached) {
+    const cachedEl = this.preloaded.get(songId);
+    const audio =
+      cachedEl && cachedEl.src === candidateUrl ? cachedEl : new Audio(candidateUrl);
+    if (cachedEl) {
       this.preloaded.delete(songId);
     }
 
@@ -148,16 +175,13 @@ class SaveOneAudioEngine {
     audio.volume = this.muted ? 0 : this.volume;
     this.audio = audio;
 
-    audio.ontimeupdate = () => {
-      if (this.playToken !== token || !this.audio) return;
-      const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : CLIP_DURATION_SEC;
-      this.progress = Math.min(1, audio.currentTime / dur);
-      this.emit();
-    };
-
-    audio.onended = () => {
+    const finishTrack = () => {
       if (this.playToken !== token) return;
       const cb = this.onEndedCb;
+      if (this.audio) {
+        this.audio.pause();
+        this.audio = null;
+      }
       this.currentSongId = null;
       this.isPaused = false;
       this.progress = 1;
@@ -165,9 +189,39 @@ class SaveOneAudioEngine {
       cb?.(songId);
     };
 
+    audio.ontimeupdate = () => {
+      if (this.playToken !== token || !this.audio) return;
+      const rawDur =
+        Number.isFinite(audio.duration) && audio.duration > 0
+          ? audio.duration
+          : MAX_CLIP_DURATION_SEC;
+      const capDur = Math.min(rawDur, MAX_CLIP_DURATION_SEC);
+      const t = audio.currentTime;
+
+      if (t >= capDur) {
+        finishTrack();
+        return;
+      }
+
+      // Smooth fade-out at the end of the 20s preview window
+      const remaining = capDur - t;
+      if (remaining < FADE_OUT_SEC) {
+        this.applyVolume(Math.max(0.05, remaining / FADE_OUT_SEC));
+      } else {
+        this.applyVolume(1);
+      }
+
+      this.progress = Math.min(1, t / capDur);
+      this.emit();
+    };
+
+    audio.onended = () => {
+      finishTrack();
+    };
+
     audio.onerror = () => {
       if (this.playToken !== token) return;
-      this.missingClips.add(songId);
+      this.failedUrls.add(candidateUrl);
       this.audio = null;
       this.startSynthFallback(songId, token);
     };
@@ -176,13 +230,11 @@ class SaveOneAudioEngine {
       await audio.play();
     } catch {
       if (this.playToken !== token) return;
-      // Either clip missing or autoplay blocked; check error/network state
       if (audio.error || audio.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
-        this.missingClips.add(songId);
+        this.failedUrls.add(candidateUrl);
         this.audio = null;
         this.startSynthFallback(songId, token);
       } else {
-        // Autoplay restriction before user interaction: mark paused so user can click/Space
         this.isPaused = true;
         this.emit();
       }
@@ -256,6 +308,7 @@ class SaveOneAudioEngine {
     this.isPaused = false;
     this.progress = 0;
     this.isDemoFallback = false;
+    this.source = "none";
     if (emitEvent) {
       this.emit();
     }
@@ -274,6 +327,7 @@ class SaveOneAudioEngine {
 
   private startSynthFallback(songId: string, token: number): void {
     this.isDemoFallback = true;
+    this.source = "synth";
     this.synthElapsedMs = 0;
     this.synthStepIndex = 0;
     this.emit();
@@ -284,7 +338,9 @@ class SaveOneAudioEngine {
     if (typeof window === "undefined") return null;
     try {
       if (!this.audioCtx) {
-        const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+        const Ctx =
+          window.AudioContext ||
+          (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
         if (!Ctx) return null;
         this.audioCtx = new Ctx();
         this.synthGain = this.audioCtx.createGain();
@@ -303,10 +359,10 @@ class SaveOneAudioEngine {
   private resumeSynthLoop(songId: string, token: number): void {
     const hash = hashString(songId);
     const scales = [
-      [220, 261.63, 293.66, 329.63, 392.0, 440.0], // A minor warm synth
-      [196, 233.08, 261.63, 293.66, 349.23, 392.0], // G minor post-punk
-      [246.94, 293.66, 329.63, 369.99, 440.0, 493.88], // B minor pop
-      [174.61, 207.65, 233.08, 261.63, 311.13, 349.23], // F minor hip-hop
+      [220, 261.63, 293.66, 329.63, 392.0, 440.0],
+      [196, 233.08, 261.63, 293.66, 349.23, 392.0],
+      [246.94, 293.66, 329.63, 369.99, 440.0, 493.88],
+      [174.61, 207.65, 233.08, 261.63, 311.13, 349.23],
     ];
     const scale = scales[hash % scales.length];
     const stepMs = 340 + (hash % 5) * 35;
@@ -316,7 +372,8 @@ class SaveOneAudioEngine {
       const ctx = this.ensureAudioContext();
       if (!ctx || !this.synthGain) return;
       const now = ctx.currentTime;
-      const noteIdx = (hash + this.synthStepIndex * 3 + (this.synthStepIndex % 2)) % scale.length;
+      const noteIdx =
+        (hash + this.synthStepIndex * 3 + (this.synthStepIndex % 2)) % scale.length;
       const freq = scale[noteIdx];
       this.synthStepIndex++;
 
@@ -327,7 +384,7 @@ class SaveOneAudioEngine {
 
       noteGain.gain.setValueAtTime(0.0001, now);
       noteGain.gain.exponentialRampToValueAtTime(0.45, now + 0.03);
-      noteGain.gain.exponentialRampToValueAtTime(0.0001, now + stepMs / 1000 * 0.92);
+      noteGain.gain.exponentialRampToValueAtTime(0.0001, (stepMs / 1000) * 0.92);
 
       osc.connect(noteGain);
       noteGain.connect(this.synthGain);

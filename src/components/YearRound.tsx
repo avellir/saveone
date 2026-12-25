@@ -5,6 +5,7 @@ import { ArrowLeft, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { END_YEAR, START_YEAR, getSongsByYear } from "@/data/catalog";
 import { audioEngine, type AudioStateSnapshot } from "@/lib/audioEngine";
 import type { Copy } from "@/lib/i18n";
+import { resolveYearMediaClient } from "@/lib/mediaResolver";
 import type { Song, SongVoteStat } from "@/types/game";
 import { SongCover } from "./SongCover";
 
@@ -51,6 +52,15 @@ export function YearRound({
 
   const holdTimerRef = useRef<number | null>(null);
   const didHoldSkipRef = useRef(false);
+
+  // Resolve hybrid covers & previews for current year and prefetch next year
+  useEffect(() => {
+    void resolveYearMediaClient(year).then(() => {
+      if (year < END_YEAR) {
+        void resolveYearMediaClient(year + 1);
+      }
+    });
+  }, [year]);
 
   // Stop any playing preview on unmount
   useEffect(() => {

@@ -5,6 +5,7 @@ import { ArrowLeft, Download, Pause, Play, RotateCcw, Trophy } from "lucide-reac
 import { getSongById } from "@/data/catalog";
 import { audioEngine, type AudioStateSnapshot } from "@/lib/audioEngine";
 import type { Copy } from "@/lib/i18n";
+import { resolveSongsBatchClient } from "@/lib/mediaResolver";
 import { exportDeathmatchPoster } from "@/lib/posterGenerator";
 import type {
   DeathmatchGlobalEntry,
@@ -48,6 +49,17 @@ export function DeathmatchView({
       onCreateNew();
     }
   }, [state, availablePickIds.length, onCreateNew]);
+
+  useEffect(() => {
+    const ids = [
+      ...(state?.currentPair ?? []),
+      ...(state?.winnerId ? [state.winnerId] : []),
+      ...availablePickIds,
+    ];
+    if (ids.length > 0) {
+      void resolveSongsBatchClient(ids);
+    }
+  }, [state?.currentPair, state?.winnerId, availablePickIds]);
 
   if (availablePickIds.length < 2 && !state?.winnerId) {
     return (

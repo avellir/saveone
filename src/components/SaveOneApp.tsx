@@ -158,6 +158,7 @@ function SaveOneAppInner() {
     isPaused: false,
     progress: 0,
     isDemoFallback: false,
+    source: "none",
   });
 
   // Sync audio volume & mute with audio engine
