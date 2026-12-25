@@ -16,7 +16,6 @@ export interface AudioStateSnapshot {
 type Listener = (snapshot: AudioStateSnapshot) => void;
 type EndCallback = (songId: string) => void;
 
-const MAX_CLIP_DURATION_SEC = 20;
 const FADE_OUT_SEC = 0.65;
 
 function hashString(input: string): number {
@@ -128,12 +127,17 @@ class SaveOneAudioEngine {
 
   async play(
     songId: string,
-    options?: { onEnded?: EndCallback; demoDurationMs?: number }
+    options?: {
+      onEnded?: EndCallback;
+      maxDurationSec?: number | null;
+      demoDurationMs?: number;
+    }
   ): Promise<void> {
     if (typeof window === "undefined") return;
 
     this.stopInternal(false);
     const token = ++this.playToken;
+    const maxDurationSec = options?.maxDurationSec ?? null;
     this.currentSongId = songId;
     this.isPaused = false;
     this.progress = 0;
@@ -172,7 +176,7 @@ class SaveOneAudioEngine {
     }
 
     audio.currentTime = 0;
-    audio.volume = this.muted ? 0 : this.volume;
+    audio.volume = this.muted ? 0 : this.volume * 0.15;
     this.audio = audio;
 
     const finishTrack = () => {
@@ -189,29 +193,34 @@ class SaveOneAudioEngine {
       cb?.(songId);
     };
 
+    const fadeInSec = 0.35;
+
     audio.ontimeupdate = () => {
       if (this.playToken !== token || !this.audio) return;
       const rawDur =
         Number.isFinite(audio.duration) && audio.duration > 0
           ? audio.duration
-          : MAX_CLIP_DURATION_SEC;
-      const capDur = Math.min(rawDur, MAX_CLIP_DURATION_SEC);
+          : maxDurationSec ?? 30;
+      const effectiveDur =
+        maxDurationSec !== null ? Math.min(rawDur, maxDurationSec) : rawDur;
       const t = audio.currentTime;
 
-      if (t >= capDur) {
+      if (maxDurationSec !== null && t >= effectiveDur) {
         finishTrack();
         return;
       }
 
-      // Smooth fade-out at the end of the 20s preview window
-      const remaining = capDur - t;
-      if (remaining < FADE_OUT_SEC) {
+      // Smooth fade-in at start and fade-out at end
+      const remaining = effectiveDur - t;
+      if (t < fadeInSec) {
+        this.applyVolume(Math.max(0.15, t / fadeInSec));
+      } else if (remaining < FADE_OUT_SEC) {
         this.applyVolume(Math.max(0.05, remaining / FADE_OUT_SEC));
       } else {
         this.applyVolume(1);
       }
 
-      this.progress = Math.min(1, t / capDur);
+      this.progress = Math.min(1, t / effectiveDur);
       this.emit();
     };
 
@@ -241,7 +250,10 @@ class SaveOneAudioEngine {
     }
   }
 
-  toggle(songId: string, options?: { onEnded?: EndCallback }): void {
+  toggle(
+    songId: string,
+    options?: { onEnded?: EndCallback; maxDurationSec?: number | null }
+  ): void {
     if (this.currentSongId === songId) {
       if (this.isPaused) {
         this.resume();

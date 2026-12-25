@@ -62,6 +62,7 @@ export interface Copy {
   picksCount: (n: number, total: number) => string;
   confirmNewRun: string;
   creditLine: string;
+  fullSongLabel: string;
 }
 
 const RU: Copy = {
@@ -128,6 +129,7 @@ const RU: Copy = {
   picksCount: (n, total) => `${n} из ${total} лет`,
   confirmNewRun: "Начать новую игру? Текущие выборы и Deathmatch будут сброшены.",
   creditLine: "SAVE ONE · SNG EDITION",
+  fullSongLabel: "Полная",
 };
 
 const UA: Copy = {
@@ -194,6 +196,7 @@ const UA: Copy = {
   picksCount: (n, total) => `${n} з ${total} років`,
   confirmNewRun: "Почати нову гру? Поточні вибори та Deathmatch буде скинуто.",
   creditLine: "SAVE ONE · SNG EDITION",
+  fullSongLabel: "Повна",
 };
 
 const EN: Copy = {
@@ -260,6 +263,7 @@ const EN: Copy = {
   picksCount: (n, total) => `${n} of ${total} years`,
   confirmNewRun: "Start a fresh run? Your current picks and Deathmatch will be cleared.",
   creditLine: "SAVE ONE · SNG EDITION",
+  fullSongLabel: "Full",
 };
 
 export const DICTIONARY: Record<Language, Copy> = { ru: RU, ua: UA, en: EN };

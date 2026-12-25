@@ -1,13 +1,15 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, Pause, Play, Volume2, VolumeX } from "lucide-react";
+import { ArrowLeft, ExternalLink, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { END_YEAR, START_YEAR, getSongsByYear } from "@/data/catalog";
 import { audioEngine, type AudioStateSnapshot } from "@/lib/audioEngine";
 import type { Copy } from "@/lib/i18n";
 import { resolveYearMediaClient } from "@/lib/mediaResolver";
 import type { Song, SongVoteStat } from "@/types/game";
 import { SongCover } from "./SongCover";
+
+const REVEAL_PREVIEW_SEC = 10;
 
 interface YearRoundProps {
   year: number;
@@ -69,7 +71,7 @@ export function YearRound({
     };
   }, []);
 
-  // Sequential audition reveal loop
+  // Sequential audition reveal loop (10-second smooth preview per song)
   useEffect(() => {
     if (phase !== "revealing" || songs.length === 0) return;
 
@@ -83,6 +85,7 @@ export function YearRound({
     }
 
     void audioEngine.play(song.id, {
+      maxDurationSec: REVEAL_PREVIEW_SEC,
       demoDurationMs: 3600,
       onEnded: () => {
         if (currentIndex + 1 < songs.length) {
@@ -249,12 +252,16 @@ export function YearRound({
       <section className="songs-grid" aria-label={`Songs from ${year}`}>
         {songs.map((song, idx) => {
           const isRevealed = phase !== "revealing" || idx < revealedCount;
+          const isEntering = phase === "revealing" && idx === revealedCount - 1;
           const isPlaying =
             audioState.playingSongId === song.id && !audioState.isPaused;
           const isCurrentAudio = audioState.playingSongId === song.id;
           const isPicked = savedSongId === song.id;
           const rankInfo = statsMap.get(song.id);
           const isLeader = phase === "results" && rankInfo?.rank === 1;
+          const fullTrackUrl = `https://music.youtube.com/search?q=${encodeURIComponent(
+            `${song.artist} ${song.title}`
+          )}`;
 
           return (
             <article
@@ -262,6 +269,7 @@ export function YearRound({
               className={[
                 "song-card",
                 !isRevealed ? "song-card--hidden" : "",
+                isEntering ? "song-card--entering" : "",
                 isPlaying ? "song-card--playing" : "",
                 isPicked ? "song-card--picked" : "",
                 isLeader ? "song-card--leader" : "",
@@ -275,7 +283,7 @@ export function YearRound({
                 className="cover-btn"
                 disabled={phase === "revealing"}
                 aria-label={`${isPlaying ? "Pause" : "Play"} ${song.title} by ${song.artist}`}
-                onClick={() => audioEngine.toggle(song.id)}
+                onClick={() => audioEngine.toggle(song.id, { maxDurationSec: null })}
               >
                 <SongCover song={song} />
 
@@ -309,9 +317,24 @@ export function YearRound({
                 <h2 className="song-title" title={song.title}>
                   {song.title}
                 </h2>
-                <p className="song-artist" title={song.artist}>
-                  {song.artist}
-                </p>
+                <div className="song-artist-row">
+                  <p className="song-artist" title={song.artist}>
+                    {song.artist}
+                  </p>
+                  {phase !== "revealing" && (
+                    <a
+                      href={fullTrackUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="full-song-link"
+                      title={`${copy.fullSongLabel}: ${song.artist} — ${song.title}`}
+                      onClick={() => audioEngine.pause()}
+                    >
+                      {copy.fullSongLabel}
+                      <ExternalLink size={10} aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
               </div>
 
               <button
