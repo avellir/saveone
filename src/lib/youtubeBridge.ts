@@ -111,6 +111,8 @@ class YouTubeBridge {
   private startedPlaying = false;
   private startedPlayingAtMs = 0;
   private playOriginSec = 0;
+  private desiredVolume = 62.5;
+  private desiredMuted = false;
 
   attachHost(el: HTMLElement): void {
     if (this.hostEl === el) return;
@@ -231,6 +233,22 @@ class YouTubeBridge {
 
   private correctedInitialSeek = false;
 
+  private syncPlayerAudioState(): void {
+    if (!this.player) return;
+    try {
+      this.player.setVolume(
+        Math.round(Math.max(0, Math.min(100, this.desiredVolume)))
+      );
+      if (this.desiredMuted || this.desiredVolume <= 0.1) {
+        this.player.mute();
+      } else {
+        this.player.unMute();
+      }
+    } catch {
+      // ignore
+    }
+  }
+
   private handleStateChange(state: number): void {
     const req = this.activeReq;
     if (!req || !window.YT) return;
@@ -238,6 +256,9 @@ class YouTubeBridge {
 
     if (state === PS.PLAYING) {
       if (!this.isCurrentVideoLoaded()) return;
+
+      // Re-apply volume/mute on PLAYING because YouTube can ignore pre-load setVolume()
+      this.syncPlayerAudioState();
 
       // Guard: on first load, YouTube occasionally ignores startSeconds and starts at 0:00
       const curNow = this.player?.getCurrentTime();
@@ -315,15 +336,12 @@ class YouTubeBridge {
     this.startedPlayingAtMs = 0;
     this.correctedInitialSeek = false;
     this.playOriginSec = req.startSeconds;
+    this.desiredVolume = req.volume;
+    this.desiredMuted = req.muted;
     this.clearTimers();
 
     try {
-      player.setVolume(Math.round(req.volume));
-      if (req.muted) {
-        player.mute();
-      } else {
-        player.unMute();
-      }
+      this.syncPlayerAudioState();
 
       // Intentionally omit endSeconds so YouTube never emits a racy async ENDED event
       // into the next song; our pollTimer enforces exact cutoff cleanly.
@@ -419,20 +437,13 @@ class YouTubeBridge {
   }
 
   setVolume(percent: number): void {
-    try {
-      this.player?.setVolume(Math.round(Math.max(0, Math.min(100, percent))));
-    } catch {
-      // ignore
-    }
+    this.desiredVolume = Math.max(0, Math.min(100, percent));
+    this.syncPlayerAudioState();
   }
 
   setMuted(muted: boolean): void {
-    try {
-      if (muted) this.player?.mute();
-      else this.player?.unMute();
-    } catch {
-      // ignore
-    }
+    this.desiredMuted = muted;
+    this.syncPlayerAudioState();
   }
 
   seekToSeconds(seconds: number): void {
