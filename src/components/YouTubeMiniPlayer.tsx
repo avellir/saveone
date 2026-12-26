@@ -27,6 +27,12 @@ export function YouTubeMiniPlayer({
     };
   }, []);
 
+  useEffect(() => {
+    if (enabled) {
+      youtubeBridge.prewarm();
+    }
+  }, [enabled]);
+
   const isActive =
     enabled &&
     audioState.source === "youtube" &&

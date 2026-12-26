@@ -138,6 +138,18 @@ class YouTubeBridge {
     return this.hostEl !== null;
   }
 
+  /**
+   * Eagerly loads the YouTube IFrame API & initializes YT.Player in the
+   * background so playback starts immediately when the user chooses a year.
+   */
+  prewarm(): void {
+    if (typeof window === "undefined" || !this.hostEl) return;
+    if (this.player || this.readyPromise) return;
+    void this.ensurePlayer().catch(() => {
+      // Ignore prewarm failures; play() will handle fallback cleanly
+    });
+  }
+
   private async ensurePlayer(): Promise<YTPlayerInstance> {
     if (this.player) return this.player;
     if (this.readyPromise) return this.readyPromise;
@@ -304,11 +316,11 @@ class YouTubeBridge {
       return;
     }
 
-    // Watchdog: if video stays stuck/blocked for >6.5s without playing, try next candidate / fallback
+    // Watchdog: if video stays stuck/blocked for >4.5s without playing, try next candidate / fallback
     this.stallTimer = window.setTimeout(() => {
       if (this.activeToken !== token || this.startedPlaying) return;
       this.handleVideoError();
-    }, 6500);
+    }, 4500);
 
     // Poll current time ONLY once the new video is genuinely PLAYING
     this.pollTimer = window.setInterval(() => {

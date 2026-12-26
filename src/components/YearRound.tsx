@@ -64,11 +64,15 @@ export function YearRound({
         void resolveYearMediaClient(year + 1);
       }
     });
-    void prefetchYearYouTubeClient(year).then(() => {
-      if (year < END_YEAR) {
-        void prefetchYearYouTubeClient(year + 1);
-      }
-    });
+    // Small 350ms stagger so song #1's solo /api/youtube?id=... request finishes first
+    const ytPrefetchTimer = window.setTimeout(() => {
+      void prefetchYearYouTubeClient(year).then(() => {
+        if (year < END_YEAR) {
+          void prefetchYearYouTubeClient(year + 1);
+        }
+      });
+    }, 350);
+    return () => window.clearTimeout(ytPrefetchTimer);
   }, [year]);
 
   // Stop any playing preview on unmount

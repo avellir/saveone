@@ -23,7 +23,8 @@ const PRE_RESOLVED_YT = youtubeMapRaw as Record<string, PreResolvedYouTubeEntry>
 
 const YT_CACHE_TTL_MS = 12 * 60 * 60 * 1000;
 const YT_MISS_TTL_MS = 10 * 60 * 1000;
-const FETCH_TIMEOUT_MS = 6000;
+const SEARCH_TIMEOUT_MS = 3500;
+const OEMBED_TIMEOUT_MS = 2200;
 
 interface CacheEntry {
   data: ResolvedYouTubeVideo | null;
@@ -34,14 +35,14 @@ const ytCache = new Map<string, CacheEntry>();
 const ytInflight = new Map<string, Promise<ResolvedYouTubeVideo | null>>();
 
 const LIVE_OR_BAD_RE =
-  /(?:^|[\s([\-–—.,!|])(live|лайв|концерт|concert|выступление|выступ|песня\s*[-–]?\s*\d{2,4}|песня года|голубой огон|новогодн|фестиваль|нашествие|олимпийск|лужники|юбилейн|15 лет|20 лет|25 лет|30 лет|акустик|acoustic|unplugged|квартирник|авторадио|эфир|дискотека\s*\d{2}|легенды ретро|супердискотека|телевидени|советском тв|ремастер|karaoke|караоке|instrumental|минус|минусовк|cover|кавер|slowed|sped up|nightcore|8d|reverb|1 hour|10 hours|reaction|реакция|tutorial|разбор|аккорды|guitar lesson|piano|ringtone|remix|ремикс|пародия|parody)(?:$|[\s)\]\-–—.,!|])/i;
+  /(?:^|[\s([\-–—.,!|])(live|лайв|концерт|concert|выступление|выступ|песня\s*[-–]?\s*\d{2,4}|песня года|голубой огон|новогодн|фестиваль|нашествие|олимпийск|лужники|юбилейн|15 лет|20 лет|25 лет|30 лет|акустик|acoustic|unplugged|квартирник|авторадио|эфир|дискотека\s*\d{2}|легенды ретро|супердискотека|телевидени|советском тв|ремастер|ретромикс|karaoke|караоке|instrumental|минус|минусовк|cover|кавер|slowed|sped up|nightcore|8d|reverb|1 hour|10 hours|reaction|реакция|tutorial|разбор|аккорды|guitar lesson|piano|ringtone|remix|ремикс|пародия|parody)(?:$|[\s)\]\-–—.,!|])/i;
 
 const GOOD_STUDIO_RE =
   /\b(topic|official audio|audio|премьера трека|official music video|official video|официальный клип|официальное аудио|клип|lyric)\b/i;
 
 async function fetchTextWithTimeout(url: string): Promise<string | null> {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+  const timer = setTimeout(() => controller.abort(), SEARCH_TIMEOUT_MS);
   try {
     const res = await fetch(url, {
       signal: controller.signal,
@@ -62,13 +63,14 @@ async function fetchTextWithTimeout(url: string): Promise<string | null> {
 }
 
 interface OEmbedResult {
+  videoId: string;
   title: string;
   author_name: string;
 }
 
 async function checkEmbeddable(videoId: string): Promise<OEmbedResult | null> {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 3500);
+  const timer = setTimeout(() => controller.abort(), OEMBED_TIMEOUT_MS);
   try {
     const res = await fetch(
       `https://www.youtube.com/oembed?url=${encodeURIComponent(
@@ -77,8 +79,9 @@ async function checkEmbeddable(videoId: string): Promise<OEmbedResult | null> {
       { signal: controller.signal, cache: "no-store" }
     );
     if (!res.ok) return null;
-    const json = (await res.json()) as Partial<OEmbedResult>;
+    const json = (await res.json()) as { title?: string; author_name?: string };
     return {
+      videoId,
       title: json.title ?? "",
       author_name: json.author_name ?? "",
     };
@@ -92,7 +95,6 @@ async function checkEmbeddable(videoId: string): Promise<OEmbedResult | null> {
 function scoreVideo(song: Song, title: string, channel: string): number {
   const combined = `${title} ${channel}`.toLowerCase();
 
-  // Strictly reject live concerts, TV performances, karaoke, covers, and remixes
   if (LIVE_OR_BAD_RE.test(combined) && !LIVE_OR_BAD_RE.test(song.title)) {
     return -100;
   }
@@ -107,7 +109,6 @@ function scoreVideo(song: Song, title: string, channel: string): number {
   if (cleanTitle && combined.includes(cleanTitle)) score += 45;
   if (cleanArtist && combined.includes(cleanArtist)) score += 35;
 
-  // Strongly prefer studio Topic / Official Audio masters
   if (channel.toLowerCase().endsWith("- topic")) score += 45;
   else if (GOOD_STUDIO_RE.test(combined)) score += 22;
 
@@ -118,9 +119,9 @@ async function extractCandidateIdsViaDataApi(query: string): Promise<string[] | 
   const apiKey = process.env.YOUTUBE_API_KEY?.trim();
   if (!apiKey) return null;
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+  const timer = setTimeout(() => controller.abort(), SEARCH_TIMEOUT_MS);
   try {
-    const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=6&q=${encodeURIComponent(
+    const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=5&q=${encodeURIComponent(
       query
     )}&key=${encodeURIComponent(apiKey)}`;
     const res = await fetch(url, { signal: controller.signal, cache: "no-store" });
@@ -150,7 +151,7 @@ async function extractCandidateIds(query: string): Promise<string[]> {
   const matches = [...html.matchAll(/"videoId":"([a-zA-Z0-9_-]{11})"/g)].map(
     (m) => m[1]
   );
-  return Array.from(new Set(matches)).slice(0, 7);
+  return Array.from(new Set(matches)).slice(0, 5);
 }
 
 async function searchYouTubeEmbeddable(
@@ -161,11 +162,10 @@ async function searchYouTubeEmbeddable(
     .trim();
   const cleanTitle = song.title.replace(/\s*\([^)]*\)\s*/g, " ").trim();
 
-  // Search studio Topic / Official Audio masters first so there are no live rips or talking intros
+  // Fast 1-query studio lookup first; only issue fallback query if 0 valid studio matches
   const queries = [
-    `${cleanArtist} ${cleanTitle} "Provided to YouTube"`,
     `${cleanArtist} ${cleanTitle} official audio`,
-    `${cleanArtist} ${cleanTitle} studio`,
+    `${cleanArtist} ${cleanTitle}`,
   ];
 
   const scored: {
@@ -177,26 +177,27 @@ async function searchYouTubeEmbeddable(
   const seen = new Set<string>();
 
   for (const q of queries) {
-    const ids = await extractCandidateIds(q);
-    for (const id of ids) {
-      if (seen.has(id)) continue;
-      seen.add(id);
-      const oe = await checkEmbeddable(id);
+    const ids = (await extractCandidateIds(q)).filter((id) => !seen.has(id));
+    for (const id of ids) seen.add(id);
+    if (ids.length === 0) continue;
+
+    // Verify all 5 candidate oEmbed checks IN PARALLEL (~250ms total instead of ~2s!)
+    const oembeds = await Promise.all(ids.map((id) => checkEmbeddable(id)));
+    for (const oe of oembeds) {
       if (!oe) continue;
       const score = scoreVideo(song, oe.title, oe.author_name);
       if (score >= 45) {
         scored.push({
-          videoId: id,
+          videoId: oe.videoId,
           title: oe.title,
           channel: oe.author_name,
           score,
         });
       }
-      if (scored.length >= 2 && scored.some((c) => c.score >= 95)) {
-        break;
-      }
     }
-    if (scored.some((c) => c.score >= 85)) break;
+
+    // Stop immediately as soon as we have at least one valid studio candidate
+    if (scored.length > 0) break;
   }
 
   if (scored.length === 0) return null;
@@ -257,7 +258,7 @@ export async function resolveYouTubeForSong(
 
 export async function resolveYouTubeBatch(
   songIds: string[],
-  concurrency = 3
+  concurrency = 5
 ): Promise<Record<string, ResolvedYouTubeVideo>> {
   const uniqueIds = Array.from(new Set(songIds)).slice(0, 20);
   const out: Record<string, ResolvedYouTubeVideo> = {};
