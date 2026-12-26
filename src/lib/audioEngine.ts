@@ -26,8 +26,8 @@ export interface AudioStateSnapshot {
 type Listener = (snapshot: AudioStateSnapshot) => void;
 type EndCallback = (songId: string) => void;
 
-const FADE_IN_SEC = 0.35;
-const FADE_OUT_SEC = 0.65;
+const FADE_IN_SEC = 0.85;
+const FADE_OUT_SEC = 1.25;
 const DEEZER_INTRO_SKIP_SEC = 12;
 
 // Real-time loudness normalization targets YouTube's -14 LUFS broadcast level
@@ -106,8 +106,9 @@ class SaveOneAudioEngine {
   private masterGain: GainNode | null = null;
   private webAudioConnected = false;
 
-  // Real-time feed-forward RMS leveler state
+  // Real-time feed-forward RMS leveler & smooth envelope state
   private levelerTimer: number | null = null;
+  private progressTimer: number | null = null;
   private smoothedRms = 0;
   private rmsSampleCount = 0;
   private currentAutoGain = INITIAL_AUTO_GAIN;
@@ -198,6 +199,10 @@ class SaveOneAudioEngine {
     if (this.levelerTimer !== null) {
       window.clearInterval(this.levelerTimer);
       this.levelerTimer = null;
+    }
+    if (this.progressTimer !== null) {
+      window.clearInterval(this.progressTimer);
+      this.progressTimer = null;
     }
   }
 
@@ -643,7 +648,12 @@ class SaveOneAudioEngine {
     audio.currentTime = 0;
     this.activeAudio = audio;
     this.startLeveler(songId, token);
-    this.applyVolume(0.15);
+    // Start silent at 0.001 to guarantee zero click/pop before smooth 0.85s fade-in
+    if (this.webAudioConnected && this.masterGain && this.audioCtx) {
+      this.masterGain.gain.cancelScheduledValues(this.audioCtx.currentTime);
+      this.masterGain.gain.setValueAtTime(0.001, this.audioCtx.currentTime);
+    }
+    this.applyVolume(0.02);
 
     if (shouldSkipIntro) {
       audio.onloadedmetadata = () => {
@@ -652,8 +662,10 @@ class SaveOneAudioEngine {
       };
     }
 
-    audio.ontimeupdate = () => {
-      if (this.playToken !== token || this.activeAudio !== audio) return;
+    const updateEnvelopeAndProgress = () => {
+      if (this.playToken !== token || this.activeAudio !== audio || this.isPaused) {
+        return;
+      }
       if (shouldSkipIntro && !introApplied) {
         applyStartOffsetIfNeeded();
       }
@@ -677,18 +689,27 @@ class SaveOneAudioEngine {
         return;
       }
 
-      const remaining = effectiveDur - elapsedInWindow;
+      const remaining = Math.max(0, effectiveDur - elapsedInWindow);
       if (elapsedInWindow < FADE_IN_SEC) {
-        this.applyVolume(Math.max(0.15, elapsedInWindow / FADE_IN_SEC));
+        const t = Math.max(0, Math.min(1, elapsedInWindow / FADE_IN_SEC));
+        const smooth = t * t * (3 - 2 * t);
+        this.applyVolume(Math.max(0.02, smooth));
       } else if (remaining < FADE_OUT_SEC) {
-        this.applyVolume(Math.max(0.05, remaining / FADE_OUT_SEC));
-      } else {
+        const t = Math.max(0, Math.min(1, remaining / FADE_OUT_SEC));
+        this.applyVolume(Math.pow(t, 1.5));
+      } else if (this.currentFadeMultiplier < 0.99) {
         this.applyVolume(1);
       }
 
-      this.progress = Math.min(1, elapsedInWindow / effectiveDur);
-      this.emit();
+      const nextProgress = Math.min(1, elapsedInWindow / effectiveDur);
+      if (Math.abs(nextProgress - this.progress) >= 0.004) {
+        this.progress = nextProgress;
+        this.emit();
+      }
     };
+
+    audio.ontimeupdate = updateEnvelopeAndProgress;
+    this.progressTimer = window.setInterval(updateEnvelopeAndProgress, 60);
 
     audio.onended = () => {
       finishTrack();

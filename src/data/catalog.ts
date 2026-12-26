@@ -69,7 +69,7 @@ const RAW_BY_YEAR: Record<number, CompactSong[]> = {
     ["linda-malo-ognya", "Мало огня", "Линда", "RU", 50, 18],
     ["chayf-nikto-ne-uslyshit", "Никто не услышит (Ой-йо)", "Чайф", "RU", 40, 22],
     ["elbrus-shura-ne-ver-slezam", "Зимний сон", "Анжелика Варум", "UA", 48, 14],
-    ["taras-petrynenko-ukraina", "Україна", "Тарас Петриненко", "UA", 45, 16],
+    ["na-na-faina", "Фаина", "На-На", "RU", 56, 23],
     ["leonid-agutin-bosonogiy-malchik", "Босоногий мальчик", "Леонид Агутин", "RU", 42, 20],
   ],
   1994: [

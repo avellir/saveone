@@ -216,6 +216,25 @@
     "channel": "Радио Шансон",
     "startSec": 124
   },
+  "1993-na-na-faina": {
+    "videoId": "6UxGSvYwt1w",
+    "fallbackVideoIds": [
+      "t60fy9fVjYM",
+      "er_Ip8zCxiY"
+    ],
+    "title": "На-На - Фаина (1992)",
+    "channel": "Группа На-На",
+    "startSec": 56
+  },
+  "1993-valeriy-syutkin-7000-nad-zemley": {
+    "videoId": "OHi47Jwq1Sk",
+    "fallbackVideoIds": [
+      "cB3D1yzoYl0"
+    ],
+    "title": "Валерий Сюткин — \"7 тысяч над землей\" (Официальный клип, HD, 2021)",
+    "channel": "Валерий Сюткин",
+    "startSec": 34
+  },
   "1998-ruki-vverh-kroshka-moya": {
     "videoId": "AwXKXl692KU",
     "fallbackVideoIds": [
