@@ -35,10 +35,13 @@ const ytCache = new Map<string, CacheEntry>();
 const ytInflight = new Map<string, Promise<ResolvedYouTubeVideo | null>>();
 
 const LIVE_OR_BAD_RE =
-  /(?:^|[\s([\-–—.,!|])(live|лайв|концерт|concert|выступление|выступ|песня\s*[-–]?\s*\d{2,4}|песня года|голубой огон|новогодн|фестиваль|нашествие|олимпийск|лужники|юбилейн|15 лет|20 лет|25 лет|30 лет|акустик|acoustic|unplugged|квартирник|авторадио|эфир|дискотека\s*\d{2}|легенды ретро|супердискотека|телевидени|советском тв|ремастер|ретромикс|karaoke|караоке|instrumental|минус|минусовк|cover|кавер|slowed|sped up|nightcore|8d|reverb|1 hour|10 hours|reaction|реакция|tutorial|разбор|аккорды|guitar lesson|piano|ringtone|remix|ремикс|пародия|parody)(?:$|[\s)\]\-–—.,!|])/i;
+  /(?:^|[\s([\-–—.,!|@])(live|лайв|концерт|concert|выступление|выступ|песня\s*[-–]?\s*\d{2,4}|песня года|голубой огон|новогодн|фестиваль|нашествие|олимпийск|лужники|юбилейн|15 лет|20 лет|25 лет|30 лет|акустик|acoustic|unplugged|квартирник|авторадио|эфир|дискотека\s*\d{2}|легенды ретро|супердискотека|телевидени|советском тв|ремастер|ретромикс|karaoke|караоке|instrumental|минус|минусовк|cover|кавер|ai cover|нейросет|suno|remake|ремейк|новая версия|slowed|sped up|nightcore|8d|reverb|1 hour|10 hours|reaction|реакция|tutorial|разбор|аккорды|guitar lesson|piano|ringtone|remix|ремикс|пародия|parody|хитзахитом|хит за хитом|суперхит 90)(?:$|[\s)\]\-–—.,!|])/i;
 
 const GOOD_STUDIO_RE =
   /\b(topic|official audio|audio|премьера трека|official music video|official video|официальный клип|официальное аудио|клип|lyric)\b/i;
+
+const OFFICIAL_LABEL_RE =
+  /(starpro|первое музыкальное|navigator records|velvet music|soyuz music|мистерия звука|медиатека джем|джем|warner music|sony music|universal music|meloman|ellotv|ello|black star|gazgolder|monolit|студия союз)/i;
 
 async function fetchTextWithTimeout(url: string): Promise<string | null> {
   const controller = new AbortController();
@@ -94,6 +97,7 @@ async function checkEmbeddable(videoId: string): Promise<OEmbedResult | null> {
 
 function scoreVideo(song: Song, title: string, channel: string): number {
   const combined = `${title} ${channel}`.toLowerCase();
+  const channelLower = channel.toLowerCase();
 
   if (LIVE_OR_BAD_RE.test(combined) && !LIVE_OR_BAD_RE.test(song.title)) {
     return -100;
@@ -109,8 +113,10 @@ function scoreVideo(song: Song, title: string, channel: string): number {
   if (cleanTitle && combined.includes(cleanTitle)) score += 45;
   if (cleanArtist && combined.includes(cleanArtist)) score += 35;
 
-  if (channel.toLowerCase().endsWith("- topic")) score += 45;
-  else if (GOOD_STUDIO_RE.test(combined)) score += 22;
+  if (channelLower.endsWith("- topic")) score += 55;
+  else if (cleanArtist && channelLower.includes(cleanArtist)) score += 42;
+  else if (OFFICIAL_LABEL_RE.test(channelLower)) score += 30;
+  else if (GOOD_STUDIO_RE.test(combined)) score += 15;
 
   return score;
 }
@@ -144,6 +150,46 @@ async function extractCandidateIds(query: string): Promise<string[]> {
   const apiIds = await extractCandidateIdsViaDataApi(query);
   if (apiIds) return apiIds;
 
+  // Use InnerTube JSON search endpoint (immune to youtube.com/results consent redirect loops on Vercel!)
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), SEARCH_TIMEOUT_MS);
+  try {
+    const res = await fetch(
+      "https://www.youtube.com/youtubei/v1/search?prettyPrint=false",
+      {
+        method: "POST",
+        signal: controller.signal,
+        headers: {
+          "Content-Type": "application/json",
+          "User-Agent": "Mozilla/5.0",
+        },
+        body: JSON.stringify({
+          context: {
+            client: {
+              clientName: "WEB",
+              clientVersion: "2.20240501.00.00",
+              hl: "ru",
+              gl: "RU",
+            },
+          },
+          query,
+        }),
+        cache: "no-store",
+      }
+    );
+    if (res.ok) {
+      const raw = await res.text();
+      const ids = Array.from(
+        new Set([...raw.matchAll(/"videoId":"([a-zA-Z0-9_-]{11})"/g)].map((m) => m[1]))
+      ).slice(0, 6);
+      if (ids.length > 0) return ids;
+    }
+  } catch {
+    // Fall through to HTML fallback
+  } finally {
+    clearTimeout(timer);
+  }
+
   const html = await fetchTextWithTimeout(
     `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`
   );
@@ -151,7 +197,7 @@ async function extractCandidateIds(query: string): Promise<string[]> {
   const matches = [...html.matchAll(/"videoId":"([a-zA-Z0-9_-]{11})"/g)].map(
     (m) => m[1]
   );
-  return Array.from(new Set(matches)).slice(0, 5);
+  return Array.from(new Set(matches)).slice(0, 6);
 }
 
 /**

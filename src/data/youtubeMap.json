@@ -177,6 +177,16 @@
     "channel": "Алёна Апина",
     "startSec": 48
   },
+  "1992-bravo-doroga-v-oblaka": {
+    "videoId": "8jVLw-ov-Y8",
+    "fallbackVideoIds": [
+      "BdDZxsIxwAo",
+      "iMTc7JqOsp8"
+    ],
+    "title": "Браво \"Московский бит\"",
+    "channel": "Браво | Bravo",
+    "startSec": 57
+  },
   "1992-ddt-dozhd": {
     "videoId": "S1NNhkPPNYA",
     "fallbackVideoIds": [
@@ -186,6 +196,26 @@
     "title": "ДДТ - Дождь (Official video)",
     "channel": "Navigator Records",
     "startSec": 161
+  },
+  "1992-irina-allegrova-ugonshchitsa": {
+    "videoId": "TtDJ-xjTLSM",
+    "fallbackVideoIds": [
+      "C7OvGs79244",
+      "Bg3BY8LjDEM"
+    ],
+    "title": "АУДИО  Ирина Аллегрова \"Фотография 9х12\"",
+    "channel": "Ирина Аллегрова",
+    "startSec": 33
+  },
+  "1992-lyube-ne-valyay-duraka-amerika": {
+    "videoId": "y_IObE7MIqs",
+    "fallbackVideoIds": [
+      "DeZ0IazFT1k",
+      "NQtDgU_AywQ"
+    ],
+    "title": "ЛЮБЭ - Не валяй дурака, Америка",
+    "channel": "Matvey Music",
+    "startSec": 141
   },
   "1992-malchishnik-seks-bez-pereryva": {
     "videoId": "xJUG7LUF0pY",
@@ -197,6 +227,16 @@
     "channel": "lavrentiy Pavlovich",
     "startSec": 42
   },
+  "1992-mashina-vremeni-odnazhdy-mir": {
+    "videoId": "THwPZNo4dy0",
+    "fallbackVideoIds": [
+      "pNISWV-l-cY",
+      "2qXYBo8k8Ac"
+    ],
+    "title": "Машина Времени - Однажды мир прогнётся под нас (Official Video)",
+    "channel": "Машина Времени",
+    "startSec": 41
+  },
   "1992-natalya-vetlitskaya-posmotri-v-glaza": {
     "videoId": "Gl_tBa7Xyqs",
     "fallbackVideoIds": [
@@ -206,6 +246,82 @@
     "title": "Наталья Ветлицкая - Посмотри в глаза | Official Audio | 2020",
     "channel": "Первое Музыкальное",
     "startSec": 121
+  },
+  "1992-nautilus-progulki-po-vode": {
+    "videoId": "12Np_1_SqIQ",
+    "fallbackVideoIds": [
+      "U1S8NDnAPrE",
+      "29l3BXaOGrM"
+    ],
+    "title": "Nautilus Pompilius - Прогулки по воде (Видеоклип, ноябрь 1991)",
+    "channel": "Вячеслав Бутусов (Архив)",
+    "startSec": 52
+  },
+  "1992-sofia-rotaru-hutoryanka": {
+    "videoId": "uM267iwokt4",
+    "fallbackVideoIds": [
+      "hddSRo3EeLQ",
+      "frBXjAn1Pv4"
+    ],
+    "title": "София Ротару - \"Хуторянка\" (1991)",
+    "channel": "Daria Kühling",
+    "startSec": 46
+  },
+  "1993-agata-kristi-kak-na-voyne": {
+    "videoId": "hQMX5g7BivY",
+    "fallbackVideoIds": [
+      "JGIeQSNGUpY",
+      "W-YSYFkRNvg"
+    ],
+    "title": "Агата Кристи - Как на Войне (Like on War) (Reupload)",
+    "channel": "Aesthetics Archive",
+    "startSec": 46
+  },
+  "1993-chayf-nikto-ne-uslyshit": {
+    "videoId": "Bukg9rxUq3g",
+    "fallbackVideoIds": [
+      "rgfMD0MR2l0",
+      "Q41vt9pFd4E"
+    ],
+    "title": "ЧАЙФ - Никто не услышит (Ой-йо)",
+    "channel": "ЧАЙФ",
+    "startSec": 35
+  },
+  "1993-elbrus-shura-ne-ver-slezam": {
+    "videoId": "aBo5DxhJ12w",
+    "fallbackVideoIds": [
+      "PG4iD1FI9Xw"
+    ],
+    "title": "Анжелика Варум – Зимняя вишня",
+    "channel": "Анжелика Варум",
+    "startSec": 48
+  },
+  "1993-kay-metov-position-2": {
+    "videoId": "Wqe4M4iHw4Y",
+    "fallbackVideoIds": [],
+    "title": "Кай Метов - Position 2 (1998)",
+    "channel": "Кай Метов",
+    "startSec": 101
+  },
+  "1993-leonid-agutin-bosonogiy-malchik": {
+    "videoId": "IETmlaOGm2M",
+    "fallbackVideoIds": [
+      "IBMCeBMK5FY",
+      "bZnFUppr_rs"
+    ],
+    "title": "Леонид Агутин – Босоногий мальчик («Счастливый случай», 1993 г.)",
+    "channel": "Леонид Агутин | Фан-Зона",
+    "startSec": 26
+  },
+  "1993-linda-malo-ognya": {
+    "videoId": "IwAuCdO62UU",
+    "fallbackVideoIds": [
+      "KHDoVCVU_-c",
+      "AagbrZA5KcI"
+    ],
+    "title": "Линда - Мало Огня",
+    "channel": "Линда",
+    "startSec": 44
   },
   "1993-mikhail-shufutinsky-3-sentyabrya": {
     "videoId": "WVRaaXTWmSE",
@@ -226,6 +342,16 @@
     "channel": "Группа На-На",
     "startSec": 56
   },
+  "1993-sektor-gaza-lirika-93": {
+    "videoId": "PaVeLLZePD0",
+    "fallbackVideoIds": [
+      "vajmiCzqbUo",
+      "-gGvSEojSmM"
+    ],
+    "title": "СЕКТОР ГАЗА - Лирика (Официальный клип)",
+    "channel": "Video Studio",
+    "startSec": 48
+  },
   "1993-valeriy-syutkin-7000-nad-zemley": {
     "videoId": "OHi47Jwq1Sk",
     "fallbackVideoIds": [
@@ -235,12 +361,281 @@
     "channel": "Валерий Сюткин",
     "startSec": 34
   },
+  "1994-agata-kristi-opium-dlya-nikogo": {
+    "videoId": "jD6YbqDnq8k",
+    "fallbackVideoIds": [
+      "s8BrffDg3bA"
+    ],
+    "title": "Опиум Для Никого",
+    "channel": "Агата Кристи",
+    "startSec": 52
+  },
+  "1994-chizh-o-lyubvi": {
+    "videoId": "dL-VxP_wbbk",
+    "fallbackVideoIds": [
+      "0ET1971tUaE",
+      "ukj46NMo2C4"
+    ],
+    "title": "Чиж & Co - О любви (Аудио)",
+    "channel": "Navigator Records",
+    "startSec": 37
+  },
   "1994-igor-nikolaev-vypyem-za-lyubov": {
     "videoId": "ozYjakb_py4",
     "fallbackVideoIds": [],
     "title": "Игорь Николаев - ВЫПЬЕМ ЗА ЛЮБОВЬ | Официальный видеоклип",
     "channel": "Игорь Николаев",
     "startSec": 60
+  },
+  "1994-irina-bilyk-ty-miy": {
+    "videoId": "W_KK-jl9JhQ",
+    "fallbackVideoIds": [
+      "UoDHwJ34dHc",
+      "F2Vmn-J5Rg4"
+    ],
+    "title": "Ірина Білик - Ти мій (1995)",
+    "channel": "MAXIONIA",
+    "startSec": 46
+  },
+  "1994-leonid-agutin-hop-hey-lala-ley": {
+    "videoId": "mlhfnvTmaek",
+    "fallbackVideoIds": [],
+    "title": "Леонид Агутин – Хоп Хей Лала-Лей [Официальное видео]",
+    "channel": "Леонид Агутин",
+    "startSec": 55
+  },
+  "1994-lyube-kombat": {
+    "videoId": "kSnIIOqeYYo",
+    "fallbackVideoIds": [
+      "Enop9D-sdQ0",
+      "IGYc0R3q_0k"
+    ],
+    "title": "ЛЮБЭ  - Комбат",
+    "channel": "ZEBRA ",
+    "startSec": 44
+  },
+  "1994-natasha-koroleva-malenkaya-strana": {
+    "videoId": "7G-4stvjEwQ",
+    "fallbackVideoIds": [
+      "iHNupwlZUAw",
+      "0_1CEI6TYSI"
+    ],
+    "title": "Наташа Королева   Маленькая страна КЛИП  / 1995",
+    "channel": "Наташа Королёва",
+    "startSec": 33
+  },
+  "1994-nautilus-krylya": {
+    "videoId": "HWt-xY4gUJA",
+    "fallbackVideoIds": [
+      "Hoa8_wqnZvo",
+      "8s8IMeeS5qE"
+    ],
+    "title": "NAUTILUS POMPILIUS  - \"Крылья\".1995",
+    "channel": "Архив Nautilus Pompilius",
+    "startSec": 52
+  },
+  "1994-tatyana-ovsienko-zhenskoe-schaste": {
+    "videoId": "cmwNzq_Zxxs",
+    "fallbackVideoIds": [
+      "0gKIssmNuJc",
+      "uug2G0lyIUI"
+    ],
+    "title": "Татьяна Овсиенко - Женское счастье (Official Video, 1996) @MELOMAN-HIT",
+    "channel": "MELOMAN HIT",
+    "startSec": 42
+  },
+  "1994-valeriy-meladze-sera": {
+    "videoId": "d5bhQUEA5d4",
+    "fallbackVideoIds": [
+      "6GTm4e5rzPc",
+      "0OY1j4Pb_Bo"
+    ],
+    "title": "Валерий Меладзе - Сэра",
+    "channel": "Velvet Music",
+    "startSec": 49
+  },
+  "1995-agata-kristi-skazochnaya-tayga": {
+    "videoId": "_Le3iBaecOg",
+    "fallbackVideoIds": [
+      "0YjgnNlcKYY",
+      "09Kj-BUUWuQ"
+    ],
+    "title": "Агата Кристи - Сказочная тайга",
+    "channel": "StarPro",
+    "startSec": 103
+  },
+  "1995-alena-sviridova-rozoviy-flamingo": {
+    "videoId": "V8aQ8Tnz8Q4",
+    "fallbackVideoIds": [
+      "HmsCc6eQRpA",
+      "o_1LG9j-LnY"
+    ],
+    "title": "Алёна Свиридова - Розовый фламинго (Official Video) 1994",
+    "channel": "MELOMAN VIDEO",
+    "startSec": 62
+  },
+  "1995-andrey-gubin-malchik-brodyaga": {
+    "videoId": "mjh7TJjgurM",
+    "fallbackVideoIds": [],
+    "title": "Андрей Губин - Мальчик-бродяга | Official Video | 1995",
+    "channel": "Первое Музыкальное",
+    "startSec": 48
+  },
+  "1995-chizh-fantom": {
+    "videoId": "OaagAmLYSlU",
+    "fallbackVideoIds": [
+      "9XewOH8co2o",
+      "MDJlxMYjqPM"
+    ],
+    "title": "Чиж & Co - Фантом (Аудио)",
+    "channel": "Navigator Records",
+    "startSec": 48
+  },
+  "1995-irina-bilyk-tak-prosto": {
+    "videoId": "loeQ1BKpI6Q",
+    "fallbackVideoIds": [
+      "l2jCL7CK4L8",
+      "bI3hWMkqUOM"
+    ],
+    "title": "Ірина Білик - Так просто",
+    "channel": "yangol1",
+    "startSec": 45
+  },
+  "1995-ivanushki-tuchi": {
+    "videoId": "a38D1r5n-_0",
+    "fallbackVideoIds": [
+      "zTanw_DBnLA",
+      "HCksGqtUIuM"
+    ],
+    "title": "Иванушки International - Вселенная",
+    "channel": "USTAS-Music collection",
+    "startSec": 44
+  },
+  "1995-lada-dance-devochka-noch": {
+    "videoId": "f9cNNI65PqM",
+    "fallbackVideoIds": [],
+    "title": "Лада Дэнс - Девочка ночь",
+    "channel": "МЕДИАТЕКА ДЖЕМ",
+    "startSec": 42
+  },
+  "1995-sektor-gaza-30-let": {
+    "videoId": "HFg83HoNuCM",
+    "fallbackVideoIds": [
+      "hOt7OZGHyB4",
+      "UEu4At6nKCY"
+    ],
+    "title": "Сектор Газа   30 лет",
+    "channel": "Evgeny Rusich",
+    "startSec": 42
+  },
+  "1995-valeriy-meladze-krasivo": {
+    "videoId": "uhxnAHf0UzI",
+    "fallbackVideoIds": [
+      "dR9aMZ5HarY",
+      "VV1hvkVSwas"
+    ],
+    "title": "Валерий Меладзе - Не тревожь мне душу, скрипка",
+    "channel": "Velvet Music",
+    "startSec": 116
+  },
+  "1995-vopli-vidopliasova-vesna": {
+    "videoId": "X0DGNu6L0-8",
+    "fallbackVideoIds": [
+      "Q7KzEH3DQSY",
+      "tzG8VYMbFlo"
+    ],
+    "title": "Воплі Відоплясова - ВЕСНА",
+    "channel": "Воплі Відоплясова",
+    "startSec": 101
+  },
+  "1996-blestyashchie-tam-tolko-tam": {
+    "videoId": "-VITCJBvx7M",
+    "fallbackVideoIds": [
+      "F7XAQNRn638"
+    ],
+    "title": "Группа \"Блестящие\" - \"Только там\" (Официальное видео)",
+    "channel": "группа Блестящие - официальный канал",
+    "startSec": 44
+  },
+  "1996-el-kravchuk-nichogo-ne-boyus": {
+    "videoId": "tEJoYtR2vvQ",
+    "fallbackVideoIds": [
+      "NTAZ_oAoGcw",
+      "7IztrzHmRyA"
+    ],
+    "title": "EL Кравчук — Доля (Official video) (1997)",
+    "channel": "EL Кравчук",
+    "startSec": 179
+  },
+  "1996-ivanushki-tuchi-96": {
+    "videoId": "X5Z9-4JV99c",
+    "fallbackVideoIds": [
+      "rzou-7MOoSs",
+      "m3i1zv5SafI"
+    ],
+    "title": "ИВАНУШКИ Int. - Тучи",
+    "channel": "Иванушки International",
+    "startSec": 159
+  },
+  "1996-korol-i-shut-lesnik": {
+    "videoId": "lLiD0WRwGGA",
+    "fallbackVideoIds": [
+      "U1URs4yG-YY",
+      "iAJphgwS9x0"
+    ],
+    "title": "Король и Шут - Лесник",
+    "channel": "Nazghul007",
+    "startSec": 38
+  },
+  "1996-linda-vorona": {
+    "videoId": "54CkirSI-ms",
+    "fallbackVideoIds": [
+      "37kL4tI5kFg",
+      "BM9hh7zQNMY"
+    ],
+    "title": "Линда - Ворона",
+    "channel": "Линда",
+    "startSec": 40
+  },
+  "1996-maksim-fadeev-tantsy-na-steklah-early": {
+    "videoId": "U8bfSNIASds",
+    "fallbackVideoIds": [
+      "9O_5nbeX2BA",
+      "b0Ymw8ruTUk"
+    ],
+    "title": "Максим Фадеев - Беги по небу",
+    "channel": "МАКСИМ ФАДЕЕВ",
+    "startSec": 75
+  },
+  "1996-ruki-vverh-malysh": {
+    "videoId": "gPWNiCf4M-Q",
+    "fallbackVideoIds": [
+      "MuWQZyXrvaA",
+      "YeQ_GU2e29Y"
+    ],
+    "title": "Руки Вверх - Малыш",
+    "channel": "РУКИ ВВЕРХ!",
+    "startSec": 42
+  },
+  "1996-tatyana-bulanova-yasniy-moy-svet": {
+    "videoId": "C-2yoYYFCmM",
+    "fallbackVideoIds": [
+      "R8r8BX57RNM",
+      "ah8cIW6KWPM"
+    ],
+    "title": "Татьяна Буланова - Ясный мой свет (1996)",
+    "channel": "Татьяна Буланова",
+    "startSec": 44
+  },
+  "1996-valeriy-meladze-samba-belogo-motylka": {
+    "videoId": "SAUbHAwTJ-Y",
+    "fallbackVideoIds": [
+      "dXu6M0H_ti8",
+      "jPTK2S-0bbc"
+    ],
+    "title": "Валерий Меладзе - Самба белого мотылька",
+    "channel": "meladzeofficial",
+    "startSec": 63
   },
   "1998-ruki-vverh-kroshka-moya": {
     "videoId": "AwXKXl692KU",

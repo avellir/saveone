@@ -113,7 +113,16 @@ class YouTubeBridge {
   private playOriginSec = 0;
   private desiredVolume = 62.5;
   private desiredMuted = false;
+  private lastAppliedMuted: boolean | null = null;
   private fadeMultiplier = 1;
+
+  private isIOSDevice(): boolean {
+    if (typeof navigator === "undefined") return false;
+    return (
+      /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
+    );
+  }
 
   attachHost(el: HTMLElement): void {
     if (this.hostEl === el) return;
@@ -234,15 +243,26 @@ class YouTubeBridge {
 
   private correctedInitialSeek = false;
 
-  private syncPlayerAudioState(): void {
-    if (!this.player) return;
+  private applyVolumeOnly(): void {
+    if (!this.player || this.isIOSDevice()) return;
     try {
       const scaled = Math.max(
         0,
         Math.min(100, this.desiredVolume * this.fadeMultiplier)
       );
       this.player.setVolume(Math.round(scaled));
-      if (this.desiredMuted || this.desiredVolume <= 0.1) {
+    } catch {
+      // ignore
+    }
+  }
+
+  private applyMuteIfChanged(force = false): void {
+    if (!this.player) return;
+    const shouldMute = this.desiredMuted || this.desiredVolume <= 0.1;
+    if (!force && this.lastAppliedMuted === shouldMute) return;
+    this.lastAppliedMuted = shouldMute;
+    try {
+      if (shouldMute) {
         this.player.mute();
       } else {
         this.player.unMute();
@@ -285,11 +305,10 @@ class YouTubeBridge {
           typeof curNow === "number" && Number.isFinite(curNow)
             ? curNow
             : req.startSeconds;
-        // Start soft and fade in smoothly over 0.75s
-        this.fadeMultiplier = 0.12;
+        this.fadeMultiplier = this.isIOSDevice() ? 1 : 0.15;
+        this.applyVolumeOnly();
+        this.applyMuteIfChanged(false);
       }
-      // Re-apply volume/mute on PLAYING because YouTube can ignore pre-load setVolume()
-      this.syncPlayerAudioState();
 
       if (this.stallTimer !== null) {
         window.clearTimeout(this.stallTimer);
@@ -343,11 +362,12 @@ class YouTubeBridge {
     this.playOriginSec = req.startSeconds;
     this.desiredVolume = req.volume;
     this.desiredMuted = req.muted;
-    this.fadeMultiplier = 0.12;
+    this.fadeMultiplier = this.isIOSDevice() ? 1 : 0.15;
     this.clearTimers();
 
     try {
-      this.syncPlayerAudioState();
+      this.applyVolumeOnly();
+      this.applyMuteIfChanged(true);
 
       // Intentionally omit endSeconds so YouTube never emits a racy async ENDED event
       // into the next song; our pollTimer enforces exact cutoff cleanly.
@@ -361,7 +381,7 @@ class YouTubeBridge {
       return;
     }
 
-    // Nudge playback once after 1.5s if YouTube paused in CUED/UNSTARTED during iTunes->YouTube transition
+    // Nudge playback once after 1.5s if YouTube paused in CUED/UNSTARTED
     window.setTimeout(() => {
       if (this.activeToken !== token || this.startedPlaying) return;
       try {
@@ -371,16 +391,17 @@ class YouTubeBridge {
       }
     }, 1500);
 
-    // Watchdog: if video stays stuck/blocked for >4.5s without playing, try next candidate / fallback
+    // Watchdog: allow 6.5s for slower mobile/iPad Wi-Fi buffering before falling back to iTunes
     this.stallTimer = window.setTimeout(() => {
       if (this.activeToken !== token || this.startedPlaying) return;
       this.handleVideoError();
-    }, 4500);
+    }, 6500);
 
-    const YT_FADE_IN_SEC = 0.75;
-    const YT_FADE_OUT_SEC = 1.2;
+    const isIOS = this.isIOSDevice();
+    const YT_FADE_IN_SEC = 0.65;
+    const YT_FADE_OUT_SEC = 1.0;
 
-    // High-resolution 75ms poll for silky fade-in, fade-out, and smooth progress bar updates
+    // Poll current time once PLAYING; run smooth fade-in/fade-out on desktop (iOS ignores setVolume)
     this.pollTimer = window.setInterval(() => {
       if (
         this.activeToken !== token ||
@@ -405,19 +426,19 @@ class YouTubeBridge {
         const elapsed = Math.max(0, cur - this.playOriginSec);
         const remaining = Math.max(0, req.maxDurationSec - elapsed);
 
-        // Smooth fade-in (0.75s) and smooth fade-out (1.2s) before next song
-        let nextFade = 1;
-        if (playedSinceStart < YT_FADE_IN_SEC) {
-          const t = Math.max(0, Math.min(1, playedSinceStart / YT_FADE_IN_SEC));
-          nextFade = 0.12 + 0.88 * (t * t * (3 - 2 * t));
-        } else if (remaining < YT_FADE_OUT_SEC) {
-          const t = Math.max(0, Math.min(1, remaining / YT_FADE_OUT_SEC));
-          nextFade = Math.pow(t, 1.45);
-        }
-
-        if (Math.abs(nextFade - this.fadeMultiplier) > 0.02) {
-          this.fadeMultiplier = nextFade;
-          this.syncPlayerAudioState();
+        if (!isIOS) {
+          let nextFade = 1;
+          if (playedSinceStart < YT_FADE_IN_SEC) {
+            const t = Math.max(0, Math.min(1, playedSinceStart / YT_FADE_IN_SEC));
+            nextFade = 0.15 + 0.85 * (t * t * (3 - 2 * t));
+          } else if (remaining < YT_FADE_OUT_SEC) {
+            const t = Math.max(0, Math.min(1, remaining / YT_FADE_OUT_SEC));
+            nextFade = Math.pow(t, 1.45);
+          }
+          if (Math.abs(nextFade - this.fadeMultiplier) > 0.03) {
+            this.fadeMultiplier = nextFade;
+            this.applyVolumeOnly();
+          }
         }
 
         const progress = Math.min(1, elapsed / req.maxDurationSec);
@@ -428,21 +449,23 @@ class YouTubeBridge {
           done();
         }
       } else {
-        if (playedSinceStart < YT_FADE_IN_SEC) {
-          const t = Math.max(0, Math.min(1, playedSinceStart / YT_FADE_IN_SEC));
-          const nextFade = 0.12 + 0.88 * (t * t * (3 - 2 * t));
-          if (Math.abs(nextFade - this.fadeMultiplier) > 0.02) {
-            this.fadeMultiplier = nextFade;
-            this.syncPlayerAudioState();
+        if (!isIOS) {
+          if (playedSinceStart < YT_FADE_IN_SEC) {
+            const t = Math.max(0, Math.min(1, playedSinceStart / YT_FADE_IN_SEC));
+            const nextFade = 0.15 + 0.85 * (t * t * (3 - 2 * t));
+            if (Math.abs(nextFade - this.fadeMultiplier) > 0.03) {
+              this.fadeMultiplier = nextFade;
+              this.applyVolumeOnly();
+            }
+          } else if (this.fadeMultiplier < 0.99) {
+            this.fadeMultiplier = 1;
+            this.applyVolumeOnly();
           }
-        } else if (this.fadeMultiplier < 0.99) {
-          this.fadeMultiplier = 1;
-          this.syncPlayerAudioState();
         }
         const total = Number.isFinite(dur) && dur > 0 ? dur : Math.max(cur + 1, 180);
         req.onProgress(Math.min(1, cur / total), cur, total);
       }
-    }, 75);
+    }, 100);
   }
 
   async play(req: YouTubePlayRequest): Promise<void> {
@@ -480,12 +503,13 @@ class YouTubeBridge {
 
   setVolume(percent: number): void {
     this.desiredVolume = Math.max(0, Math.min(100, percent));
-    this.syncPlayerAudioState();
+    this.applyVolumeOnly();
+    this.applyMuteIfChanged(false);
   }
 
   setMuted(muted: boolean): void {
     this.desiredMuted = muted;
-    this.syncPlayerAudioState();
+    this.applyMuteIfChanged(false);
   }
 
   seekToSeconds(seconds: number): void {

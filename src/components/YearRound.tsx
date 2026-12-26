@@ -82,7 +82,7 @@ export function YearRound({
     };
   }, []);
 
-  // Sequential audition reveal loop (15-second hook preview per song with smooth transition beat)
+  // Sequential audition reveal loop (15-second hook preview per song)
   useEffect(() => {
     if (phase !== "revealing" || songs.length === 0) return;
 
@@ -95,32 +95,18 @@ export function YearRound({
       audioEngine.preload(nextSong.id);
     }
 
-    let advanceTimer: number | null = null;
-    // Brief 220ms lead-in for cards 2..10 so the previous fade-out settles cleanly as the new card glides in
-    const startDelayMs = currentIndex === 0 ? 0 : 220;
-    const startTimer = window.setTimeout(() => {
-      void audioEngine.play(song.id, {
-        maxDurationSec: REVEAL_PREVIEW_SEC,
-        skipDeezerIntro: true,
-        demoDurationMs: 3600,
-        onEnded: () => {
-          advanceTimer = window.setTimeout(() => {
-            if (currentIndex + 1 < songs.length) {
-              setRevealedCount((c) => Math.min(songs.length, c + 1));
-            } else {
-              setPhase("picking");
-            }
-          }, 140);
-        },
-      });
-    }, startDelayMs);
-
-    return () => {
-      window.clearTimeout(startTimer);
-      if (advanceTimer !== null) {
-        window.clearTimeout(advanceTimer);
-      }
-    };
+    void audioEngine.play(song.id, {
+      maxDurationSec: REVEAL_PREVIEW_SEC,
+      skipDeezerIntro: true,
+      demoDurationMs: 3600,
+      onEnded: () => {
+        if (currentIndex + 1 < songs.length) {
+          setRevealedCount((c) => Math.min(songs.length, c + 1));
+        } else {
+          setPhase("picking");
+        }
+      },
+    });
   }, [phase, revealedCount, songs]);
 
   // Intermission 3-2-1 countdown
