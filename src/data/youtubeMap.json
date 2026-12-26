@@ -9,6 +9,15 @@
     "channel": "Ирина Аллегрова",
     "startSec": 52
   },
+  "1990-kar-men-london-goodbye": {
+    "videoId": "zCd1cYnG4LI",
+    "fallbackVideoIds": [
+      "ylpNEb31k4U"
+    ],
+    "title": "Car-man «Лондон, гуд бай» (1990)",
+    "channel": "Good Old Times",
+    "startSec": 119
+  },
   "1990-kino-konchitsya-leto": {
     "videoId": "6VqiMQoMXmw",
     "fallbackVideoIds": [
