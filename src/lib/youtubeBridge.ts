@@ -1,0 +1,392 @@
+declare global {
+  interface Window {
+    YT?: {
+      Player: new (
+        element: HTMLElement | string,
+        options: {
+          width?: number | string;
+          height?: number | string;
+          videoId?: string;
+          playerVars?: Record<string, number | string>;
+          events?: {
+            onReady?: (e: { target: YTPlayerInstance }) => void;
+            onStateChange?: (e: { data: number; target: YTPlayerInstance }) => void;
+            onError?: (e: { data: number }) => void;
+          };
+        }
+      ) => YTPlayerInstance;
+      PlayerState: {
+        UNSTARTED: number;
+        ENDED: number;
+        PLAYING: number;
+        PAUSED: number;
+        BUFFERING: number;
+        CUED: number;
+      };
+    };
+    onYouTubeIframeAPIReady?: () => void;
+  }
+}
+
+interface YTPlayerInstance {
+  loadVideoById(args: {
+    videoId: string;
+    startSeconds?: number;
+    endSeconds?: number;
+  }): void;
+  playVideo(): void;
+  pauseVideo(): void;
+  stopVideo(): void;
+  seekTo(seconds: number, allowSeekAhead?: boolean): void;
+  setVolume(volume: number): void;
+  mute(): void;
+  unMute(): void;
+  getCurrentTime(): number;
+  getDuration(): number;
+  getPlayerState(): number;
+  destroy(): void;
+}
+
+export interface YouTubePlayRequest {
+  videoId: string;
+  fallbackVideoIds: string[];
+  startSeconds: number;
+  maxDurationSec: number | null;
+  volume: number; // 0..100
+  muted: boolean;
+  onProgress: (progress: number, currentSec: number, durationSec: number) => void;
+  onPlayState: (isPaused: boolean) => void;
+  onEnded: () => void;
+  onFallbackNeeded: () => void;
+}
+
+let apiLoadPromise: Promise<void> | null = null;
+
+function ensureYouTubeApiLoaded(): Promise<void> {
+  if (typeof window === "undefined") return Promise.reject(new Error("SSR"));
+  if (window.YT?.Player) return Promise.resolve();
+  if (apiLoadPromise) return apiLoadPromise;
+
+  apiLoadPromise = new Promise<void>((resolve, reject) => {
+    const prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => {
+      prev?.();
+      resolve();
+    };
+    const existing = document.querySelector<HTMLScriptElement>(
+      'script[src="https://www.youtube.com/iframe_api"]'
+    );
+    if (!existing) {
+      const script = document.createElement("script");
+      script.src = "https://www.youtube.com/iframe_api";
+      script.async = true;
+      script.onerror = () => {
+        apiLoadPromise = null;
+        reject(new Error("Failed to load YouTube IFrame API"));
+      };
+      document.head.appendChild(script);
+    }
+    window.setTimeout(() => {
+      if (!window.YT?.Player) {
+        apiLoadPromise = null;
+        reject(new Error("YouTube IFrame API timeout"));
+      }
+    }, 9000);
+  });
+
+  return apiLoadPromise;
+}
+
+class YouTubeBridge {
+  private hostEl: HTMLElement | null = null;
+  private player: YTPlayerInstance | null = null;
+  private readyPromise: Promise<YTPlayerInstance> | null = null;
+
+  private activeToken = 0;
+  private activeReq: YouTubePlayRequest | null = null;
+  private candidateQueue: string[] = [];
+  private pollTimer: number | null = null;
+  private stallTimer: number | null = null;
+  private startedPlaying = false;
+
+  attachHost(el: HTMLElement): void {
+    if (this.hostEl === el) return;
+    this.hostEl = el;
+  }
+
+  detachHost(): void {
+    this.clearTimers();
+    this.activeToken++;
+    this.activeReq = null;
+    if (this.player) {
+      try {
+        this.player.destroy();
+      } catch {
+        // ignore
+      }
+      this.player = null;
+    }
+    this.readyPromise = null;
+    this.hostEl = null;
+  }
+
+  hasHost(): boolean {
+    return this.hostEl !== null;
+  }
+
+  private async ensurePlayer(): Promise<YTPlayerInstance> {
+    if (this.player) return this.player;
+    if (this.readyPromise) return this.readyPromise;
+    if (!this.hostEl) {
+      throw new Error("YouTube mini-player host not mounted");
+    }
+
+    const host = this.hostEl;
+    this.readyPromise = ensureYouTubeApiLoaded().then(
+      () =>
+        new Promise<YTPlayerInstance>((resolve, reject) => {
+          if (!window.YT?.Player) {
+            reject(new Error("YT.Player unavailable"));
+            return;
+          }
+          host.innerHTML = "";
+          const mountNode = document.createElement("div");
+          host.appendChild(mountNode);
+
+          const instance = new window.YT.Player(mountNode, {
+            width: "100%",
+            height: "100%",
+            playerVars: {
+              autoplay: 1,
+              controls: 1,
+              modestbranding: 1,
+              rel: 0,
+              playsinline: 1,
+              enablejsapi: 1,
+              origin: window.location.origin,
+            },
+            events: {
+              onReady: () => {
+                this.player = instance;
+                resolve(instance);
+              },
+              onStateChange: (ev) => {
+                this.handleStateChange(ev.data);
+              },
+              onError: () => {
+                this.handleVideoError();
+              },
+            },
+          });
+        })
+    );
+
+    try {
+      return await this.readyPromise;
+    } catch (err) {
+      this.readyPromise = null;
+      throw err;
+    }
+  }
+
+  private clearTimers(): void {
+    if (this.pollTimer !== null) {
+      window.clearInterval(this.pollTimer);
+      this.pollTimer = null;
+    }
+    if (this.stallTimer !== null) {
+      window.clearTimeout(this.stallTimer);
+      this.stallTimer = null;
+    }
+  }
+
+  private handleStateChange(state: number): void {
+    const req = this.activeReq;
+    if (!req || !window.YT) return;
+    const PS = window.YT.PlayerState;
+
+    if (state === PS.PLAYING) {
+      this.startedPlaying = true;
+      if (this.stallTimer !== null) {
+        window.clearTimeout(this.stallTimer);
+        this.stallTimer = null;
+      }
+      req.onPlayState(false);
+    } else if (state === PS.PAUSED) {
+      req.onPlayState(true);
+    } else if (state === PS.ENDED) {
+      const done = req.onEnded;
+      this.stop();
+      done();
+    }
+  }
+
+  private handleVideoError(): void {
+    const req = this.activeReq;
+    if (!req) return;
+    const token = this.activeToken;
+    const nextCandidate = this.candidateQueue.shift();
+    if (nextCandidate && this.player) {
+      this.loadCandidate(this.player, nextCandidate, req, token);
+      return;
+    }
+    const fallback = req.onFallbackNeeded;
+    this.stop();
+    fallback();
+  }
+
+  private loadCandidate(
+    player: YTPlayerInstance,
+    videoId: string,
+    req: YouTubePlayRequest,
+    token: number
+  ): void {
+    if (this.activeToken !== token) return;
+    this.startedPlaying = false;
+    this.clearTimers();
+
+    try {
+      player.setVolume(Math.round(req.volume));
+      if (req.muted) {
+        player.mute();
+      } else {
+        player.unMute();
+      }
+
+      const loadArgs: { videoId: string; startSeconds: number; endSeconds?: number } = {
+        videoId,
+        startSeconds: Math.max(0, Math.floor(req.startSeconds)),
+      };
+      if (req.maxDurationSec !== null) {
+        loadArgs.endSeconds = Math.ceil(req.startSeconds + req.maxDurationSec);
+      }
+      player.loadVideoById(loadArgs);
+    } catch {
+      this.handleVideoError();
+      return;
+    }
+
+    // Watchdog: if video stays stuck/blocked for >6.5s without playing, try fallback
+    this.stallTimer = window.setTimeout(() => {
+      if (this.activeToken !== token || this.startedPlaying) return;
+      this.handleVideoError();
+    }, 6500);
+
+    // Poll current time cleanly for card progress bar & exact 10s reveal cutoff
+    this.pollTimer = window.setInterval(() => {
+      if (this.activeToken !== token || !this.player || !this.activeReq) return;
+      const cur = this.player.getCurrentTime();
+      const dur = this.player.getDuration();
+      if (!Number.isFinite(cur)) return;
+
+      if (req.maxDurationSec !== null) {
+        const elapsed = Math.max(0, cur - req.startSeconds);
+        const progress = Math.min(1, elapsed / req.maxDurationSec);
+        req.onProgress(progress, cur, req.maxDurationSec);
+        if (this.startedPlaying && elapsed >= req.maxDurationSec) {
+          const done = req.onEnded;
+          this.stop();
+          done();
+        }
+      } else {
+        const total = Number.isFinite(dur) && dur > 0 ? dur : Math.max(cur + 1, 180);
+        req.onProgress(Math.min(1, cur / total), cur, total);
+      }
+    }, 150);
+  }
+
+  async play(req: YouTubePlayRequest): Promise<void> {
+    this.stop();
+    const token = ++this.activeToken;
+    this.activeReq = req;
+    this.candidateQueue = [...req.fallbackVideoIds];
+
+    try {
+      const player = await this.ensurePlayer();
+      if (this.activeToken !== token) return;
+      this.loadCandidate(player, req.videoId, req, token);
+    } catch {
+      if (this.activeToken !== token) return;
+      this.activeReq = null;
+      req.onFallbackNeeded();
+    }
+  }
+
+  pause(): void {
+    try {
+      this.player?.pauseVideo();
+    } catch {
+      // ignore
+    }
+  }
+
+  resume(): void {
+    try {
+      this.player?.playVideo();
+    } catch {
+      // ignore
+    }
+  }
+
+  setVolume(percent: number): void {
+    try {
+      this.player?.setVolume(Math.round(Math.max(0, Math.min(100, percent))));
+    } catch {
+      // ignore
+    }
+  }
+
+  setMuted(muted: boolean): void {
+    try {
+      if (muted) this.player?.mute();
+      else this.player?.unMute();
+    } catch {
+      // ignore
+    }
+  }
+
+  seekToSeconds(seconds: number): void {
+    if (!this.player) return;
+    try {
+      const dur = this.player.getDuration();
+      const clamped = Number.isFinite(dur) && dur > 0
+        ? Math.max(0, Math.min(dur - 0.5, seconds))
+        : Math.max(0, seconds);
+      this.player.seekTo(clamped, true);
+    } catch {
+      // ignore
+    }
+  }
+
+  seekFraction(fraction: number): void {
+    if (!this.player || !this.activeReq) return;
+    const clamped = Math.max(0, Math.min(0.99, fraction));
+    if (this.activeReq.maxDurationSec !== null) {
+      this.seekToSeconds(
+        this.activeReq.startSeconds + clamped * this.activeReq.maxDurationSec
+      );
+      return;
+    }
+    const dur = this.player.getDuration();
+    if (Number.isFinite(dur) && dur > 0) {
+      this.seekToSeconds(clamped * dur);
+    }
+  }
+
+  stop(): void {
+    this.activeToken++;
+    this.activeReq = null;
+    this.candidateQueue = [];
+    this.startedPlaying = false;
+    this.clearTimers();
+    if (this.player) {
+      try {
+        this.player.stopVideo();
+      } catch {
+        // ignore
+      }
+    }
+  }
+}
+
+export const youtubeBridge = new YouTubeBridge();

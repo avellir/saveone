@@ -14,6 +14,7 @@ import {
   loadPicks,
   loadTutorialSeen,
   loadVolume,
+  loadYouTubeMode,
   saveDeathmatch,
   saveFastMode,
   saveLanguage,
@@ -21,6 +22,7 @@ import {
   savePicks,
   saveTutorialSeen,
   saveVolume,
+  saveYouTubeMode,
 } from "@/lib/storage";
 import type {
   AppView,
@@ -38,6 +40,7 @@ import { TutorialModal } from "./TutorialModal";
 import { VinylBackdrop } from "./VinylBackdrop";
 import { YearRound } from "./YearRound";
 import { YourPicksView } from "./YourPicksView";
+import { YouTubeMiniPlayer } from "./YouTubeMiniPlayer";
 
 function shuffle<T>(items: T[]): T[] {
   const arr = [...items];
@@ -149,6 +152,7 @@ function SaveOneAppInner() {
   const [fastMode, setFastMode] = useState<boolean>(() => loadFastMode());
   const [volume, setVolume] = useState<number>(() => loadVolume());
   const [muted, setMuted] = useState<boolean>(() => loadMuted());
+  const [youtubeMode, setYoutubeMode] = useState<boolean>(() => loadYouTubeMode());
   const [tutorialSeen, setTutorialSeen] = useState<boolean>(() => loadTutorialSeen());
   const [deathmatch, setDeathmatch] = useState<DeathmatchState | null>(() => loadDeathmatch());
   const [deathmatchStack, setDeathmatchStack] = useState<DeathmatchState[]>([]);
@@ -159,13 +163,15 @@ function SaveOneAppInner() {
     progress: 0,
     isDemoFallback: false,
     source: "none",
+    youtubeMeta: null,
   });
 
-  // Sync audio volume & mute with audio engine
+  // Sync audio volume, mute, and YouTube Hook Mode with audio engine
   useEffect(() => {
     audioEngine.setVolume(volume);
     audioEngine.setMuted(muted);
-  }, [volume, muted]);
+    audioEngine.setYouTubeMode(youtubeMode);
+  }, [volume, muted, youtubeMode]);
 
   // Subscribe to audio engine updates
   useEffect(() => {
@@ -444,6 +450,24 @@ function SaveOneAppInner() {
         </div>
 
         <div className="top-bar-right">
+          <button
+            id="btn-toggle-yt-hooks"
+            type="button"
+            className="yt-mode-toggle"
+            aria-pressed={youtubeMode}
+            title="Toggle YouTube IFrame Hook & Full-Song Mode vs Classic Audio"
+            onClick={() => {
+              setYoutubeMode((prev) => {
+                const next = !prev;
+                saveYouTubeMode(next);
+                return next;
+              });
+            }}
+          >
+            <span className="yt-mode-dot" aria-hidden="true" />
+            <span>YT HOOKS</span>
+          </button>
+
           <div className="lang-switcher" role="group" aria-label="Language">
             {(["ru", "ua", "en"] as Language[]).map((code) => (
               <button
@@ -560,6 +584,8 @@ function SaveOneAppInner() {
           onBackToMenu={goToMenu}
         />
       )}
+
+      <YouTubeMiniPlayer audioState={audioState} enabled={youtubeMode} />
     </div>
   );
 }

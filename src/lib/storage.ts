@@ -130,3 +130,12 @@ export function saveDeathmatch(state: DeathmatchState | null): void {
   }
   safeSet(KEYS.deathmatch, JSON.stringify(state));
 }
+
+export function loadYouTubeMode(): boolean {
+  const raw = safeGet("saveone_sng_yt_mode_v1");
+  return raw === null ? true : raw === "true";
+}
+
+export function saveYouTubeMode(enabled: boolean): void {
+  safeSet("saveone_sng_yt_mode_v1", String(enabled));
+}

@@ -6,6 +6,7 @@ import { END_YEAR, START_YEAR, getSongsByYear } from "@/data/catalog";
 import { audioEngine, type AudioStateSnapshot } from "@/lib/audioEngine";
 import type { Copy } from "@/lib/i18n";
 import { resolveYearMediaClient } from "@/lib/mediaResolver";
+import { prefetchYearYouTubeClient } from "@/lib/youtubeResolver";
 import type { Song, SongVoteStat } from "@/types/game";
 import { SeekBar } from "./SeekBar";
 import { SongCover } from "./SongCover";
@@ -56,11 +57,16 @@ export function YearRound({
   const holdTimerRef = useRef<number | null>(null);
   const didHoldSkipRef = useRef(false);
 
-  // Resolve hybrid covers & previews for current year and prefetch next year
+  // Resolve hybrid covers, audio previews, and YouTube IDs for current & next year
   useEffect(() => {
     void resolveYearMediaClient(year).then(() => {
       if (year < END_YEAR) {
         void resolveYearMediaClient(year + 1);
+      }
+    });
+    void prefetchYearYouTubeClient(year).then(() => {
+      if (year < END_YEAR) {
+        void prefetchYearYouTubeClient(year + 1);
       }
     });
   }, [year]);
