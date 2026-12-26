@@ -78,7 +78,7 @@ const RAW_BY_YEAR: Record<number, CompactSong[]> = {
     ["irina-bilyk-ty-miy", "Ти мій", "Ірина Білик", "UA", 46, 22],
     ["lyube-kombat", "Комбат", "Любэ", "RU", 44, 24],
     ["valeriy-meladze-sera", "Сэра", "Валерий Меладзе", "GE", 48, 26],
-    ["skryabin-ptakhy", "Птахи", "Скрябін", "UA", 44, 23],
+    ["igor-nikolaev-vypyem-za-lyubov", "Выпьем за любовь", "Игорь Николаев", "RU", 60, 27],
     ["chizh-o-lyubvi", "О любви", "Чиж & Co", "RU", 50, 21],
     ["tatyana-ovsienko-zhenskoe-schaste", "Женское счастье", "Татьяна Овсиенко", "UA", 42, 16],
     ["leonid-agutin-hop-hey-lala-ley", "Хоп хей лала лей", "Леонид Агутин", "RU", 40, 19],
