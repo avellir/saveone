@@ -1,14 +1,4 @@
 {
-  "1990-agata-kristi-viva-kalman": {
-    "videoId": "I2DixtJoyw8",
-    "fallbackVideoIds": [
-      "WNuFZ3-CTNU",
-      "kuPhRRtjO00"
-    ],
-    "title": "Агата Кристи - Viva Kalman! (15 лет)",
-    "channel": "VideoFromRussia",
-    "startSec": 40
-  },
   "1990-irina-allegrova-strannik": {
     "videoId": "SZ5BSHCL8xc",
     "fallbackVideoIds": [
@@ -18,16 +8,6 @@
     "title": "АУДИО  Ирина Аллегрова \"Странник\"",
     "channel": "Ирина Аллегрова",
     "startSec": 50
-  },
-  "1990-kar-men-london-goodbye": {
-    "videoId": "UTgfMw4O9mg",
-    "fallbackVideoIds": [
-      "LOYa7apRw20",
-      "-d_PxBzxkIM"
-    ],
-    "title": "🎶 Лондон, гуд-бай! — группа «Кар-Мэн» | Музыка 90-х15.08.2026г",
-    "channel": "РетроМикс",
-    "startSec": 44
   },
   "1990-kino-konchitsya-leto": {
     "videoId": "6VqiMQoMXmw",
@@ -99,16 +79,6 @@
     "channel": "Omnistar East",
     "startSec": 45
   },
-  "1991-bogdan-titomir-delay-kak-ya": {
-    "videoId": "_OOQINpUjHg",
-    "fallbackVideoIds": [
-      "PKjDus0zjs8",
-      "urPkFi-6xME"
-    ],
-    "title": "Богдан Титомир — Делай как я | Хит 90-х • 4K Ремастер",
-    "channel": "BROKERSPOT",
-    "startSec": 34
-  },
   "1991-bravo-vasya": {
     "videoId": "43RDuxe7CzM",
     "fallbackVideoIds": [
@@ -128,16 +98,6 @@
     "title": "ДДТ — Что такое осень (Official Music Video)",
     "channel": "officialddt",
     "startSec": 44
-  },
-  "1991-irina-allegrova-mladshiy-leytenant": {
-    "videoId": "CPRTVCL9OOI",
-    "fallbackVideoIds": [
-      "_-nvcdBzDWs",
-      "PPcvG0J1Lrw"
-    ],
-    "title": "Ирина Аллегрова \"Младший лейтенант\" Легенды Ретро ФМ",
-    "channel": "Ирина Аллегрова",
-    "startSec": 48
   },
   "1991-kar-men-san-frantsisko": {
     "videoId": "I5lh4E9DlRA",

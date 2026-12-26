@@ -32,7 +32,6 @@ interface YTPlayerInstance {
   loadVideoById(args: {
     videoId: string;
     startSeconds?: number;
-    endSeconds?: number;
   }): void;
   playVideo(): void;
   pauseVideo(): void;
@@ -44,6 +43,7 @@ interface YTPlayerInstance {
   getCurrentTime(): number;
   getDuration(): number;
   getPlayerState(): number;
+  getVideoData?: () => { video_id?: string };
   destroy(): void;
 }
 
@@ -104,10 +104,13 @@ class YouTubeBridge {
 
   private activeToken = 0;
   private activeReq: YouTubePlayRequest | null = null;
+  private currentVideoId: string | null = null;
   private candidateQueue: string[] = [];
   private pollTimer: number | null = null;
   private stallTimer: number | null = null;
   private startedPlaying = false;
+  private startedPlayingAtMs = 0;
+  private playOriginSec = 0;
 
   attachHost(el: HTMLElement): void {
     if (this.hostEl === el) return;
@@ -118,6 +121,7 @@ class YouTubeBridge {
     this.clearTimers();
     this.activeToken++;
     this.activeReq = null;
+    this.currentVideoId = null;
     if (this.player) {
       try {
         this.player.destroy();
@@ -200,23 +204,56 @@ class YouTubeBridge {
     }
   }
 
+  private isCurrentVideoLoaded(): boolean {
+    if (!this.player || !this.currentVideoId) return false;
+    try {
+      const loadedId = this.player.getVideoData?.()?.video_id;
+      if (loadedId && loadedId !== this.currentVideoId) {
+        return false;
+      }
+    } catch {
+      // ignore if getVideoData unavailable
+    }
+    return true;
+  }
+
   private handleStateChange(state: number): void {
     const req = this.activeReq;
     if (!req || !window.YT) return;
     const PS = window.YT.PlayerState;
 
     if (state === PS.PLAYING) {
-      this.startedPlaying = true;
+      if (!this.isCurrentVideoLoaded()) return;
+      if (!this.startedPlaying) {
+        this.startedPlaying = true;
+        this.startedPlayingAtMs = performance.now();
+        // Record actual playback anchor so a slightly clamped startSeconds never cuts short
+        const cur = this.player?.getCurrentTime();
+        this.playOriginSec =
+          typeof cur === "number" && Number.isFinite(cur)
+            ? cur
+            : req.startSeconds;
+      }
       if (this.stallTimer !== null) {
         window.clearTimeout(this.stallTimer);
         this.stallTimer = null;
       }
       req.onPlayState(false);
     } else if (state === PS.PAUSED) {
-      req.onPlayState(true);
+      if (this.startedPlaying) {
+        req.onPlayState(true);
+      }
     } else if (state === PS.ENDED) {
+      // Ignore stale ENDED events fired asynchronously by the previous video!
+      if (
+        !this.startedPlaying ||
+        !this.isCurrentVideoLoaded() ||
+        performance.now() - this.startedPlayingAtMs < 1200
+      ) {
+        return;
+      }
       const done = req.onEnded;
-      this.stop();
+      this.pauseAndResetInternal();
       done();
     }
   }
@@ -231,7 +268,7 @@ class YouTubeBridge {
       return;
     }
     const fallback = req.onFallbackNeeded;
-    this.stop();
+    this.pauseAndResetInternal();
     fallback();
   }
 
@@ -242,7 +279,10 @@ class YouTubeBridge {
     token: number
   ): void {
     if (this.activeToken !== token) return;
+    this.currentVideoId = videoId;
     this.startedPlaying = false;
+    this.startedPlayingAtMs = 0;
+    this.playOriginSec = req.startSeconds;
     this.clearTimers();
 
     try {
@@ -253,39 +293,46 @@ class YouTubeBridge {
         player.unMute();
       }
 
-      const loadArgs: { videoId: string; startSeconds: number; endSeconds?: number } = {
+      // Intentionally omit endSeconds so YouTube never emits a racy async ENDED event
+      // into the next song; our pollTimer enforces exact 10s cutoff cleanly.
+      player.loadVideoById({
         videoId,
         startSeconds: Math.max(0, Math.floor(req.startSeconds)),
-      };
-      if (req.maxDurationSec !== null) {
-        loadArgs.endSeconds = Math.ceil(req.startSeconds + req.maxDurationSec);
-      }
-      player.loadVideoById(loadArgs);
+      });
     } catch {
       this.handleVideoError();
       return;
     }
 
-    // Watchdog: if video stays stuck/blocked for >6.5s without playing, try fallback
+    // Watchdog: if video stays stuck/blocked for >6.5s without playing, try next candidate / fallback
     this.stallTimer = window.setTimeout(() => {
       if (this.activeToken !== token || this.startedPlaying) return;
       this.handleVideoError();
     }, 6500);
 
-    // Poll current time cleanly for card progress bar & exact 10s reveal cutoff
+    // Poll current time ONLY once the new video is genuinely PLAYING
     this.pollTimer = window.setInterval(() => {
-      if (this.activeToken !== token || !this.player || !this.activeReq) return;
+      if (
+        this.activeToken !== token ||
+        !this.player ||
+        !this.activeReq ||
+        !this.startedPlaying ||
+        !this.isCurrentVideoLoaded()
+      ) {
+        return;
+      }
+
       const cur = this.player.getCurrentTime();
       const dur = this.player.getDuration();
       if (!Number.isFinite(cur)) return;
 
       if (req.maxDurationSec !== null) {
-        const elapsed = Math.max(0, cur - req.startSeconds);
+        const elapsed = Math.max(0, cur - this.playOriginSec);
         const progress = Math.min(1, elapsed / req.maxDurationSec);
         req.onProgress(progress, cur, req.maxDurationSec);
-        if (this.startedPlaying && elapsed >= req.maxDurationSec) {
+        if (elapsed >= req.maxDurationSec) {
           const done = req.onEnded;
-          this.stop();
+          this.pauseAndResetInternal();
           done();
         }
       } else {
@@ -296,7 +343,7 @@ class YouTubeBridge {
   }
 
   async play(req: YouTubePlayRequest): Promise<void> {
-    this.stop();
+    this.pauseAndResetInternal();
     const token = ++this.activeToken;
     this.activeReq = req;
     this.candidateQueue = [...req.fallbackVideoIds];
@@ -349,9 +396,10 @@ class YouTubeBridge {
     if (!this.player) return;
     try {
       const dur = this.player.getDuration();
-      const clamped = Number.isFinite(dur) && dur > 0
-        ? Math.max(0, Math.min(dur - 0.5, seconds))
-        : Math.max(0, seconds);
+      const clamped =
+        Number.isFinite(dur) && dur > 0
+          ? Math.max(0, Math.min(dur - 0.5, seconds))
+          : Math.max(0, seconds);
       this.player.seekTo(clamped, true);
     } catch {
       // ignore
@@ -363,7 +411,7 @@ class YouTubeBridge {
     const clamped = Math.max(0, Math.min(0.99, fraction));
     if (this.activeReq.maxDurationSec !== null) {
       this.seekToSeconds(
-        this.activeReq.startSeconds + clamped * this.activeReq.maxDurationSec
+        this.playOriginSec + clamped * this.activeReq.maxDurationSec
       );
       return;
     }
@@ -373,19 +421,26 @@ class YouTubeBridge {
     }
   }
 
-  stop(): void {
+  private pauseAndResetInternal(): void {
     this.activeToken++;
     this.activeReq = null;
+    this.currentVideoId = null;
     this.candidateQueue = [];
     this.startedPlaying = false;
+    this.startedPlayingAtMs = 0;
     this.clearTimers();
     if (this.player) {
       try {
-        this.player.stopVideo();
+        // Use pauseVideo() rather than stopVideo() so YouTube never fires an async ENDED event
+        this.player.pauseVideo();
       } catch {
         // ignore
       }
     }
+  }
+
+  stop(): void {
+    this.pauseAndResetInternal();
   }
 }
 

@@ -33,10 +33,11 @@ interface CacheEntry {
 const ytCache = new Map<string, CacheEntry>();
 const ytInflight = new Map<string, Promise<ResolvedYouTubeVideo | null>>();
 
-const BAD_TITLE_RE =
-  /\b(karaoke|караоке|instrumental|минус|минусовка|cover|кавер|slowed|sped up|nightcore|8d|reverb|1 hour|10 hours|час|reaction|реакция|tutorial|разбор|аккорды|guitar lesson|piano tutorial|ringtone|remix|ремикс)\b/i;
+const LIVE_OR_BAD_RE =
+  /(?:^|[\s([\-–—.,!|])(live|лайв|концерт|concert|выступление|выступ|песня\s*[-–]?\s*\d{2,4}|песня года|голубой огон|новогодн|фестиваль|нашествие|олимпийск|лужники|юбилейн|15 лет|20 лет|25 лет|30 лет|акустик|acoustic|unplugged|квартирник|авторадио|эфир|дискотека\s*\d{2}|легенды ретро|супердискотека|телевидени|советском тв|ремастер|karaoke|караоке|instrumental|минус|минусовк|cover|кавер|slowed|sped up|nightcore|8d|reverb|1 hour|10 hours|reaction|реакция|tutorial|разбор|аккорды|guitar lesson|piano|ringtone|remix|ремикс|пародия|parody)(?:$|[\s)\]\-–—.,!|])/i;
 
-const GOOD_AUDIO_RE = /\b(topic|official audio|audio|премьера трека|lyric)\b/i;
+const GOOD_STUDIO_RE =
+  /\b(topic|official audio|audio|премьера трека|official music video|official video|официальный клип|официальное аудио|клип|lyric)\b/i;
 
 async function fetchTextWithTimeout(url: string): Promise<string | null> {
   const controller = new AbortController();
@@ -90,6 +91,12 @@ async function checkEmbeddable(videoId: string): Promise<OEmbedResult | null> {
 
 function scoreVideo(song: Song, title: string, channel: string): number {
   const combined = `${title} ${channel}`.toLowerCase();
+
+  // Strictly reject live concerts, TV performances, karaoke, covers, and remixes
+  if (LIVE_OR_BAD_RE.test(combined) && !LIVE_OR_BAD_RE.test(song.title)) {
+    return -100;
+  }
+
   const cleanTitle = song.title.replace(/\s*\([^)]*\)\s*/g, " ").trim().toLowerCase();
   const cleanArtist = song.artist
     .split(/\b(?:feat\.?|ft\.?|&|,|и)\b/i)[0]
@@ -100,13 +107,10 @@ function scoreVideo(song: Song, title: string, channel: string): number {
   if (cleanTitle && combined.includes(cleanTitle)) score += 45;
   if (cleanArtist && combined.includes(cleanArtist)) score += 35;
 
-  // Strongly prefer studio Topic / Official Audio tracks (no long video intros!)
-  if (channel.toLowerCase().endsWith("- topic")) score += 38;
-  else if (GOOD_AUDIO_RE.test(combined)) score += 20;
+  // Strongly prefer studio Topic / Official Audio masters
+  if (channel.toLowerCase().endsWith("- topic")) score += 45;
+  else if (GOOD_STUDIO_RE.test(combined)) score += 22;
 
-  if (BAD_TITLE_RE.test(combined) && !BAD_TITLE_RE.test(song.title)) {
-    score -= 60;
-  }
   return score;
 }
 
@@ -157,10 +161,11 @@ async function searchYouTubeEmbeddable(
     .trim();
   const cleanTitle = song.title.replace(/\s*\([^)]*\)\s*/g, " ").trim();
 
-  // First try studio audio / Topic track so chorusStartSec aligns accurately
+  // Search studio Topic / Official Audio masters first so there are no live rips or talking intros
   const queries = [
-    `${cleanArtist} ${cleanTitle} Topic audio`,
-    `${cleanArtist} ${cleanTitle}`,
+    `${cleanArtist} ${cleanTitle} "Provided to YouTube"`,
+    `${cleanArtist} ${cleanTitle} official audio`,
+    `${cleanArtist} ${cleanTitle} studio`,
   ];
 
   const scored: {
@@ -179,7 +184,7 @@ async function searchYouTubeEmbeddable(
       const oe = await checkEmbeddable(id);
       if (!oe) continue;
       const score = scoreVideo(song, oe.title, oe.author_name);
-      if (score >= 25) {
+      if (score >= 45) {
         scored.push({
           videoId: id,
           title: oe.title,
@@ -187,11 +192,11 @@ async function searchYouTubeEmbeddable(
           score,
         });
       }
-      if (scored.length >= 3 && scored.some((c) => c.score >= 85)) {
+      if (scored.length >= 2 && scored.some((c) => c.score >= 95)) {
         break;
       }
     }
-    if (scored.some((c) => c.score >= 70)) break;
+    if (scored.some((c) => c.score >= 85)) break;
   }
 
   if (scored.length === 0) return null;
