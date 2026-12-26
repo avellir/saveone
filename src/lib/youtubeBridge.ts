@@ -326,15 +326,26 @@ class YouTubeBridge {
       }
 
       // Intentionally omit endSeconds so YouTube never emits a racy async ENDED event
-      // into the next song; our pollTimer enforces exact 10s cutoff cleanly.
+      // into the next song; our pollTimer enforces exact cutoff cleanly.
       player.loadVideoById({
         videoId,
         startSeconds: Math.max(0, Math.floor(req.startSeconds)),
       });
+      player.playVideo();
     } catch {
       this.handleVideoError();
       return;
     }
+
+    // Nudge playback once after 1.5s if YouTube paused in CUED/UNSTARTED during iTunes->YouTube transition
+    window.setTimeout(() => {
+      if (this.activeToken !== token || this.startedPlaying) return;
+      try {
+        player.playVideo();
+      } catch {
+        // ignore
+      }
+    }, 1500);
 
     // Watchdog: if video stays stuck/blocked for >4.5s without playing, try next candidate / fallback
     this.stallTimer = window.setTimeout(() => {

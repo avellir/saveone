@@ -178,6 +178,19 @@ function SaveOneAppInner() {
     return audioEngine.subscribe(setAudioState);
   }, []);
 
+  // Unlock persistent HTMLAudioElement on first tap/click for iPad/iOS Safari continuation
+  useEffect(() => {
+    const unlock = () => {
+      audioEngine.unlockFromUserGesture();
+    };
+    window.addEventListener("pointerdown", unlock, { passive: true });
+    window.addEventListener("touchstart", unlock, { passive: true });
+    return () => {
+      window.removeEventListener("pointerdown", unlock);
+      window.removeEventListener("touchstart", unlock);
+    };
+  }, []);
+
   // Global Spacebar pause/resume shortcut
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {

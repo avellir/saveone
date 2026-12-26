@@ -11,7 +11,7 @@ import type { Song, SongVoteStat } from "@/types/game";
 import { SeekBar } from "./SeekBar";
 import { SongCover } from "./SongCover";
 
-const REVEAL_PREVIEW_SEC = 10;
+const REVEAL_PREVIEW_SEC = 15;
 
 interface YearRoundProps {
   year: number;

@@ -28,7 +28,11 @@ type EndCallback = (songId: string) => void;
 
 const FADE_IN_SEC = 0.35;
 const FADE_OUT_SEC = 0.65;
-const DEEZER_INTRO_SKIP_SEC = 14;
+const DEEZER_INTRO_SKIP_SEC = 12;
+
+// Tiny silent WAV used once on first user tap to unlock HTMLAudioElement on iPad/iOS Safari
+const SILENT_WAV =
+  "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
 
 function hashString(input: string): number {
   let h = 2166136261;
@@ -44,12 +48,17 @@ function hashString(input: string): number {
  * 1) Official YouTube IFrame Mini-Player starting at exact chorusStartSec (when YT Hooks mode is ON)
  * 2) Self-hosted local clips (/media/clips/<id>.mp3)
  * 3) Pre-resolved & live iTunes official hook previews
- * 4) Deezer fallback previews (with smart 14s intro-skip & auto-refresh)
+ * 4) Deezer fallback previews (with smart intro-skip & auto-refresh)
  * 5) Graceful Web Audio synth fallback if no audio is available
+ *
+ * Uses ONE persistent gesture-unlocked HTMLAudioElement so transitions from
+ * YouTube -> iTunes/Deezer -> YouTube continue automatically on iPad/iOS Safari.
  */
 class SaveOneAudioEngine {
-  private audio: HTMLAudioElement | null = null;
-  private preloaded = new Map<string, HTMLAudioElement>();
+  private sharedAudio: HTMLAudioElement | null = null;
+  private audioUnlocked = false;
+  private activeAudio: HTMLAudioElement | null = null;
+  private revealSafetyTimer: number | null = null;
   private failedUrls = new Set<string>();
   private volume = 0.625;
   private muted = false;
@@ -79,6 +88,49 @@ class SaveOneAudioEngine {
   private synthDurationMs = 6500;
   private synthStepIndex = 0;
   private playToken = 0;
+
+  private getOrCreateSharedAudio(): HTMLAudioElement | null {
+    if (typeof window === "undefined") return null;
+    if (!this.sharedAudio) {
+      const el = new Audio();
+      el.preload = "auto";
+      el.setAttribute("playsinline", "true");
+      this.sharedAudio = el;
+    }
+    return this.sharedAudio;
+  }
+
+  /**
+   * Call once inside a user click/tap gesture so iOS/iPadOS Safari keeps
+   * sharedAudio unlocked when transitioning automatically from YouTube -> iTunes/Deezer.
+   */
+  unlockFromUserGesture(): void {
+    if (typeof window === "undefined" || this.audioUnlocked) return;
+    const el = this.getOrCreateSharedAudio();
+    if (!el) return;
+    // Do not interrupt if active audio is already playing
+    if (this.activeAudio) {
+      this.audioUnlocked = true;
+      return;
+    }
+    try {
+      el.src = SILENT_WAV;
+      el.volume = 0;
+      const p = el.play();
+      if (p && typeof p.then === "function") {
+        p.then(() => {
+          this.audioUnlocked = true;
+          if (!this.activeAudio) {
+            el.pause();
+          }
+        }).catch(() => {
+          // Will retry on next user tap
+        });
+      }
+    } catch {
+      // ignore
+    }
+  }
 
   subscribe(listener: Listener): () => void {
     this.listeners.add(listener);
@@ -128,8 +180,8 @@ class SaveOneAudioEngine {
     const effective = this.muted
       ? 0
       : Math.max(0, Math.min(1, this.volume * multiplier));
-    if (this.audio) {
-      this.audio.volume = effective;
+    if (this.activeAudio) {
+      this.activeAudio.volume = effective;
     }
     if (this.source === "youtube") {
       youtubeBridge.setVolume(this.volume * 100 * multiplier);
@@ -149,21 +201,9 @@ class SaveOneAudioEngine {
     if (this.youtubeMode) {
       void resolveYouTubeClient(songId);
     }
-    const cached = getCachedSongMedia(songId);
-    const url = cached?.previewUrl;
-    if (!url || this.failedUrls.has(url) || this.preloaded.has(songId)) return;
-
-    const el = new Audio();
-    el.preload = "auto";
-    el.src = url;
-    el.onerror = () => {
-      this.failedUrls.add(url);
-      this.preloaded.delete(songId);
-    };
-    this.preloaded.set(songId, el);
-    if (this.preloaded.size > 14) {
-      const firstKey = this.preloaded.keys().next().value;
-      if (firstKey) this.preloaded.delete(firstKey);
+    // Warm metadata/URL cache only (keep sharedAudio untouched for iPad autoplay unlock)
+    if (!isCachedAudioFresh(songId)) {
+      void resolveSongMediaClient(songId);
     }
   }
 
@@ -178,17 +218,17 @@ class SaveOneAudioEngine {
       return;
     }
 
-    if (this.audio) {
+    if (this.activeAudio) {
       const rawDur =
-        Number.isFinite(this.audio.duration) && this.audio.duration > 0
-          ? this.audio.duration
+        Number.isFinite(this.activeAudio.duration) && this.activeAudio.duration > 0
+          ? this.activeAudio.duration
           : this.windowStartSec + this.windowDurationSec;
       const effectiveDur = this.capWindowEnd
         ? Math.min(this.windowDurationSec, Math.max(1, rawDur - this.windowStartSec))
         : rawDur;
       const targetTime = this.windowStartSec + clamped * effectiveDur;
       try {
-        this.audio.currentTime = Math.min(rawDur - 0.1, Math.max(0, targetTime));
+        this.activeAudio.currentTime = Math.min(rawDur - 0.1, Math.max(0, targetTime));
       } catch {
         // Ignore if not yet seekable
       }
@@ -202,6 +242,13 @@ class SaveOneAudioEngine {
       this.synthStartTime = performance.now();
       this.progress = clamped;
       this.emit();
+    }
+  }
+
+  private clearRevealSafetyTimer(): void {
+    if (this.revealSafetyTimer !== null) {
+      window.clearTimeout(this.revealSafetyTimer);
+      this.revealSafetyTimer = null;
     }
   }
 
@@ -224,6 +271,7 @@ class SaveOneAudioEngine {
     const skipDeezerIntro = options?.skipDeezerIntro ?? false;
     const retriedFresh = options?._retriedFresh ?? false;
     const skipYouTube = options?._skipYouTube ?? false;
+    const isSequentialReveal = Boolean(options?.onEnded && maxDurationSec !== null);
 
     this.currentSongId = songId;
     this.isPaused = false;
@@ -237,6 +285,13 @@ class SaveOneAudioEngine {
     this.windowDurationSec = maxDurationSec ?? 30;
     this.capWindowEnd = maxDurationSec !== null;
     this.emit();
+
+    const finishTrack = () => {
+      if (this.playToken !== token) return;
+      const cb = this.onEndedCb;
+      this.stopInternal(true);
+      cb?.(songId);
+    };
 
     // 1. Official YouTube IFrame Mini-Player with exact chorusStartSec (when enabled)
     if (this.youtubeMode && !skipYouTube && youtubeBridge.hasHost()) {
@@ -270,19 +325,11 @@ class SaveOneAudioEngine {
             this.emit();
           },
           onEnded: () => {
-            if (this.playToken !== token) return;
-            const cb = this.onEndedCb;
-            this.currentSongId = null;
-            this.isPaused = false;
-            this.progress = 1;
-            this.source = "none";
-            this.youtubeMeta = null;
-            this.emit();
-            cb?.(songId);
+            finishTrack();
           },
           onFallbackNeeded: () => {
             if (this.playToken !== token) return;
-            // Seamlessly fall back to our working iTunes/Deezer audio
+            // Seamlessly fall back to our unlocked iTunes/Deezer audio
             void this.play(songId, { ...options, _skipYouTube: true });
           },
         });
@@ -290,7 +337,7 @@ class SaveOneAudioEngine {
       }
     }
 
-    // 2. Local / Pre-Resolved iTunes / Deezer audio fallback
+    // 2. Local / Pre-Resolved iTunes / Deezer audio using the single gesture-unlocked HTMLAudioElement
     const hasCustomMediaBase = Boolean(process.env.NEXT_PUBLIC_MEDIA_BASE_URL?.trim());
     let resolved = isCachedAudioFresh(songId)
       ? getCachedSongMedia(songId)
@@ -315,17 +362,13 @@ class SaveOneAudioEngine {
       return;
     }
 
+    const audio = this.getOrCreateSharedAudio();
+    if (!audio) return;
+
     const previewSource: MediaSource = resolved?.previewSource ?? "local";
     this.source = previewSource;
     this.isDemoFallback = false;
     this.emit();
-
-    const cachedEl = this.preloaded.get(songId);
-    const audio =
-      cachedEl && cachedEl.src === candidateUrl ? cachedEl : new Audio(candidateUrl);
-    if (cachedEl) {
-      this.preloaded.delete(songId);
-    }
 
     const shouldSkipIntro = skipDeezerIntro && previewSource === "deezer";
     let introApplied = false;
@@ -334,9 +377,9 @@ class SaveOneAudioEngine {
       if (introApplied || !shouldSkipIntro) return;
       const rawDur = audio.duration;
       if (Number.isFinite(rawDur) && rawDur > 0) {
-        const cap = maxDurationSec ?? 10;
+        const cap = maxDurationSec ?? 15;
         const offset =
-          rawDur > cap + 5
+          rawDur > cap + 4
             ? Math.min(DEEZER_INTRO_SKIP_SEC, Math.max(0, rawDur - cap - 0.5))
             : 0;
         this.windowStartSec = offset;
@@ -352,39 +395,11 @@ class SaveOneAudioEngine {
       }
     };
 
-    audio.currentTime = 0;
-    audio.volume = this.muted ? 0 : this.volume * 0.15;
-    this.audio = audio;
-
-    if (shouldSkipIntro) {
-      if (audio.readyState >= 1) {
-        applyStartOffsetIfNeeded();
-      } else {
-        audio.onloadedmetadata = () => {
-          if (this.playToken !== token) return;
-          applyStartOffsetIfNeeded();
-        };
-      }
-    }
-
-    const finishTrack = () => {
-      if (this.playToken !== token) return;
-      const cb = this.onEndedCb;
-      if (this.audio) {
-        this.audio.pause();
-        this.audio = null;
-      }
-      this.currentSongId = null;
-      this.isPaused = false;
-      this.progress = 1;
-      this.emit();
-      cb?.(songId);
-    };
-
     const handleStreamFailure = () => {
       if (this.playToken !== token) return;
       this.failedUrls.add(candidateUrl);
-      this.audio = null;
+      this.clearAudioHandlers(audio);
+      this.activeAudio = null;
       if (!retriedFresh && previewSource === "deezer") {
         void this.play(songId, { ...options, _retriedFresh: true, _skipYouTube: true });
         return;
@@ -392,8 +407,22 @@ class SaveOneAudioEngine {
       this.startSynthFallback(songId, token);
     };
 
+    this.clearAudioHandlers(audio);
+    audio.pause();
+    audio.src = candidateUrl;
+    audio.currentTime = 0;
+    audio.volume = this.muted ? 0 : this.volume * 0.15;
+    this.activeAudio = audio;
+
+    if (shouldSkipIntro) {
+      audio.onloadedmetadata = () => {
+        if (this.playToken !== token) return;
+        applyStartOffsetIfNeeded();
+      };
+    }
+
     audio.ontimeupdate = () => {
-      if (this.playToken !== token || !this.audio) return;
+      if (this.playToken !== token || this.activeAudio !== audio) return;
       if (shouldSkipIntro && !introApplied) {
         applyStartOffsetIfNeeded();
       }
@@ -438,8 +467,17 @@ class SaveOneAudioEngine {
       handleStreamFailure();
     };
 
+    // Safety net during sequential reveal so a stalled stream can NEVER freeze card progression
+    if (isSequentialReveal && maxDurationSec !== null) {
+      this.revealSafetyTimer = window.setTimeout(() => {
+        if (this.playToken !== token || this.isPaused) return;
+        finishTrack();
+      }, (maxDurationSec + 6) * 1000);
+    }
+
     try {
       await audio.play();
+      this.audioUnlocked = true;
       if (this.playToken === token && shouldSkipIntro && !introApplied) {
         applyStartOffsetIfNeeded();
       }
@@ -447,6 +485,16 @@ class SaveOneAudioEngine {
       if (this.playToken !== token) return;
       if (audio.error || audio.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
         handleStreamFailure();
+      } else if (isSequentialReveal) {
+        // On strict mobile/iPad browsers if autoplay still rejects after a YouTube track,
+        // don't freeze the reveal sequence forever — auto-advance cleanly after 3.5s
+        this.isPaused = true;
+        this.emit();
+        this.clearRevealSafetyTimer();
+        this.revealSafetyTimer = window.setTimeout(() => {
+          if (this.playToken !== token) return;
+          finishTrack();
+        }, 3500);
       } else {
         this.isPaused = true;
         this.emit();
@@ -462,6 +510,7 @@ class SaveOneAudioEngine {
       skipDeezerIntro?: boolean;
     }
   ): void {
+    this.unlockFromUserGesture();
     if (this.currentSongId === songId) {
       if (this.isPaused) {
         this.resume();
@@ -485,10 +534,11 @@ class SaveOneAudioEngine {
   pause(): void {
     if (!this.currentSongId || this.isPaused) return;
     this.isPaused = true;
+    this.clearRevealSafetyTimer();
     if (this.source === "youtube") {
       youtubeBridge.pause();
-    } else if (this.audio) {
-      this.audio.pause();
+    } else if (this.activeAudio) {
+      this.activeAudio.pause();
     } else if (this.isDemoFallback) {
       this.synthElapsedMs += performance.now() - this.synthStartTime;
       this.clearSynthTimers();
@@ -501,8 +551,8 @@ class SaveOneAudioEngine {
     this.isPaused = false;
     if (this.source === "youtube") {
       youtubeBridge.resume();
-    } else if (this.audio) {
-      void this.audio.play().catch(() => {
+    } else if (this.activeAudio) {
+      void this.activeAudio.play().catch(() => {
         this.isPaused = true;
         this.emit();
       });
@@ -516,17 +566,22 @@ class SaveOneAudioEngine {
     this.stopInternal(true);
   }
 
+  private clearAudioHandlers(audio: HTMLAudioElement): void {
+    audio.onloadedmetadata = null;
+    audio.ontimeupdate = null;
+    audio.onended = null;
+    audio.onerror = null;
+  }
+
   private stopInternal(emitEvent: boolean): void {
     this.playToken++;
     this.onEndedCb = null;
+    this.clearRevealSafetyTimer();
     youtubeBridge.stop();
-    if (this.audio) {
-      this.audio.onloadedmetadata = null;
-      this.audio.ontimeupdate = null;
-      this.audio.onended = null;
-      this.audio.onerror = null;
-      this.audio.pause();
-      this.audio = null;
+    if (this.activeAudio) {
+      this.clearAudioHandlers(this.activeAudio);
+      this.activeAudio.pause();
+      this.activeAudio = null;
     }
     this.clearSynthTimers();
     this.currentSongId = null;
@@ -631,11 +686,7 @@ class SaveOneAudioEngine {
       this.emit();
       if (elapsed >= this.synthDurationMs) {
         const cb = this.onEndedCb;
-        this.clearSynthTimers();
-        this.currentSongId = null;
-        this.isPaused = false;
-        this.progress = 1;
-        this.emit();
+        this.stopInternal(true);
         cb?.(songId);
       }
     }, 80);
