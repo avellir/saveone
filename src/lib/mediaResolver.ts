@@ -13,9 +13,15 @@ interface PreResolvedEntry {
   source?: "itunes" | "deezer";
 }
 
+interface ClientCacheEntry {
+  data: ResolvedSongMedia;
+  fetchedAt: number;
+}
+
+const DEEZER_CLIENT_TTL_MS = 8 * 60 * 1000; // Refresh Deezer URLs before their 15m HMAC expires
 const PRE_RESOLVED = preResolvedRaw as Record<string, PreResolvedEntry>;
 
-const clientCache = new Map<string, ResolvedSongMedia>();
+const clientCache = new Map<string, ClientCacheEntry>();
 const pendingYears = new Map<number, Promise<void>>();
 const pendingIds = new Map<string, Promise<ResolvedSongMedia | null>>();
 const listeners = new Set<MediaListener>();
@@ -25,14 +31,29 @@ for (const [songId, entry] of Object.entries(PRE_RESOLVED)) {
   if (entry?.previewUrl) {
     const src = entry.source ?? "itunes";
     clientCache.set(songId, {
-      songId,
-      coverUrl: entry.coverUrl,
-      previewUrl: entry.previewUrl,
-      coverSource: entry.coverUrl ? src : "none",
-      previewSource: src,
-      resolvedAt: 0,
+      data: {
+        songId,
+        coverUrl: entry.coverUrl,
+        previewUrl: entry.previewUrl,
+        coverSource: entry.coverUrl ? src : "none",
+        previewSource: src,
+        resolvedAt: 0,
+      },
+      fetchedAt: 0, // permanent
     });
   }
+}
+
+function isStale(entry: ClientCacheEntry | undefined): boolean {
+  if (!entry) return true;
+  if (entry.data.previewSource === "deezer") {
+    return Date.now() - entry.fetchedAt > DEEZER_CLIENT_TTL_MS;
+  }
+  return false;
+}
+
+function setCached(songId: string, data: ResolvedSongMedia): void {
+  clientCache.set(songId, { data, fetchedAt: Date.now() });
 }
 
 function notify(): void {
@@ -49,15 +70,20 @@ export function subscribeMediaCache(listener: MediaListener): () => void {
 }
 
 export function getCachedSongMedia(songId: string): ResolvedSongMedia | undefined {
-  return clientCache.get(songId);
+  const entry = clientCache.get(songId);
+  if (!entry) return undefined;
+  return entry.data;
+}
+
+export function isCachedAudioFresh(songId: string): boolean {
+  return !isStale(clientCache.get(songId));
 }
 
 export function resolveYearMediaClient(year: number): Promise<void> {
-  // Only hit /api/media for songs in this year that aren't already pre-resolved
   const songs = getSongsByYear(year);
   const missingIds = songs
     .map((s) => s.id)
-    .filter((id) => !clientCache.has(id));
+    .filter((id) => isStale(clientCache.get(id)));
 
   if (missingIds.length === 0) {
     return Promise.resolve();
@@ -79,13 +105,13 @@ export function resolveYearMediaClient(year: number): Promise<void> {
       };
       if (payload.items) {
         for (const [id, item] of Object.entries(payload.items)) {
-          clientCache.set(id, item);
+          setCached(id, item);
         }
         notify();
       }
     })
     .catch(() => {
-      // Fall back gracefully to local / vinyl / synth
+      // Fall back gracefully
     })
     .finally(() => {
       pendingYears.delete(year);
@@ -96,26 +122,33 @@ export function resolveYearMediaClient(year: number): Promise<void> {
 }
 
 export async function resolveSongMediaClient(
-  songId: string
+  songId: string,
+  options?: { forceFresh?: boolean }
 ): Promise<ResolvedSongMedia | null> {
-  const cached = clientCache.get(songId);
-  if (cached) return cached;
-
-  // If the song's year batch request is already in flight, wait for it instead of duplicating
-  const yearPrefix = Number(songId.slice(0, 4));
-  const pendingYear = Number.isInteger(yearPrefix)
-    ? pendingYears.get(yearPrefix)
-    : undefined;
-  if (pendingYear) {
-    await pendingYear;
-    const afterBatch = clientCache.get(songId);
-    if (afterBatch) return afterBatch;
+  const forceFresh = options?.forceFresh ?? false;
+  const entry = clientCache.get(songId);
+  if (!forceFresh && entry && !isStale(entry)) {
+    return entry.data;
   }
 
-  const existing = pendingIds.get(songId);
+  if (!forceFresh) {
+    const yearPrefix = Number(songId.slice(0, 4));
+    const pendingYear = Number.isInteger(yearPrefix)
+      ? pendingYears.get(yearPrefix)
+      : undefined;
+    if (pendingYear) {
+      await pendingYear;
+      const afterBatch = clientCache.get(songId);
+      if (afterBatch && !isStale(afterBatch)) return afterBatch.data;
+    }
+  }
+
+  const key = forceFresh ? `${songId}:fresh` : songId;
+  const existing = pendingIds.get(key);
   if (existing) return existing;
 
-  const promise = fetch(`/api/media?id=${encodeURIComponent(songId)}`)
+  const url = `/api/media?id=${encodeURIComponent(songId)}${forceFresh ? "&fresh=1" : ""}`;
+  const promise = fetch(url, { cache: forceFresh ? "no-store" : "default" })
     .then(async (res) => {
       if (!res.ok) return null;
       const payload = (await res.json()) as {
@@ -123,22 +156,24 @@ export async function resolveSongMediaClient(
       };
       const item = payload.items?.[songId] ?? null;
       if (item) {
-        clientCache.set(songId, item);
+        setCached(songId, item);
         notify();
       }
       return item;
     })
     .catch(() => null)
     .finally(() => {
-      pendingIds.delete(songId);
+      pendingIds.delete(key);
     });
 
-  pendingIds.set(songId, promise);
+  pendingIds.set(key, promise);
   return promise;
 }
 
 export async function resolveSongsBatchClient(songIds: string[]): Promise<void> {
-  const missing = Array.from(new Set(songIds)).filter((id) => !clientCache.has(id));
+  const missing = Array.from(new Set(songIds)).filter((id) =>
+    isStale(clientCache.get(id))
+  );
   if (missing.length === 0) return;
 
   for (let i = 0; i < missing.length; i += 20) {
@@ -153,7 +188,7 @@ export async function resolveSongsBatchClient(songIds: string[]): Promise<void> 
       };
       if (payload.items) {
         for (const [id, item] of Object.entries(payload.items)) {
-          clientCache.set(id, item);
+          setCached(id, item);
         }
         notify();
       }
@@ -170,5 +205,5 @@ export function useResolvedSongMedia(songId: string): ResolvedSongMedia | undefi
     return subscribeMediaCache(() => setTick((t) => t + 1));
   }, []);
 
-  return clientCache.get(songId);
+  return clientCache.get(songId)?.data;
 }

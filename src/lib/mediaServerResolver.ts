@@ -28,8 +28,9 @@ interface CacheEntry {
   expiresAt: number;
 }
 
-const CACHE_TTL_MS = 3 * 60 * 60 * 1000; // 3 hours (safe for signed Deezer URLs)
-const MISS_TTL_MS = 15 * 60 * 1000; // 15 minutes for misses so transient blips recover
+const PERMANENT_CACHE_TTL_MS = 6 * 60 * 60 * 1000; // 6h for non-expiring iTunes/local
+const DEEZER_CACHE_TTL_MS = 6 * 60 * 1000; // 6m (Deezer signed preview URLs expire after ~15m!)
+const MISS_TTL_MS = 3 * 60 * 1000;
 const FETCH_TIMEOUT_MS = 5000;
 
 const mediaCache = new Map<string, CacheEntry>();
@@ -41,6 +42,26 @@ const CYRILLIC_TO_LATIN: Record<string, string> = {
   н: "n", о: "o", п: "p", р: "r", с: "s", т: "t", у: "u", ф: "f", х: "h",
   ц: "ts", ч: "ch", ш: "sh", щ: "shch", ъ: "", ы: "y", ь: "", э: "e",
   ю: "yu", я: "ya",
+};
+
+const ARTIST_ALIASES: Record<string, string[]> = {
+  "кар-мэн": ["car-man", "kar-men"],
+  "агата кристи": ["agatha christie", "agata kristi"],
+  "любэ": ["lube", "lyube"],
+  "чайф": ["chaif", "chayf"],
+  "бумбокс": ["boombox", "bumboks"],
+  "скриптонит": ["skryptonite", "skriptonit"],
+  "сплин": ["splean", "splin"],
+  "ірина білик": ["iryna bilyk", "irina bilyk"],
+  "тіна кароль": ["tina karol"],
+  "вєрка сердючка": ["verka serduchka"],
+  "океан ельзи": ["okean elzy"],
+  "скрябін": ["skryabin"],
+  "сектор газа": ["sektor gaza"],
+  "олег газманов": ["oleg gazmanov"],
+  "кай метов": ["kay metov"],
+  "макс корж": ["max korzh", "maks korzh"],
+  "виа гра": ["via gra", "nu virgos"],
 };
 
 function transliterate(input: string): string {
@@ -81,7 +102,14 @@ const PENALTY_TERMS = [
   "acoustic",
   "piano version",
   "made famous",
+  "vs ",
 ];
+
+function getArtistVariants(artist: string): string[] {
+  const base = artist.split(/\b(?:feat\.?|ft\.?|&|,|и)\b/i)[0].trim();
+  const aliases = ARTIST_ALIASES[base.toLowerCase()] ?? [];
+  return Array.from(new Set([base, ...aliases, transliterate(base)]));
+}
 
 function scoreCandidate(
   song: Song,
@@ -89,22 +117,19 @@ function scoreCandidate(
   candArtist: string,
   hasPreview: boolean
 ): number {
-  const targetTitleNorm = normalizeText(song.title);
+  const targetTitleNorm = normalizeText(song.title.replace(/\s*\([^)]*\)\s*/g, " "));
   const candTitleNorm = normalizeText(candTitle);
-  const targetTitleTokens = tokenize(song.title);
+  const targetTitleTokens = tokenize(song.title.replace(/\s*\([^)]*\)\s*/g, " "));
   const candTitleTokens = tokenize(candTitle);
-
-  const targetArtistTokens = tokenize(song.artist);
   const candArtistTokens = tokenize(candArtist);
 
   let score = 0;
 
-  // Title matching
   if (candTitleNorm === targetTitleNorm) {
     score += 55;
   } else if (
-    candTitleNorm.includes(targetTitleNorm) ||
-    targetTitleNorm.includes(candTitleNorm)
+    targetTitleNorm.length >= 4 &&
+    (candTitleNorm.includes(targetTitleNorm) || targetTitleNorm.includes(candTitleNorm))
   ) {
     score += 38;
   } else if (targetTitleTokens.length > 0) {
@@ -115,17 +140,19 @@ function scoreCandidate(
     score += Math.round(ratio * 42);
   }
 
-  // Artist matching
-  if (targetArtistTokens.length > 0 && candArtistTokens.length > 0) {
-    const matched = targetArtistTokens.filter((t) =>
-      candArtistTokens.some((ca) => ca === t || (t.length >= 4 && ca.includes(t)))
+  let bestArtistScore = -35;
+  for (const variant of getArtistVariants(song.artist)) {
+    const vTokens = tokenize(variant);
+    if (vTokens.length === 0 || candArtistTokens.length === 0) continue;
+    const matched = vTokens.filter((t) =>
+      candArtistTokens.some((ca) => ca === t || (t.length >= 4 && (ca.includes(t) || t.includes(ca))))
     );
-    const ratio = matched.length / targetArtistTokens.length;
-    score += Math.round(ratio * 40);
-    if (matched.length === 0) {
-      score -= 35;
+    if (matched.length > 0) {
+      const s = Math.round((matched.length / vTokens.length) * 40);
+      if (s > bestArtistScore) bestArtistScore = s;
     }
   }
+  score += bestArtistScore;
 
   // Penalize karaoke/remix/cover versions unless the target song itself includes the word
   const lowerCand = `${candTitle} ${candArtist}`.toLowerCase();
@@ -253,10 +280,10 @@ function upscaleItunesArtwork(url?: string): string | null {
 async function searchItunes(
   song: Song
 ): Promise<{ coverUrl: string | null; previewUrl: string | null; score: number } | null> {
-  const cleanArtist = song.artist.split(/\b(?:feat\.?|ft\.?|&|и)\b/i)[0].trim();
-  const term = `${cleanArtist} ${song.title}`;
-  // Query UA first (broad CIS + Ukrainian catalog), then KZ if needed
-  const storefronts = song.country === "KZ" ? ["KZ", "UA"] : ["UA", "KZ"];
+  const variants = getArtistVariants(song.artist);
+  const cleanTitle = song.title.replace(/\s*\([^)]*\)\s*/g, " ").trim();
+  const term = `${variants[0]} ${cleanTitle}`;
+  const storefronts = song.country === "UA" ? ["UA", "KZ", "US"] : ["KZ", "US", "UA"];
 
   let best: { coverUrl: string | null; previewUrl: string | null; score: number } | null = null;
 
@@ -283,12 +310,12 @@ async function searchItunes(
       }
     }
 
-    if (best && best.score >= 70 && best.previewUrl && best.coverUrl) {
+    if (best && best.score >= 65 && best.previewUrl && best.coverUrl) {
       break;
     }
   }
 
-  return best && best.score >= 38 ? best : null;
+  return best && best.score >= 42 ? best : null;
 }
 
 function checkLocalMedia(songId: string): {
@@ -397,45 +424,58 @@ async function resolveSongInternal(song: Song): Promise<ResolvedSongMedia> {
   };
 }
 
-export async function resolveSongMedia(songId: string): Promise<ResolvedSongMedia | null> {
+export async function resolveSongMedia(
+  songId: string,
+  options?: { forceFresh?: boolean }
+): Promise<ResolvedSongMedia | null> {
   const song = getSongById(songId);
   if (!song) return null;
 
   const now = Date.now();
-  const cached = mediaCache.get(songId);
-  if (cached && cached.expiresAt > now) {
-    return cached.data;
+  const forceFresh = options?.forceFresh ?? false;
+  if (!forceFresh) {
+    const cached = mediaCache.get(songId);
+    if (cached && cached.expiresAt > now) {
+      return cached.data;
+    }
   }
 
-  const pending = inflight.get(songId);
+  const inflightKey = forceFresh ? `${songId}:fresh` : songId;
+  const pending = inflight.get(inflightKey);
   if (pending) {
     return pending;
   }
 
   const promise = resolveSongInternal(song)
     .then((data) => {
-      const hasAny = Boolean(data.coverUrl || data.previewUrl);
+      const ttl =
+        data.previewSource === "deezer"
+          ? DEEZER_CACHE_TTL_MS
+          : data.coverUrl || data.previewUrl
+            ? PERMANENT_CACHE_TTL_MS
+            : MISS_TTL_MS;
       mediaCache.set(songId, {
         data,
-        expiresAt: Date.now() + (hasAny ? CACHE_TTL_MS : MISS_TTL_MS),
+        expiresAt: Date.now() + ttl,
       });
       return data;
     })
     .finally(() => {
-      inflight.delete(songId);
+      inflight.delete(inflightKey);
     });
 
-  inflight.set(songId, promise);
+  inflight.set(inflightKey, promise);
   return promise;
 }
 
 /**
  * Resolves a batch of song IDs with bounded concurrency to stay polite to
- * Deezer & iTunes rate limits while still loading a full 10-song year rapidly.
+ * Deezer & iTunes rate limits while still loading rapidly.
  */
 export async function resolveSongsBatch(
   songIds: string[],
-  concurrency = 4
+  concurrency = 3,
+  options?: { forceFresh?: boolean }
 ): Promise<Record<string, ResolvedSongMedia>> {
   const uniqueIds = Array.from(new Set(songIds)).slice(0, 40);
   const results: Record<string, ResolvedSongMedia> = {};
@@ -444,7 +484,7 @@ export async function resolveSongsBatch(
   async function worker() {
     while (cursor < uniqueIds.length) {
       const id = uniqueIds[cursor++];
-      const resolved = await resolveSongMedia(id);
+      const resolved = await resolveSongMedia(id, options);
       if (resolved) {
         results[id] = resolved;
       }

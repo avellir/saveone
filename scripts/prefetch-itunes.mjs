@@ -4,10 +4,8 @@
  * 600x600 artwork (artworkUrl100 -> 600x600bb) for the 1990-2026 SNG catalog
  * into src/data/preResolvedMedia.json.
  *
- * Groups queries by primary artist first (limit=100) to minimize API calls and
- * stay politely under Apple's Search API rate limit, then runs targeted track
- * lookups for any remaining unmatched songs. Saves progress incrementally so
- * it can be resumed anytime.
+ * Uses KZ, UA, US, and DE storefronts plus English/CIS artist aliases so
+ * Russian, Ukrainian, Belarusian, and Kazakh hits all match cleanly.
  *
  * Usage:
  *   npm run media:prefetch-itunes
@@ -24,6 +22,83 @@ const CYRILLIC_TO_LATIN = {
   н: "n", о: "o", п: "p", р: "r", с: "s", т: "t", у: "u", ф: "f", х: "h",
   ц: "ts", ч: "ch", ш: "sh", щ: "shch", ъ: "", ы: "y", ь: "", э: "e",
   ю: "yu", я: "ya",
+};
+
+const ARTIST_ALIASES = {
+  "кар-мэн": ["car-man", "kar-men"],
+  "агата кристи": ["agatha christie", "agata kristi"],
+  "любэ": ["lube", "lyube"],
+  "чайф": ["chaif", "chayf"],
+  "бумбокс": ["boombox", "bumboks"],
+  "скриптонит": ["skryptonite", "skriptonit"],
+  "сплин": ["splean", "splin"],
+  "ірина білик": ["iryna bilyk", "irina bilyk"],
+  "тіна кароль": ["tina karol"],
+  "вєрка сердючка": ["verka serduchka"],
+  "океан ельзи": ["okean elzy"],
+  "скрябін": ["skryabin"],
+  "воплі відоплясова": ["vopli vidopliasova"],
+  "плач єремії": ["plach yeremii"],
+  "тарас петриненко": ["taras petrynenko"],
+  "сектор газа": ["sektor gaza"],
+  "олег газманов": ["oleg gazmanov"],
+  "кай метов": ["kay metov"],
+  "макс корж": ["max korzh", "maks korzh"],
+  "руки вверх!": ["ruki vverh"],
+  "король и шут": ["korol i shut"],
+  "би-2": ["bi-2"],
+  "кино": ["kino"],
+  "звери": ["zveri"],
+  "земфира": ["zemfira"],
+  "виа гра": ["via gra", "nu virgos"],
+  "ляпис трубецкой": ["lyapis trubetskoy"],
+  "молчат дома": ["molchat doma"],
+  "макс барских": ["max barskih"],
+  "иван дорн": ["ivan dorn"],
+  "время и стекло": ["vremya i steklo"],
+  "артем пивоваров": ["artem pivovarov"],
+  "монеточка": ["monetochka"],
+  "грибы": ["griby"],
+  "ленинград": ["leningrad"],
+  "каста": ["kasta"],
+  "баста": ["basta"],
+  "елджей": ["eldzhey", "allj"],
+  "элджей": ["eldzhey", "allj"],
+  "дима билан": ["dima bilan"],
+  "валерий меладзе": ["valery meladze", "valeriy meladze"],
+  "григорий лепс": ["grigory leps", "grigoriy leps"],
+  "анжелика варум": ["anzhelika varum", "angelica varum"],
+  "татьяна овсиенко": ["tatyana ovsienko", "tatiana ovsienko"],
+  "наташа королёва": ["natasha koroleva"],
+  "ирина аллегрова": ["irina allegrova"],
+  "софия ротару": ["sofia rotaru"],
+  "ласковый май": ["laskoviy may", "laskovy may"],
+  "комбинация": ["kombinatsiya", "kombinaciya"],
+  "технология": ["tehnologiya", "tekhnologiya"],
+  "машина времени": ["mashina vremeni"],
+  "браво": ["bravo"],
+  "чиж & co": ["chizh"],
+  "ночные снайперы": ["nochnye snaypery"],
+  "смысловые галлюцинации": ["smyslovye gallyutsinatsii"],
+  "танцы минус": ["tantsy minus"],
+  "дискотека авария": ["diskoteka avariya"],
+  "отпетые мошенники": ["otpetye moshenniki"],
+  "иванушки international": ["ivanushki international"],
+  "гости из будущего": ["gosti iz buduschego", "gosti iz budushchego"],
+  "город 312": ["gorod 312"],
+  "банд'эрос": ["banderos", "band eros"],
+  "винтаж": ["vintazh", "vintage"],
+  "градусы": ["gradusy"],
+  "ёлка": ["yolka", "elka"],
+  "нюша": ["nyusha"],
+  "вера брежнева": ["vera brezhneva"],
+  "полина гагарина": ["polina gagarina"],
+  "тима белорусских": ["tima belorusskih"],
+  "ирина кайратовна": ["irina kairatovna"],
+  "три дня дождя": ["tri dnya dozhdya"],
+  "аигел": ["aigel"],
+  "моя мишель": ["moya mishel"],
+  "комната культуры": ["komnata kultury"],
 };
 
 function transliterate(input) {
@@ -64,15 +139,26 @@ const PENALTY_TERMS = [
   "acoustic",
   "piano version",
   "made famous",
+  "vs ",
   "live",
 ];
 
+function primaryArtist(artist) {
+  return artist.split(/\b(?:feat\.?|ft\.?|&|,|и)\b/i)[0].trim();
+}
+
+function getArtistVariants(artist) {
+  const base = primaryArtist(artist);
+  const lower = base.toLowerCase();
+  const aliases = ARTIST_ALIASES[lower] ?? [];
+  return Array.from(new Set([base, ...aliases, transliterate(base)]));
+}
+
 function scoreCandidate(song, candTitle, candArtist, hasPreview) {
-  const targetTitleNorm = normalizeText(song.title);
+  const targetTitleNorm = normalizeText(song.title.replace(/\s*\([^)]*\)\s*/g, " "));
   const candTitleNorm = normalizeText(candTitle);
-  const targetTitleTokens = tokenize(song.title);
+  const targetTitleTokens = tokenize(song.title.replace(/\s*\([^)]*\)\s*/g, " "));
   const candTitleTokens = tokenize(candTitle);
-  const targetArtistTokens = tokenize(song.artist);
   const candArtistTokens = tokenize(candArtist);
 
   let score = 0;
@@ -83,32 +169,38 @@ function scoreCandidate(song, candTitle, candArtist, hasPreview) {
     targetTitleNorm.length >= 4 &&
     (candTitleNorm.includes(targetTitleNorm) || targetTitleNorm.includes(candTitleNorm))
   ) {
-    score += 40;
+    score += 42;
   } else if (targetTitleTokens.length > 0) {
     const matched = targetTitleTokens.filter((t) =>
-      candTitleTokens.some((ct) => ct === t || (t.length >= 4 && ct.startsWith(t)))
+      candTitleTokens.some(
+        (ct) => ct === t || (t.length >= 4 && (ct.startsWith(t.slice(0, -1)) || t.startsWith(ct.slice(0, -1))))
+      )
     );
     const ratio = matched.length / targetTitleTokens.length;
     if (ratio < 0.5) return -100;
     score += Math.round(ratio * 44);
   }
 
-  if (targetArtistTokens.length > 0 && candArtistTokens.length > 0) {
-    const matched = targetArtistTokens.filter((t) =>
-      candArtistTokens.some((ca) => ca === t || (t.length >= 4 && ca.includes(t)))
+  // Score against all artist variants (including English Apple Music aliases like Car-Man, Agatha Christie)
+  let bestArtistScore = -40;
+  for (const variant of getArtistVariants(song.artist)) {
+    const vTokens = tokenize(variant);
+    if (vTokens.length === 0 || candArtistTokens.length === 0) continue;
+    const matched = vTokens.filter((t) =>
+      candArtistTokens.some((ca) => ca === t || (t.length >= 4 && (ca.includes(t) || t.includes(ca))))
     );
-    const ratio = matched.length / targetArtistTokens.length;
-    score += Math.round(ratio * 40);
-    if (matched.length === 0) {
-      score -= 40;
+    if (matched.length > 0) {
+      const s = Math.round((matched.length / vTokens.length) * 42);
+      if (s > bestArtistScore) bestArtistScore = s;
     }
   }
+  score += bestArtistScore;
 
   const lowerCand = `${candTitle} ${candArtist}`.toLowerCase();
   const lowerTarget = `${song.title} ${song.artist}`.toLowerCase();
   for (const bad of PENALTY_TERMS) {
     if (lowerCand.includes(bad) && !lowerTarget.includes(bad)) {
-      score -= bad === "live" ? 14 : 32;
+      score -= bad === "live" ? 12 : 34;
     }
   }
 
@@ -141,27 +233,20 @@ function parseCatalog() {
   return songs;
 }
 
-function primaryArtist(artist) {
-  return artist.split(/\b(?:feat\.?|ft\.?|&|,|и)\b/i)[0].trim();
-}
-
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-
 let consecutiveThrottle = 0;
 
-async function queryItunes(term, country = "UA", limit = 50) {
+async function queryItunes(term, country = "KZ", limit = 10) {
   const url = `https://itunes.apple.com/search?term=${encodeURIComponent(
     term
   )}&media=music&entity=song&country=${country}&limit=${limit}`;
 
-  for (let attempt = 0; attempt < 4; attempt++) {
+  for (let attempt = 0; attempt < 3; attempt++) {
     try {
-      const res = await fetch(url, {
-        headers: { Accept: "application/json" },
-      });
+      const res = await fetch(url, { headers: { Accept: "application/json" } });
       if (res.status === 403 || res.status === 429) {
         consecutiveThrottle++;
-        const waitMs = Math.min(25000, 4000 * (attempt + 1) * Math.min(3, consecutiveThrottle));
+        const waitMs = Math.min(20000, 3500 * (attempt + 1) * Math.min(3, consecutiveThrottle));
         console.log(`  [iTunes ${res.status}] cooling down ${Math.round(waitMs / 1000)}s...`);
         await sleep(waitMs);
         continue;
@@ -171,7 +256,7 @@ async function queryItunes(term, country = "UA", limit = 50) {
       const json = await res.json();
       return Array.isArray(json?.results) ? json.results : [];
     } catch {
-      await sleep(1500);
+      await sleep(1200);
     }
   }
   return [];
@@ -195,7 +280,7 @@ function pickBestMatch(song, items) {
       };
     }
   }
-  return best && best.score >= 52 ? best : null;
+  return best && best.score >= 55 ? best : null;
 }
 
 function saveManifest(manifest) {
@@ -216,68 +301,29 @@ async function main() {
     }
   }
 
-  const remaining = () => songs.filter((s) => !manifest[s.id]?.previewUrl);
-  console.log(`Catalog: ${songs.length} songs. Already pre-resolved: ${songs.length - remaining().length}.`);
+  const todo = songs.filter((s) => !manifest[s.id]?.previewUrl);
+  console.log(`Catalog: ${songs.length}. Already pre-resolved: ${songs.length - todo.length}. Remaining: ${todo.length}.`);
 
-  // Phase 1: Group multi-song artists first (1 call resolves up to 10 songs!)
-  const byArtist = new Map();
-  for (const song of remaining()) {
-    const key = primaryArtist(song.artist);
-    if (!byArtist.has(key)) byArtist.set(key, []);
-    byArtist.get(key).push(song);
-  }
-
-  const multiArtists = [...byArtist.entries()]
-    .filter(([, list]) => list.length >= 2)
-    .sort((a, b) => b[1].length - a[1].length);
-
-  console.log(`Phase 1: Batching ${multiArtists.length} multi-hit artists...`);
-  let calls = 0;
-
-  for (const [artist, artistSongs] of multiArtists) {
-    const items = await queryItunes(artist, "UA", 100);
-    calls++;
-    let hits = 0;
-    for (const song of artistSongs) {
-      const match = pickBestMatch(song, items);
-      if (match) {
-        manifest[song.id] = {
-          coverUrl: match.coverUrl,
-          previewUrl: match.previewUrl,
-          source: "itunes",
-        };
-        hits++;
-      }
-    }
-    if (hits > 0) {
-      saveManifest(manifest);
-    }
-    if (calls % 10 === 0) {
-      console.log(`  [${calls}/${multiArtists.length}] ${artist}: ${hits}/${artistSongs.length} | total resolved: ${Object.keys(manifest).length}/${songs.length}`);
-    }
-    await sleep(1400);
-  }
-
-  // Phase 2: Targeted song queries for remaining tracks
-  const todo = remaining();
-  console.log(`Phase 2: Targeted lookup for ${todo.length} remaining songs...`);
-  let idx = 0;
-  for (const song of todo) {
-    idx++;
-    const cleanArtist = primaryArtist(song.artist);
+  let resolvedNow = 0;
+  for (let i = 0; i < todo.length; i++) {
+    const song = todo[i];
     const cleanTitle = song.title.replace(/\s*\([^)]*\)\s*/g, " ").trim();
-    const country = song.country === "KZ" ? "KZ" : "UA";
-    const items = await queryItunes(`${cleanArtist} ${cleanTitle}`, country, 8);
-    let match = pickBestMatch(song, items);
+    const variants = getArtistVariants(song.artist);
+    const storefronts = song.country === "UA" ? ["UA", "KZ", "DE"] : ["KZ", "US", "UA"];
 
-    if (!match) {
-      await sleep(1400);
-      const items2 = await queryItunes(
-        `${transliterate(cleanArtist)} ${transliterate(cleanTitle)}`,
-        country === "UA" ? "KZ" : "UA",
-        8
-      );
-      match = pickBestMatch(song, items2);
+    let match = null;
+    for (const country of storefronts) {
+      const items = await queryItunes(`${variants[0]} ${cleanTitle}`, country, 8);
+      match = pickBestMatch(song, items);
+      if (match) break;
+
+      if (variants[1] && variants[1].toLowerCase() !== variants[0].toLowerCase()) {
+        await sleep(900);
+        const items2 = await queryItunes(`${variants[1]} ${cleanTitle}`, country, 8);
+        match = pickBestMatch(song, items2);
+        if (match) break;
+      }
+      await sleep(900);
     }
 
     if (match) {
@@ -286,17 +332,17 @@ async function main() {
         previewUrl: match.previewUrl,
         source: "itunes",
       };
+      resolvedNow++;
       saveManifest(manifest);
+      console.log(`  ✓ [${i + 1}/${todo.length}] ${song.id} => ${match.matchedArtist} — ${match.matchedTitle}`);
+    } else {
+      console.log(`  · [${i + 1}/${todo.length}] ${song.id} (${song.artist} — ${song.title}) -> will use live Deezer`);
     }
-
-    if (idx % 15 === 0 || idx === todo.length) {
-      console.log(`  [${idx}/${todo.length}] total iTunes hook matches: ${Object.keys(manifest).length}/${songs.length}`);
-    }
-    await sleep(1600);
+    await sleep(1000);
   }
 
   saveManifest(manifest);
-  console.log(`\nDone! Pre-resolved ${Object.keys(manifest).length}/${songs.length} songs with iTunes hook previews in ${OUT_PATH}`);
+  console.log(`\nAdded ${resolvedNow}. Total pre-resolved iTunes hooks: ${Object.keys(manifest).length}/${songs.length}`);
 }
 
 main();

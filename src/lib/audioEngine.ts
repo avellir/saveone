@@ -1,6 +1,7 @@
 import { getSongClipUrl } from "@/data/catalog";
 import {
   getCachedSongMedia,
+  isCachedAudioFresh,
   resolveSongMediaClient,
 } from "@/lib/mediaResolver";
 import type { MediaSource } from "@/lib/mediaServerResolver";
@@ -180,6 +181,7 @@ class SaveOneAudioEngine {
       maxDurationSec?: number | null;
       skipDeezerIntro?: boolean;
       demoDurationMs?: number;
+      _retriedFresh?: boolean;
     }
   ): Promise<void> {
     if (typeof window === "undefined") return;
@@ -188,6 +190,7 @@ class SaveOneAudioEngine {
     const token = ++this.playToken;
     const maxDurationSec = options?.maxDurationSec ?? null;
     const skipDeezerIntro = options?.skipDeezerIntro ?? false;
+    const retriedFresh = options?._retriedFresh ?? false;
 
     this.currentSongId = songId;
     this.isPaused = false;
@@ -202,9 +205,13 @@ class SaveOneAudioEngine {
     this.emit();
 
     const hasCustomMediaBase = Boolean(process.env.NEXT_PUBLIC_MEDIA_BASE_URL?.trim());
-    let resolved = getCachedSongMedia(songId);
+    let resolved = isCachedAudioFresh(songId)
+      ? getCachedSongMedia(songId)
+      : undefined;
     if (!resolved) {
-      resolved = (await resolveSongMediaClient(songId)) ?? undefined;
+      resolved =
+        (await resolveSongMediaClient(songId, { forceFresh: retriedFresh })) ??
+        undefined;
       if (this.playToken !== token) return;
     }
 
@@ -213,6 +220,10 @@ class SaveOneAudioEngine {
       (hasCustomMediaBase ? getSongClipUrl(songId) : null);
 
     if (!candidateUrl || this.failedUrls.has(candidateUrl)) {
+      if (!retriedFresh && resolved?.previewSource === "deezer") {
+        await this.play(songId, { ...options, _retriedFresh: true });
+        return;
+      }
       this.startSynthFallback(songId, token);
       return;
     }
@@ -248,7 +259,6 @@ class SaveOneAudioEngine {
           try {
             audio.currentTime = offset;
           } catch {
-            // Will retry on canplay if needed
             introApplied = false;
           }
         }
@@ -284,6 +294,18 @@ class SaveOneAudioEngine {
       cb?.(songId);
     };
 
+    const handleStreamFailure = () => {
+      if (this.playToken !== token) return;
+      this.failedUrls.add(candidateUrl);
+      this.audio = null;
+      if (!retriedFresh && previewSource === "deezer") {
+        // Signed Deezer preview URL likely expired — fetch a fresh signed URL and retry once
+        void this.play(songId, { ...options, _retriedFresh: true });
+        return;
+      }
+      this.startSynthFallback(songId, token);
+    };
+
     audio.ontimeupdate = () => {
       if (this.playToken !== token || !this.audio) return;
       if (shouldSkipIntro && !introApplied) {
@@ -309,7 +331,6 @@ class SaveOneAudioEngine {
         return;
       }
 
-      // Smooth fade-in at window start and fade-out at window end
       const remaining = effectiveDur - elapsedInWindow;
       if (elapsedInWindow < FADE_IN_SEC) {
         this.applyVolume(Math.max(0.15, elapsedInWindow / FADE_IN_SEC));
@@ -328,10 +349,7 @@ class SaveOneAudioEngine {
     };
 
     audio.onerror = () => {
-      if (this.playToken !== token) return;
-      this.failedUrls.add(candidateUrl);
-      this.audio = null;
-      this.startSynthFallback(songId, token);
+      handleStreamFailure();
     };
 
     try {
@@ -342,9 +360,7 @@ class SaveOneAudioEngine {
     } catch {
       if (this.playToken !== token) return;
       if (audio.error || audio.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
-        this.failedUrls.add(candidateUrl);
-        this.audio = null;
-        this.startSynthFallback(songId, token);
+        handleStreamFailure();
       } else {
         this.isPaused = true;
         this.emit();
