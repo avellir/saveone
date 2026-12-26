@@ -154,6 +154,87 @@ async function extractCandidateIds(query: string): Promise<string[]> {
   return Array.from(new Set(matches)).slice(0, 5);
 }
 
+/**
+ * Queries YouTube's crowd-sourced "Most Replayed" heatmap via youtubei/v1/next
+ * and picks the peak intensity timestamp in the middle of the song (14%..74%),
+ * backing up 2s so playback lands right on the start of the legendary chorus!
+ */
+async function detectMostReplayedHookSec(
+  videoId: string,
+  fallbackSec: number
+): Promise<number> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 2400);
+  try {
+    const res = await fetch(
+      "https://www.youtube.com/youtubei/v1/next?prettyPrint=false",
+      {
+        method: "POST",
+        signal: controller.signal,
+        headers: {
+          "Content-Type": "application/json",
+          "User-Agent": "Mozilla/5.0",
+        },
+        body: JSON.stringify({
+          context: {
+            client: {
+              clientName: "WEB",
+              clientVersion: "2.20240501.00.00",
+              hl: "en",
+              gl: "US",
+            },
+          },
+          videoId,
+        }),
+        cache: "no-store",
+      }
+    );
+    if (!res.ok) return fallbackSec;
+    const raw = await res.text();
+
+    const m1 = [
+      ...raw.matchAll(
+        /"startMillis":"(\d+)","durationMillis":"(\d+)","intensityScoreNormalized":([0-9.]+)/g
+      ),
+    ];
+    const m2 =
+      m1.length > 0
+        ? m1
+        : [
+            ...raw.matchAll(
+              /"timeRangeStartMillis":(\d+),"markerDurationMillis":(\d+),"intensityScoreNormalized":([0-9.]+)/g
+            ),
+          ];
+
+    if (m2.length < 10) return fallbackSec;
+
+    const markers = m2.map((m) => ({
+      startSec: Math.round(Number(m[1]) / 1000),
+      score: Number(m[3]),
+    }));
+
+    const totalSec = markers[markers.length - 1]?.startSec ?? 0;
+    if (totalSec < 60) return fallbackSec;
+
+    // Ignore 0:00 intro peak and final outro; pick peak replay intensity in [14%..74%]
+    const minSec = Math.max(22, Math.round(totalSec * 0.14));
+    const maxSec = Math.round(totalSec * 0.74);
+    const candidates = markers.filter(
+      (m) => m.startSec >= minSec && m.startSec <= maxSec && m.score >= 0.35
+    );
+    if (candidates.length === 0) return fallbackSec;
+
+    candidates.sort((a, b) => b.score - a.score);
+    const peak = candidates[0];
+    // Back up 2 seconds so we catch the downbeat/first lyric of the chorus
+    return Math.max(18, peak.startSec - 2);
+  } catch {
+    return fallbackSec;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 async function searchYouTubeEmbeddable(
   song: Song
 ): Promise<ResolvedYouTubeVideo | null> {
@@ -203,13 +284,18 @@ async function searchYouTubeEmbeddable(
   if (scored.length === 0) return null;
   scored.sort((a, b) => b.score - a.score);
   const top = scored[0];
+  const hookStartSec = await detectMostReplayedHookSec(
+    top.videoId,
+    song.chorusStartSec
+  );
+
   return {
     songId: song.id,
     videoId: top.videoId,
     fallbackVideoIds: scored.slice(1, 3).map((s) => s.videoId),
     title: top.title,
     channel: top.channel,
-    startSec: song.chorusStartSec,
+    startSec: hookStartSec,
   };
 }
 

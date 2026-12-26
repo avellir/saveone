@@ -7,7 +7,7 @@
     ],
     "title": "АУДИО  Ирина Аллегрова \"Странник\"",
     "channel": "Ирина Аллегрова",
-    "startSec": 50
+    "startSec": 52
   },
   "1990-kino-konchitsya-leto": {
     "videoId": "6VqiMQoMXmw",
@@ -17,7 +17,7 @@
     ],
     "title": "Kino - Summer is ending / Кино - Кончится лето",
     "channel": "Omnistar East",
-    "startSec": 48
+    "startSec": 154
   },
   "1990-kino-kukushka": {
     "videoId": "vM2O-weQuEA",
@@ -27,7 +27,7 @@
     ],
     "title": "КИНО | КУКУШКА",
     "channel": "mrPhakel",
-    "startSec": 52
+    "startSec": 76
   },
   "1990-kombinatsiya-american-boy": {
     "videoId": "W7hAo28NCXc",
@@ -37,7 +37,7 @@
     ],
     "title": "Комбинация - American Boy",
     "channel": "МЕДИАТЕКА ДЖЕМ",
-    "startSec": 42
+    "startSec": 77
   },
   "1990-laskoviy-may-rozoviy-vecher": {
     "videoId": "dezX61f3Ycg",
@@ -47,7 +47,7 @@
     ],
     "title": "Ласковый Май (Солист Юра Шатунов) - Розовый вечер",
     "channel": "Ласковый Май",
-    "startSec": 46
+    "startSec": 49
   },
   "1990-lyube-atas": {
     "videoId": "w6YD5dZgD7Y",
@@ -57,7 +57,7 @@
     ],
     "title": "Soviet Song | Атас! | Atas! [Любэ/Lyube] (English lyrics) [HQ Audio]",
     "channel": "Russian Musician",
-    "startSec": 35
+    "startSec": 128
   },
   "1990-nautilus-ya-hochu-byt-s-toboy": {
     "videoId": "R2z0IVjLVBY",
@@ -77,7 +77,7 @@
     ],
     "title": "Oleg Gazmanov - Yesaul / Олег Газманов - Есаул",
     "channel": "Omnistar East",
-    "startSec": 45
+    "startSec": 70
   },
   "1991-bravo-vasya": {
     "videoId": "43RDuxe7CzM",
@@ -87,7 +87,7 @@
     ],
     "title": "Браво \"Вася\"",
     "channel": "Браво | Bravo",
-    "startSec": 36
+    "startSec": 50
   },
   "1991-ddt-chto-takoe-osen": {
     "videoId": "LvaYk-phy14",
@@ -117,7 +117,7 @@
     ],
     "title": "Комбинация - Бухгалтер",
     "channel": "ДЖЕМ",
-    "startSec": 38
+    "startSec": 124
   },
   "1991-sektor-gaza-lirika": {
     "videoId": "p2ZbgHYONHk",
@@ -127,7 +127,7 @@
     ],
     "title": "Сектор газа - Туман",
     "channel": "VG Music Label",
-    "startSec": 42
+    "startSec": 46
   },
   "1991-tatyana-bulanova-ne-plach": {
     "videoId": "d-QQ0_TL-yY",
@@ -137,7 +137,7 @@
     ],
     "title": "Татьяна Буланова «Не плачь»",
     "channel": "SerHen’ry",
-    "startSec": 50
+    "startSec": 51
   },
   "1991-tehnologiya-nazhmi-na-knopku": {
     "videoId": "BbDtAD5WFX4",
@@ -157,7 +157,7 @@
     ],
     "title": "Владимир Пресняков – Стюардесса по имени Жанна 2.0 (official audio)",
     "channel": "Velvet Music",
-    "startSec": 45
+    "startSec": 58
   },
   "1992-alena-apina-ksusha": {
     "videoId": "i3BKno94r1E",
@@ -167,7 +167,7 @@
     ],
     "title": "Алёна Апина - Ксюша (Official Video)",
     "channel": "Алёна Апина",
-    "startSec": 40
+    "startSec": 48
   },
   "1992-ddt-dozhd": {
     "videoId": "S1NNhkPPNYA",
@@ -177,7 +177,7 @@
     ],
     "title": "ДДТ - Дождь (Official video)",
     "channel": "Navigator Records",
-    "startSec": 50
+    "startSec": 161
   },
   "1992-malchishnik-seks-bez-pereryva": {
     "videoId": "xJUG7LUF0pY",
@@ -197,6 +197,64 @@
     ],
     "title": "Наталья Ветлицкая - Посмотри в глаза | Official Audio | 2020",
     "channel": "Первое Музыкальное",
-    "startSec": 44
+    "startSec": 121
+  },
+  "1993-mikhail-shufutinsky-3-sentyabrya": {
+    "videoId": "WVRaaXTWmSE",
+    "fallbackVideoIds": [
+      "C-5t1DLMYV8"
+    ],
+    "title": "Михаил Шуфутинский - 3 сентября",
+    "channel": "Радио Шансон",
+    "startSec": 124
+  },
+  "1998-ruki-vverh-kroshka-moya": {
+    "videoId": "AwXKXl692KU",
+    "fallbackVideoIds": [
+      "tO91c8vbT7A",
+      "P9lQ5d9jN0w"
+    ],
+    "title": "Руки Вверх - Крошка моя",
+    "channel": "РУКИ ВВЕРХ!",
+    "startSec": 58
+  },
+  "2000-bi2-polkovniku-nikto-ne-pishet": {
+    "videoId": "1u7WN2zBEDc",
+    "fallbackVideoIds": [
+      "O-Cmr1oNJCI",
+      "kTLfsxOnF18"
+    ],
+    "title": "Би-2 — Полковнику никто не пишет (2000)",
+    "channel": "Би-2",
+    "startSec": 39
+  },
+  "2006-maksim-znaesh-li-ty": {
+    "videoId": "Q8WJz-DmPVg",
+    "fallbackVideoIds": [
+      "_v8fXKA5DI8",
+      "3j6nfeQOu-0"
+    ],
+    "title": "МакSим - Знаешь ли ты (официальный клип)",
+    "channel": "Maksim",
+    "startSec": 119
+  },
+  "2013-okean-elzy-obiymy": {
+    "videoId": "--Wokwe4-i0",
+    "fallbackVideoIds": [
+      "4WNKIg00VSQ",
+      "-lJKm0mL4B0"
+    ],
+    "title": "Океан Ельзи - Обійми | Obijmy (2013, official video)",
+    "channel": "Океан Ельзи",
+    "startSec": 41
+  },
+  "2017-griby-taet-led": {
+    "videoId": "UURSeja9yF8",
+    "fallbackVideoIds": [
+      "_FcvmypiHg4"
+    ],
+    "title": "Грибы - Тает Лёд (Official Music Video)",
+    "channel": "Star Think Records",
+    "startSec": 42
   }
 }

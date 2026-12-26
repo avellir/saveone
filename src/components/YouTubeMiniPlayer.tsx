@@ -11,6 +11,13 @@ interface YouTubeMiniPlayerProps {
   enabled: boolean;
 }
 
+function formatSec(sec: number): string {
+  const s = Math.max(0, Math.round(sec));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${m}:${String(r).padStart(2, "0")}`;
+}
+
 export function YouTubeMiniPlayer({
   audioState,
   enabled,
@@ -53,7 +60,7 @@ export function YouTubeMiniPlayer({
         <div className="yt-mini-player__meta">
           <span className="yt-mini-player__badge">
             {meta?.isRevealHook
-              ? `YT HOOK · ${meta.startSec}s`
+              ? `YT HOOK · ${formatSec(meta.startSec)}`
               : "YT FULL SONG"}
           </span>
           <span className="yt-mini-player__title" title={song ? `${song.artist} — ${song.title}` : ""}>
@@ -78,11 +85,11 @@ export function YouTubeMiniPlayer({
                 id="btn-yt-jump-hook"
                 type="button"
                 className="yt-mini-chip"
-                title={`Jump to hook (${meta.startSec}s)`}
+                title={`Jump to hook (${formatSec(meta.startSec)})`}
                 onClick={() => youtubeBridge.seekToSeconds(meta.startSec)}
               >
                 <Sparkles size={11} />
-                {meta.startSec}s
+                {formatSec(meta.startSec)}
               </button>
             </>
           )}

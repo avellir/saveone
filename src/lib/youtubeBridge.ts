@@ -229,6 +229,8 @@ class YouTubeBridge {
     return true;
   }
 
+  private correctedInitialSeek = false;
+
   private handleStateChange(state: number): void {
     const req = this.activeReq;
     if (!req || !window.YT) return;
@@ -236,14 +238,31 @@ class YouTubeBridge {
 
     if (state === PS.PLAYING) {
       if (!this.isCurrentVideoLoaded()) return;
+
+      // Guard: on first load, YouTube occasionally ignores startSeconds and starts at 0:00
+      const curNow = this.player?.getCurrentTime();
+      if (
+        !this.correctedInitialSeek &&
+        req.startSeconds >= 10 &&
+        typeof curNow === "number" &&
+        Number.isFinite(curNow) &&
+        curNow < req.startSeconds - 6
+      ) {
+        this.correctedInitialSeek = true;
+        try {
+          this.player?.seekTo(req.startSeconds, true);
+        } catch {
+          // ignore
+        }
+        return;
+      }
+
       if (!this.startedPlaying) {
         this.startedPlaying = true;
         this.startedPlayingAtMs = performance.now();
-        // Record actual playback anchor so a slightly clamped startSeconds never cuts short
-        const cur = this.player?.getCurrentTime();
         this.playOriginSec =
-          typeof cur === "number" && Number.isFinite(cur)
-            ? cur
+          typeof curNow === "number" && Number.isFinite(curNow)
+            ? curNow
             : req.startSeconds;
       }
       if (this.stallTimer !== null) {
@@ -294,6 +313,7 @@ class YouTubeBridge {
     this.currentVideoId = videoId;
     this.startedPlaying = false;
     this.startedPlayingAtMs = 0;
+    this.correctedInitialSeek = false;
     this.playOriginSec = req.startSeconds;
     this.clearTimers();
 
