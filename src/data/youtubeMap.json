@@ -1569,17 +1569,17 @@
     "channel": "Valentin Strykalo - Topic",
     "startSec": 30
   },
-  "2013-pizza-oruzhie": {
-    "videoId": "LbLQm5taP0o",
-    "title": "ГРУППА ПИЦЦА - Оружие (Премьера! Официальный клип)",
-    "channel": "Группа PIZZA/Пицца",
-    "startSec": 34,
+  "2013-gradusy-ya-vsegda-pomnyu-o-glavnom": {
+    "videoId": "9xx-VvX4FtU",
+    "title": "Градусы — Я Всегда Помню О Главном (Официальный клип)",
+    "channel": "Группа Градусы",
+    "startSec": 51,
     "backups": [
       {
-        "videoId": "4Br7QbZCSpo",
-        "title": "Оружие",
-        "channel": "PIZZA - Topic",
-        "startSec": 33
+        "videoId": "rzTgwdBMdUc",
+        "title": "Я всегда помню о главном",
+        "channel": "Gradusy - Topic",
+        "startSec": 44
       }
     ]
   },
@@ -1785,7 +1785,7 @@
     "videoId": "_FcvmypiHg4",
     "title": "Грибы - Тает Лёд",
     "channel": "ГРИБЫ",
-    "startSec": 40
+    "startSec": 75
   },
   "2017-allj-feduk-rozovoe-vino": {
     "videoId": "wOBnq0Ewz5k",
@@ -2145,11 +2145,19 @@
     "channel": "XOLIDAYBOY",
     "startSec": 34
   },
-  "2022-sadsvit-kaseta": {
-    "videoId": "EGLoIaHwKfE",
-    "title": "SadSvit - Касета (Cassette 2021)",
-    "channel": "SadSvit",
-    "startSec": 42
+  "2022-vanya-dmitrienko-lego": {
+    "videoId": "l3arZAI_jO4",
+    "title": "Ваня Дмитриенко - Лего (Lyric Video)",
+    "channel": "Ваня Дмитриенко",
+    "startSec": 41,
+    "backups": [
+      {
+        "videoId": "ikg4UWHq5CY",
+        "title": "Лего",
+        "channel": "Ваня Дмитриенко - Topic",
+        "startSec": 40
+      }
+    ]
   },
   "2022-jony-titry": {
     "videoId": "9Jr2dCEMxis",

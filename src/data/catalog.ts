@@ -310,7 +310,7 @@ const RAW_BY_YEAR: Record<number, CompactSong[]> = {
     ["natali-o-bozhe-kakoy-muzhchina", "О боже, какой мужчина!", "Натали", "RU", 42, 117],
     ["serebro-malo-tebya", "Мало тебя", "SEREBRO", "RU", 44, 93],
     ["valentin-strykalo-ya-byu-zhenshchin-i-detey", "Кладбище самолётов", "Валентин Стрыкало", "UA", 46, 53],
-    ["pizza-oruzhie", "Оружие", "Пицца", "RU", 33, 136],
+    ["gradusy-ya-vsegda-pomnyu-o-glavnom", "Я всегда помню о главном", "Градусы", "RU", 44, 136],
     ["the-hardkiss-make-up", "Make-Up", "THE HARDKISS", "UA", 44, 30],
     ["egor-kreed-samaya-samaya-early", "Надо ли", "Егор Крид", "RU", 46, 41],
     ["nargiz-ty-moya-nezhnost", "Ты — моя нежность", "Наргиз", "UZ", 50, 42],
@@ -352,7 +352,7 @@ const RAW_BY_YEAR: Record<number, CompactSong[]> = {
     ["maks-korzh-malyy-povzroslel", "Малый повзрослел", "Макс Корж", "BY", 44, 91],
   ],
   2017: [
-    ["griby-taet-led", "Тает лёд", "Грибы", "UA", 42, 187],
+    ["griby-taet-led", "Тает лёд", "Грибы", "UA", 34, 187],
     ["allj-feduk-rozovoe-vino", "Розовое вино", "Элджей & Feduk", "RU", 44, 185],
     ["lsp-monetka", "Монетка", "ЛСП", "BY", 44, 127],
     ["basta-sansara", "Сансара", "Баста feat. Скриптонит, Диана Арбенина и др.", "RU", 52, 205],
@@ -420,7 +420,7 @@ const RAW_BY_YEAR: Record<number, CompactSong[]> = {
     ["parfeniuk-provela-ekskursiyu", "Провела екскурсію", "Parfeniuk", "UA", 31, 23],
     ["miyagi-endshpil-silhouette", "Silhouette", "Miyagi & Эндшпиль", "RU", 46, 91],
     ["xolidayboy-moya-huliganka", "Моя хулиганка", "XOLIDAYBOY", "UA", 42, 79],
-    ["sadsvit-kaseta", "Касета", "SadSvit", "UA", 44, 53],
+    ["vanya-dmitrienko-lego", "Лего", "Ваня Дмитриенко", "RU", 40, 53],
     ["jony-titry", "Титры", "JONY", "AZ", 28, 55],
   ],
   2023: [
