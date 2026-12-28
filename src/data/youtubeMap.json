@@ -41,11 +41,19 @@
     "channel": "Наутилус Помпилиус - Topic",
     "startSec": 53
   },
-  "1990-agata-kristi-viva-kalman": {
-    "videoId": "ATn-jBgM7PE",
-    "title": "Viva kalman",
-    "channel": "Агата Кристи - Topic",
-    "startSec": 40
+  "1990-igor-talkov-letniy-dozhd": {
+    "videoId": "6VL1mbQhNj4",
+    "title": "Игорь Тальков - Летний дождь",
+    "channel": "StarPro",
+    "startSec": 109,
+    "backups": [
+      {
+        "videoId": "21yi1oEgseA",
+        "title": "Летний дождь",
+        "channel": "Тальков Игорь - Topic",
+        "startSec": 109
+      }
+    ]
   },
   "1990-irina-allegrova-strannik": {
     "videoId": "CAEmX_d3F9Y",
@@ -263,11 +271,19 @@
     "channel": "Леонид Агутин - Topic",
     "startSec": 38
   },
-  "1994-agata-kristi-opium-dlya-nikogo": {
-    "videoId": "Ty8QVhtdsgI",
-    "title": "Агата Кристи — Опиум для никого (Официальный клип / 1995)",
-    "channel": "Агата Кристи",
-    "startSec": 59
+  "1994-mikhail-krug-devochka-pay": {
+    "videoId": "Y0GpVu_CNtI",
+    "title": "Михаил КРУГ - Девочка-пай  [Official Video] HD",
+    "channel": "Золото Шансона",
+    "startSec": 54,
+    "backups": [
+      {
+        "videoId": "mlOeHmUTbwg",
+        "title": "Михаил КРУГ -  Девочка-пай",
+        "channel": "Михаил Круг",
+        "startSec": 55
+      }
+    ]
   },
   "1994-nautilus-krylya": {
     "videoId": "HWt-xY4gUJA",
@@ -427,17 +443,17 @@
     "channel": "группа Блестящие - официальный канал",
     "startSec": 44
   },
-  "1996-agata-kristi-dva-korablya": {
-    "videoId": "wofNfRL29Ig",
-    "title": "Агата Кристи - Два корабля (1996, сл. и муз. Глеб Самойлов)",
-    "channel": "Агата Кристи",
-    "startSec": 78,
+  "1996-bravo-etot-gorod": {
+    "videoId": "iMTc7JqOsp8",
+    "title": "Браво \"Этот город\"",
+    "channel": "Браво | Bravo",
+    "startSec": 77,
     "backups": [
       {
-        "videoId": "LIaJ0huGoZk",
-        "title": "Агата Кристи — Два корабля (Официальный клип / 1997)",
-        "channel": "Агата Кристи",
-        "startSec": 78
+        "videoId": "SvmqZiTes90",
+        "title": "Этот город",
+        "channel": "Браво - Topic",
+        "startSec": 61
       }
     ]
   },
@@ -1049,7 +1065,7 @@
     "videoId": "cQsr3AbuNkw",
     "title": "Баста - Моя игра (Бонус)",
     "channel": "GAZ LIVE",
-    "startSec": 47
+    "startSec": 88
   },
   "2006-banderos-columbia-pictures": {
     "videoId": "z2AmjZbEWgE",

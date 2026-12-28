@@ -28,14 +28,14 @@ type CompactSong = [
 // Round only after blending and distribute remaining tenths by largest remainder.
 const RAW_BY_YEAR: Record<number, CompactSong[]> = {
   1990: [
-    ["kino-kukushka", "Кукушка", "Кино", "RU", 52, 426],
+    ["kino-kukushka", "Кукушка", "Кино", "RU", 52, 373],
     ["kino-konchitsya-leto", "Кончится лето", "Кино", "RU", 48, 120],
     ["lyube-atas", "Атас", "Любэ", "RU", 35, 65],
     ["kombinatsiya-american-boy", "American Boy", "Комбинация", "RU", 42, 97],
     ["laskoviy-may-rozoviy-vecher", "Розовый вечер", "Ласковый май", "RU", 46, 52],
     ["kar-men-london-goodbye", "Лондон, гуд-бай!", "Кар-Мэн", "RU", 44, 43],
     ["nautilus-ya-hochu-byt-s-toboy", "Я хочу быть с тобой", "Nautilus Pompilius", "RU", 55, 132],
-    ["agata-kristi-viva-kalman", "Viva Kalman!", "Агата Кристи", "RU", 40, 11],
+    ["igor-talkov-letniy-dozhd", "Летний дождь", "Игорь Тальков", "RU", 108, 64],
     ["irina-allegrova-strannik", "Странник", "Ирина Аллегрова", "RU", 50, 12],
     ["oleg-gazmanov-esaul", "Есаул", "Олег Газманов", "RU", 45, 42],
   ],
@@ -76,7 +76,7 @@ const RAW_BY_YEAR: Record<number, CompactSong[]> = {
     ["leonid-agutin-bosonogiy-malchik", "Босоногий мальчик", "Леонид Агутин", "RU", 42, 34],
   ],
   1994: [
-    ["agata-kristi-opium-dlya-nikogo", "Опиум для никого", "Агата Кристи", "RU", 48, 120],
+    ["mikhail-krug-devochka-pay", "Девочка-пай", "Михаил Круг", "RU", 54, 120],
     ["nautilus-krylya", "Крылья", "Nautilus Pompilius", "RU", 52, 160],
     ["irina-bilyk-ty-miy", "Ти мій", "Ірина Білик", "UA", 46, 14],
     ["lyube-kombat", "Комбат", "Любэ", "RU", 44, 112],
@@ -107,7 +107,7 @@ const RAW_BY_YEAR: Record<number, CompactSong[]> = {
     ["valeriy-meladze-samba-belogo-motylka", "Самба белого мотылька", "Валерий Меладзе", "GE", 48, 77],
     ["blestyashchie-tam-tolko-tam", "Там, только там", "Блестящие", "RU", 44, 30],
     ["nochnye-snaypery-31-vesna-early", "Асфальт", "Смысловые галлюцинации", "RU", 45, 12],
-    ["agata-kristi-dva-korablya", "Два корабля", "Агата Кристи", "RU", 78, 98],
+    ["bravo-etot-gorod", "Этот город", "Браво", "RU", 61, 98],
     ["maksim-fadeev-tantsy-na-steklah-early", "Беги по небу", "Максим Фадеев", "RU", 50, 19],
     ["murat-nasyrov-malchik-hochet-v-tambov", "Мальчик хочет в Тамбов", "Мурат Насыров", "KZ", 19, 117],
   ],
@@ -222,7 +222,7 @@ const RAW_BY_YEAR: Record<number, CompactSong[]> = {
   2006: [
     ["maksim-znaesh-li-ty", "Знаешь ли ты", "МакSим", "RU", 48, 281],
     ["bumboks-vahteram", "Вахтёрам", "Бумбокс", "UA", 46, 229],
-    ["basta-moya-igra", "Моя игра", "Баста", "RU", 50, 116],
+    ["basta-moya-igra", "Моя игра", "Баста", "RU", 88, 116],
     ["banderos-columbia-pictures", "Коламбия Пикчерз не представляет", "Банд'Эрос", "RU", 42, 44],
     ["gorod-312-vne-zony-dostupa", "Вне зоны доступа", "Город 312", "CIS", 46, 48],
     ["dima-bilan-never-let-you-go", "Невозможное возможно", "Дима Билан", "RU", 44, 115],
