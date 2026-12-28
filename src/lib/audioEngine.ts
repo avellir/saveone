@@ -29,9 +29,9 @@ type EndCallback = (songId: string) => void;
 const FADE_IN_SEC = 0.7;
 const FADE_OUT_SEC = 1.0;
 const DEEZER_INTRO_SKIP_SEC = 12;
-// Clean transparent trim (-4.2 dB) so raw iTunes/Deezer masters match YouTube's -14 LUFS
+// Clean transparent trim (-5.2 dB) so raw iTunes/Deezer masters match YouTube's -14 LUFS
 // with ZERO compressor squashing or Web Audio distortion
-const PREVIEW_LEVEL_TRIM = 0.62;
+const PREVIEW_LEVEL_TRIM = 0.55;
 
 // Tiny silent WAV used once on first user tap to unlock HTMLAudioElement on iPad/iOS Safari
 const SILENT_WAV =

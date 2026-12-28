@@ -1377,6 +1377,12 @@ button {
   }
 }
 
+@media (max-width: 1080px) and (min-width: 721px) {
+  .songs-grid > :nth-child(10):last-child {
+    grid-column: 2;
+  }
+}
+
 @media (max-width: 720px) {
   .round-header {
     grid-template-columns: 1fr;

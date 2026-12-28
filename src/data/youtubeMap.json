@@ -258,24 +258,20 @@
     "startSec": 52
   },
   "1992-sofia-rotaru-hutoryanka": {
-    "videoId": "uM267iwokt4",
+    "videoId": "SuB986ZX6PA",
     "fallbackVideoIds": [
-      "hddSRo3EeLQ",
-      "frBXjAn1Pv4"
+      "YMWExC8gU38"
     ],
-    "title": "София Ротару - \"Хуторянка\" (1991)",
-    "channel": "Daria Kühling",
-    "startSec": 46
+    "title": "София Ротару \"Хуторянка\"",
+    "channel": "Анатолий Бакулин",
+    "startSec": 39
   },
   "1993-agata-kristi-kak-na-voyne": {
-    "videoId": "hQMX5g7BivY",
-    "fallbackVideoIds": [
-      "JGIeQSNGUpY",
-      "W-YSYFkRNvg"
-    ],
-    "title": "Агата Кристи - Как на Войне (Like on War) (Reupload)",
-    "channel": "Aesthetics Archive",
-    "startSec": 46
+    "videoId": "W-YSYFkRNvg",
+    "fallbackVideoIds": [],
+    "title": "Агата Кристи — Как на войне (Официальный клип / 1993)",
+    "channel": "Агата Кристи",
+    "startSec": 66
   },
   "1993-chayf-nikto-ne-uslyshit": {
     "videoId": "Bukg9rxUq3g",
@@ -333,14 +329,14 @@
     "startSec": 124
   },
   "1993-na-na-faina": {
-    "videoId": "6UxGSvYwt1w",
+    "videoId": "t60fy9fVjYM",
     "fallbackVideoIds": [
-      "t60fy9fVjYM",
-      "er_Ip8zCxiY"
+      "er_Ip8zCxiY",
+      "2GILEtFQd4M"
     ],
-    "title": "На-На - Фаина (1992)",
+    "title": "На-На - Фаина (клип)",
     "channel": "Группа На-На",
-    "startSec": 56
+    "startSec": 45
   },
   "1993-sektor-gaza-lirika-93": {
     "videoId": "PaVeLLZePD0",
@@ -353,13 +349,13 @@
     "startSec": 48
   },
   "1993-valeriy-syutkin-7000-nad-zemley": {
-    "videoId": "OHi47Jwq1Sk",
+    "videoId": "cB3D1yzoYl0",
     "fallbackVideoIds": [
-      "cB3D1yzoYl0"
+      "ReCl_OfB1eM"
     ],
-    "title": "Валерий Сюткин — \"7 тысяч над землей\" (Официальный клип, HD, 2021)",
+    "title": "Валерий Сюткин — \"7 тысяч над землей\" (ОФИЦИАЛЬНЫЙ КЛИП, 1995)",
     "channel": "Валерий Сюткин",
-    "startSec": 34
+    "startSec": 27
   },
   "1994-agata-kristi-opium-dlya-nikogo": {
     "videoId": "jD6YbqDnq8k",
@@ -657,6 +653,20 @@
     "channel": "Би-2",
     "startSec": 39
   },
+  "2002-via-gra-stop-stop-stop": {
+    "videoId": "zU54T_mmjNc",
+    "fallbackVideoIds": [],
+    "title": "ВИА Гра - Стоп! Стоп! Стоп!",
+    "channel": "StarPro",
+    "startSec": 34
+  },
+  "2006-dima-bilan-never-let-you-go": {
+    "videoId": "zcoGTd6I1PM",
+    "fallbackVideoIds": [],
+    "title": "Дима Билан - Невозможное возможно",
+    "channel": "bilanofficial",
+    "startSec": 44
+  },
   "2006-maksim-znaesh-li-ty": {
     "videoId": "Q8WJz-DmPVg",
     "fallbackVideoIds": [
@@ -666,6 +676,43 @@
     "title": "МакSим - Знаешь ли ты (официальный клип)",
     "channel": "Maksim",
     "startSec": 119
+  },
+  "2008-dima-bilan-believe": {
+    "videoId": "uE9oiDOsEmU",
+    "fallbackVideoIds": [
+      "-72s4WzUcKI"
+    ],
+    "title": "Дима Билан - Believe",
+    "channel": "bilanofficial",
+    "startSec": 69
+  },
+  "2010-loboda-revolyutsiya": {
+    "videoId": "NB3Gfu0Chs0",
+    "fallbackVideoIds": [
+      "PizD1OI0nOQ"
+    ],
+    "title": "LOBODA - Революция",
+    "channel": "LOBODA",
+    "startSec": 67
+  },
+  "2011-serebro-mama-lyuba": {
+    "videoId": "rFvV5_UnSeM",
+    "fallbackVideoIds": [
+      "Ouf151l7mSs",
+      "oeFe1wc1LEg"
+    ],
+    "title": "SEREBRO - МАМА ЛЮБА",
+    "channel": "МАКСИМ ФАДЕЕВ",
+    "startSec": 102
+  },
+  "2012-nyusha-vospominanie": {
+    "videoId": "FOjSvcFjmlo",
+    "fallbackVideoIds": [
+      "jRwdnaPSInM"
+    ],
+    "title": "NYUSHA / НЮША - Воспоминание (Official clip) HD",
+    "channel": "NYUSHA MUSIC",
+    "startSec": 57
   },
   "2013-okean-elzy-obiymy": {
     "videoId": "--Wokwe4-i0",
@@ -677,6 +724,15 @@
     "channel": "Океан Ельзи",
     "startSec": 41
   },
+  "2014-lsp-bezumie": {
+    "videoId": "GRvRIS--JRo",
+    "fallbackVideoIds": [
+      "gfdQZCNMZQw"
+    ],
+    "title": "ЛСП & Oxxxymiron - Безумие (Remix)",
+    "channel": "oxxxymironofficial",
+    "startSec": 120
+  },
   "2017-griby-taet-led": {
     "videoId": "UURSeja9yF8",
     "fallbackVideoIds": [
@@ -685,5 +741,26 @@
     "title": "Грибы - Тает Лёд (Official Music Video)",
     "channel": "Star Think Records",
     "startSec": 42
+  },
+  "2019-hammali-navai-pryatki": {
+    "videoId": "p39HcuQNlg4",
+    "fallbackVideoIds": [],
+    "title": "HammAli & Navai - Прятки ( 2019 )",
+    "channel": "HammAli & Navai",
+    "startSec": 35
+  },
+  "2021-lyusya-chebotina-solntse-monako": {
+    "videoId": "sfd2xj9xtN0",
+    "fallbackVideoIds": [],
+    "title": "Люся Чеботина - Солнце Монако (ПРЕМЬЕРА КЛИПА)",
+    "channel": "ЛЮСЯ ЧЕБОТИНА",
+    "startSec": 45
+  },
+  "2021-slava-marlow-ty-gorish-kak-ogon": {
+    "videoId": "oqls_8L9R28",
+    "fallbackVideoIds": [],
+    "title": "SLAVA MARLOW - Ты Горишь Как Огонь (ПРЕМЬЕРА КЛИПА)",
+    "channel": "SLAVA MARLOW",
+    "startSec": 32
   }
 }
