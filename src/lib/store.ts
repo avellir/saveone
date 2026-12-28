@@ -2,18 +2,15 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import {
   CATALOG,
-  DECADES,
   YEARS,
   getSongById,
-  getSongsByYear,
 } from "@/data/catalog";
 import type {
   DeathmatchGlobalEntry,
-  DecadeWinner,
   RankingsPayload,
-  SongVoteStat,
   YearRanking,
 } from "@/types/game";
+import { buildYearRanking, decadeLeaders } from "@/lib/rankings";
 
 interface VoteDeltaStore {
   yearVotes: Record<string, number>;
@@ -118,33 +115,9 @@ async function loadDeltaStore(): Promise<VoteDeltaStore> {
   return readLocalDelta();
 }
 
-function seedVotesForSong(seedWeight: number): number {
-  return Math.max(10, Math.round(seedWeight * 12));
-}
-
-export function buildYearRanking(
-  year: number,
-  voteDeltas: Record<string, number>
-): YearRanking {
-  const songs = getSongsByYear(year);
-  const counts = songs.map((song) => {
-    const base = seedVotesForSong(song.seedWeight);
-    const delta = voteDeltas[song.id] ?? 0;
-    return {
-      songId: song.id,
-      votes: Math.max(0, base + delta),
-    };
-  });
-  const totalVotes = counts.reduce((acc, c) => acc + c.votes, 0) || 1;
-  const stats: SongVoteStat[] = counts
-    .map((c) => ({
-      songId: c.songId,
-      votes: c.votes,
-      percentage: Number(((c.votes / totalVotes) * 100).toFixed(1)),
-    }))
-    .sort((a, b) => b.votes - a.votes);
-
-  return { year, totalVotes, songs: stats };
+export async function getYearRanking(year: number): Promise<YearRanking> {
+  const delta = await loadDeltaStore();
+  return buildYearRanking(year, delta.yearVotes);
 }
 
 export async function recordYearVote(
@@ -229,45 +202,20 @@ export async function getFullRankings(): Promise<RankingsPayload> {
     buildYearRanking(year, delta.yearVotes)
   );
 
-  const decades: DecadeWinner[] = DECADES.map((d) => {
-    let bestSongId = "";
-    let bestVotes = -1;
-    for (const yr of years) {
-      if (yr.year >= d.startYear && yr.year <= d.endYear) {
-        const leader = yr.songs[0];
-        if (leader && leader.votes > bestVotes) {
-          bestVotes = leader.votes;
-          bestSongId = leader.songId;
-        }
-      }
-    }
-    return {
-      decade: d.label,
-      startYear: d.startYear,
-      endYear: d.endYear,
-      songId: bestSongId,
-      votes: Math.max(0, bestVotes),
-    };
-  });
-
-  // Baseline deathmatch leaderboard from top iconic anthems + live recorded wins
-  const baseCompleted = 1420;
-  const totalCompleted = baseCompleted + delta.deathmatchCompleted;
-  const scored = CATALOG.map((song) => {
-    const seedDm = song.seedWeight >= 34 ? Math.round((song.seedWeight - 28) * 14) : 0;
-    const live = delta.deathmatchWins[song.id] ?? 0;
-    const wins = seedDm + live;
-    return { songId: song.id, wins };
-  })
+  const decades = decadeLeaders(years);
+  // A champion earns three points, each other match winner earns one.
+  const totalCompleted = delta.deathmatchCompleted;
+  const scored = CATALOG.map(({ id }) => ({
+    songId: id,
+    wins: delta.deathmatchWins[id] ?? 0,
+  }))
     .filter((item) => item.wins > 0)
-    .sort((a, b) => b.wins - a.wins)
-    .slice(0, 20);
+    .sort((a, b) => b.wins - a.wins);
 
-  const maxWins = scored[0]?.wins || 1;
-  const entries: DeathmatchGlobalEntry[] = scored.map((item) => ({
-    songId: item.songId,
-    wins: item.wins,
-    winRate: Number(Math.min(96, 48 + (item.wins / maxWins) * 44).toFixed(1)),
+  const points = scored.reduce((sum, row) => sum + row.wins, 0);
+  const entries: DeathmatchGlobalEntry[] = scored.slice(0, 20).map((item) => ({
+    ...item,
+    winRate: Number(((item.wins / points) * 100).toFixed(1)),
   }));
 
   return {

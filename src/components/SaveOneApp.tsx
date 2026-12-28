@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { ArrowLeft } from "lucide-react";
-import { END_YEAR, START_YEAR, YEARS, getSongsByYear } from "@/data/catalog";
+import { END_YEAR, START_YEAR, YEARS } from "@/data/catalog";
 import { audioEngine, type AudioStateSnapshot } from "@/lib/audioEngine";
 import { DICTIONARY } from "@/lib/i18n";
 import {
@@ -126,22 +126,6 @@ function advanceDeathmatchState(
   };
 }
 
-function computeLocalFallbackStats(year: number, pickedSongId: string): SongVoteStat[] {
-  const songs = getSongsByYear(year);
-  const weighted = songs.map((s) => ({
-    songId: s.id,
-    votes: s.seedWeight * 12 + (s.id === pickedSongId ? 1 : 0),
-  }));
-  const total = weighted.reduce((acc, item) => acc + item.votes, 0) || 1;
-  return weighted
-    .map((item) => ({
-      songId: item.songId,
-      votes: item.votes,
-      percentage: Number(((item.votes / total) * 100).toFixed(1)),
-    }))
-    .sort((a, b) => b.votes - a.votes);
-}
-
 const emptySubscribe = () => () => {};
 
 function SaveOneAppInner() {
@@ -222,36 +206,9 @@ function SaveOneAppInner() {
         return;
       }
     } catch {
-      // Fall through to deterministic local fallback
+      // The forecast remains available without the server.
     }
-    const years = YEARS.map((year) => {
-      const songs = computeLocalFallbackStats(year, "");
-      const totalVotes = songs.reduce((sum, s) => sum + s.votes, 0);
-      return { year, totalVotes, songs };
-    });
-    const decades = [
-      { decade: "1990s", startYear: 1990, endYear: 1999 },
-      { decade: "2000s", startYear: 2000, endYear: 2009 },
-      { decade: "2010s", startYear: 2010, endYear: 2019 },
-      { decade: "2020s", startYear: 2020, endYear: 2026 },
-    ].map((d) => {
-      let bestId = "";
-      let bestVotes = -1;
-      for (const yr of years) {
-        if (yr.year >= d.startYear && yr.year <= d.endYear && yr.songs[0]) {
-          if (yr.songs[0].votes > bestVotes) {
-            bestVotes = yr.songs[0].votes;
-            bestId = yr.songs[0].songId;
-          }
-        }
-      }
-      return { ...d, songId: bestId, votes: Math.max(0, bestVotes) };
-    });
-    setRankings({
-      decades,
-      years,
-      deathmatch: { totalCompleted: 1420, entries: [] },
-    });
+    setRankings({ decades: [], years: [], deathmatch: { totalCompleted: 0, entries: [] } });
   }, []);
 
   const openRankings = useCallback(() => {
@@ -370,9 +327,9 @@ function SaveOneAppInner() {
         return data.songs;
       }
     } catch {
-      // Fall back locally if API unreachable
+      // Keep the local pick and show only the forecast offline.
     }
-    return computeLocalFallbackStats(year, songId);
+    return [];
   };
 
   const handleNextYear = useCallback(() => {

@@ -52,6 +52,9 @@ export interface Copy {
   completedDeathmatches: string;
   bestOfEachDecade: string;
   yearByYear: string;
+  forecast: string;
+  playerVotes: string;
+  noVotes: string;
   totalPicks: string;
   yourVoteTag: string;
   showMoreSongs: string;
@@ -115,10 +118,13 @@ const RU: Copy = {
   yourResults: "ИСТОРИЯ ДУЭЛЕЙ",
   keptLabel: "ОСТАВЛЕН",
   eliminatedLabel: "ВЫБЫЛ",
-  globalDeathmatchRankings: "ГЛОБАЛЬНЫЙ РЕЙТИНГ DEATHMATCH",
+  globalDeathmatchRankings: "DEATHMATCH · ДОЛЯ ОЧКОВ",
   completedDeathmatches: "завершённых турниров",
   bestOfEachDecade: "ЛУЧШИЕ ПО ДЕСЯТИЛЕТИЯМ",
   yearByYear: "ПО ГОДАМ (1990–2026)",
+  forecast: "Прогноз",
+  playerVotes: "Голоса игроков",
+  noVotes: "Пока нет голосов",
   totalPicks: "голосов",
   yourVoteTag: "Твой голос",
   showMoreSongs: "Показать ещё 3 трека",
@@ -182,10 +188,13 @@ const UA: Copy = {
   yourResults: "ІСТОРІЯ ДУЕЛЕЙ",
   keptLabel: "ЗАЛИШЕНО",
   eliminatedLabel: "ВИБУВ",
-  globalDeathmatchRankings: "ГЛОБАЛЬНИЙ РЕЙТИНГ DEATHMATCH",
+  globalDeathmatchRankings: "DEATHMATCH · ЧАСТКА БАЛІВ",
   completedDeathmatches: "завершених турнірів",
   bestOfEachDecade: "НАЙКРАЩІ ЗА ДЕСЯТИЛІТТЯМИ",
   yearByYear: "ПО РОКАХ (1990–2026)",
+  forecast: "Прогноз",
+  playerVotes: "Голоси гравців",
+  noVotes: "Голосів поки немає",
   totalPicks: "голосів",
   yourVoteTag: "Твій голос",
   showMoreSongs: "Показати ще 3 треки",
@@ -249,10 +258,13 @@ const EN: Copy = {
   yourResults: "YOUR RESULTS",
   keptLabel: "KEPT",
   eliminatedLabel: "ELIMINATED",
-  globalDeathmatchRankings: "GLOBAL DEATHMATCH RANKINGS",
+  globalDeathmatchRankings: "DEATHMATCH · SHARE OF POINTS",
   completedDeathmatches: "completed deathmatches",
   bestOfEachDecade: "BEST OF EACH DECADE",
   yearByYear: "YEAR BY YEAR (1990–2026)",
+  forecast: "Forecast",
+  playerVotes: "Player votes",
+  noVotes: "No votes yet",
   totalPicks: "picks",
   yourVoteTag: "Your vote",
   showMoreSongs: "Show 3 more voted songs",

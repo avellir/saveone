@@ -20,7 +20,7 @@ export interface Song {
   artist: string;
   country: CountryCode;
   chorusStartSec: number;
-  seedWeight: number;
+  forecastTenths: number;
 }
 
 export type UserPicks = Record<number, string>; // year -> songId

@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import { getSongById } from "@/data/catalog";
 import { audioEngine, type AudioStateSnapshot } from "@/lib/audioEngine";
 import type { Copy } from "@/lib/i18n";
 import { resolveSongsBatchClient } from "@/lib/mediaResolver";
 import type { RankingsPayload, UserPicks } from "@/types/game";
+import { forecastRankings } from "@/lib/rankings";
+import { RankingSwitch } from "./RankingSwitch";
 import { SongCover } from "./SongCover";
 
 interface GlobalRankingsViewProps {
@@ -22,17 +24,20 @@ export function GlobalRankingsView({
   picks,
   audioState,
 }: GlobalRankingsViewProps) {
+  const [live, setLive] = useState(false);
+  const forecast = useMemo(() => forecastRankings(), []);
+  const shownRankings = live ? rankings : forecast;
   const [expandedYears, setExpandedYears] = useState<Record<number, boolean>>({});
 
   useEffect(() => {
-    if (!rankings) return;
-    const decadeIds = rankings.decades.map((d) => d.songId).filter(Boolean);
+    if (!shownRankings) return;
+    const decadeIds = shownRankings.decades.map((d) => d.songId).filter(Boolean);
     if (decadeIds.length > 0) {
       void resolveSongsBatchClient(decadeIds);
     }
-  }, [rankings]);
+  }, [shownRankings]);
 
-  if (!rankings) {
+  if (!shownRankings) {
     return (
       <main className="page-container">
         <header className="page-header">
@@ -47,10 +52,14 @@ export function GlobalRankingsView({
     <main className="page-container">
       <header className="page-header">
         <h1 className="display-title display-title--section">{copy.globalRankings}</h1>
-        <p className="page-subtitle">{copy.editionBadge}</p>
+        {rankings?.years.length ? (
+          <RankingSwitch copy={copy} live={live} onChange={setLive} />
+        ) : (
+          <p className="page-subtitle">{copy.forecast}</p>
+        )}
       </header>
 
-      <section aria-label={copy.bestOfEachDecade}>
+      {shownRankings.decades.length > 0 && <section aria-label={copy.bestOfEachDecade}>
         <h2
           className="round-sub-caption"
           style={{ marginBottom: 14, fontSize: "0.95rem" }}
@@ -58,7 +67,7 @@ export function GlobalRankingsView({
           {copy.bestOfEachDecade}
         </h2>
         <div className="decades-grid">
-          {rankings.decades.map((d) => {
+          {shownRankings.decades.map((d) => {
             const song = getSongById(d.songId);
             if (!song) return null;
             const isPlaying =
@@ -68,7 +77,7 @@ export function GlobalRankingsView({
                 <div className="decade-card__header">
                   <span className="decade-card__title">{d.decade}</span>
                   <span className="page-subtitle" style={{ fontSize: "0.78rem" }}>
-                    {d.votes.toLocaleString()} {copy.totalPicks}
+                    {live ? `${d.votes.toLocaleString()} ${copy.totalPicks}` : `${(song.forecastTenths / 10).toFixed(1)}%`}
                   </span>
                 </div>
                 <button
@@ -92,7 +101,7 @@ export function GlobalRankingsView({
             );
           })}
         </div>
-      </section>
+      </section>}
 
       <section aria-label={copy.yearByYear}>
         <h2
@@ -102,7 +111,15 @@ export function GlobalRankingsView({
           {copy.yearByYear}
         </h2>
 
-        {rankings.years.map((yr) => {
+        {shownRankings.years.map((yr) => {
+          if (live && !yr.totalVotes) {
+            return (
+              <div className="year-ranking-head" key={yr.year}>
+                <h3>{yr.year}</h3>
+                <span className="page-subtitle">{copy.noVotes}</span>
+              </div>
+            );
+          }
           const isExpanded = Boolean(expandedYears[yr.year]);
           const shown = isExpanded ? yr.songs : yr.songs.slice(0, 7);
           const userPickId = picks[yr.year];
@@ -114,19 +131,23 @@ export function GlobalRankingsView({
                   {yr.year}
                 </h3>
                 <span className="page-subtitle">
-                  {yr.totalVotes.toLocaleString()} {copy.totalPicks}
+                  {live ? `${yr.totalVotes.toLocaleString()} ${copy.totalPicks}` : copy.forecast}
                 </span>
               </div>
 
-              {shown.map((stat, idx) => {
+              {shown.map((stat) => {
                 const song = getSongById(stat.songId);
                 if (!song) return null;
+                const score = live ? "votes" : "percentage";
+                const rank = yr.songs.findIndex((s) => s[score] === stat[score]) + 1;
                 const isUserVote = userPickId === song.id;
                 const isPlaying =
                   audioState.playingSongId === song.id && !audioState.isPaused;
                 return (
                   <div key={stat.songId} className="ranking-bar-row">
-                    <span className="ranking-rank-num">#{idx + 1}</span>
+                    <span className="ranking-rank-num">
+                      {stat[score] ? `#${rank}` : "–"}
+                    </span>
                     <div className="ranking-song-info">
                       <div className="ranking-song-line">
                         <button
@@ -146,7 +167,7 @@ export function GlobalRankingsView({
                       <div className="ranking-track-bar">
                         <div
                           className="ranking-track-fill"
-                          style={{ width: `${Math.min(100, stat.percentage * 2.1)}%` }}
+                          style={{ width: `${stat.percentage}%` }}
                         />
                       </div>
                     </div>

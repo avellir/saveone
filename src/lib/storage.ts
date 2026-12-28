@@ -1,3 +1,4 @@
+import { getSongById } from "@/data/catalog";
 import type { DeathmatchState, Language, UserPicks } from "@/types/game";
 
 const KEYS = {
@@ -45,7 +46,7 @@ export function loadPicks(): UserPicks {
     const out: UserPicks = {};
     for (const [k, v] of Object.entries(parsed)) {
       const year = Number(k);
-      if (Number.isInteger(year) && typeof v === "string") {
+      if (Number.isInteger(year) && typeof v === "string" && getSongById(v)?.year === year) {
         out[year] = v;
       }
     }
@@ -117,7 +118,13 @@ export function loadDeathmatch(): DeathmatchState | null {
   const raw = safeGet(KEYS.deathmatch);
   if (!raw) return null;
   try {
-    return JSON.parse(raw) as DeathmatchState;
+    const state = JSON.parse(raw) as DeathmatchState;
+    const ids = [
+      ...state.queue, ...state.nextRound, ...(state.currentPair ?? []),
+      ...state.history.flatMap((match) => [match.keptId, match.eliminatedId]),
+      ...(state.winnerId ? [state.winnerId] : []),
+    ];
+    return ids.every((id) => getSongById(id)) ? state : null;
   } catch {
     return null;
   }

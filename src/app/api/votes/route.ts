@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { buildYearRanking, recordYearVote } from "@/lib/store";
+import { getYearRanking, recordYearVote } from "@/lib/store";
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -7,7 +7,7 @@ export async function GET(request: Request) {
   if (!Number.isInteger(year) || year < 1990 || year > 2026) {
     return NextResponse.json({ error: "Invalid year" }, { status: 400 });
   }
-  const ranking = buildYearRanking(year, {});
+  const ranking = await getYearRanking(year);
   return NextResponse.json(ranking);
 }
 

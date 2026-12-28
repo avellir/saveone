@@ -7,8 +7,8 @@ Built with **Next.js (App Router) + TypeScript + Vanilla CSS** for effortless 1-
 ## Features
 - **All SNG Hits (1990–2026)**: 370 curated tracks with RU / UA / EN interface toggle.
 - **Sequential Audition & Fast Mode**: Cards reveal 1-by-1 with 20-second chorus previews (click to skip, hold click to skip silently, `Space` to pause/resume) or reveal all 10 cards immediately in **Fast Mode**.
-- **Post-Pick Global Rankings**: Instant community percentage breakdown with `YOUR PICK` badge, #1 track highlight, and `3 → 2 → 1` intermission.
-- **Deathmatch ("Last One Standing")**: Head-to-head 1v1 knockout tournament built from your saved yearly picks, with match history and global leaderboard.
+- **Post-pick rankings** show an editorial forecast for a group born in 1991–95. Switch to Player votes to see only recorded choices. The final field of each catalogue row stores tenths of a percentage point. Ten values per year must add up to 1000. Forecasts never add votes to the database.
+- **Deathmatch ("Last One Standing")** uses your saved yearly picks. The leaderboard shows each song’s share of recorded tournament points. The champion gets three points and each other song that won a match gets one.
 - **Shareable JPEG Posters**: Client-side Canvas generator (`Save My Results`) for both your yearly picks grid and your Deathmatch winner.
 - **Hybrid Self-Hosted + Deezer + iTunes Media Resolver**:
   - Automatically checks `public/media/clips/<songId>.mp3` and `public/media/covers/<songId>.webp` (or `NEXT_PUBLIC_MEDIA_BASE_URL`) first so your custom 20-second chorus clips always take priority.

@@ -8,6 +8,8 @@ import type { Copy } from "@/lib/i18n";
 import { resolveYearMediaClient } from "@/lib/mediaResolver";
 import { prefetchYearYouTubeClient } from "@/lib/youtubeResolver";
 import type { Song, SongVoteStat } from "@/types/game";
+import { forecastYear } from "@/lib/rankings";
+import { RankingSwitch } from "./RankingSwitch";
 import { SeekBar } from "./SeekBar";
 import { SongCover } from "./SongCover";
 
@@ -51,6 +53,9 @@ export function YearRound({
   const [revealedCount, setRevealedCount] = useState<number>(fastMode ? songs.length : 1);
   const [savedSongId, setSavedSongId] = useState<string | null>(existingPickId ?? null);
   const [resultsStats, setResultsStats] = useState<SongVoteStat[] | null>(null);
+  const [live, setLive] = useState(false);
+  const forecast = useMemo(() => forecastYear(year).songs, [year]);
+  const total = resultsStats?.reduce((sum, row) => sum + row.votes, 0) ?? 0;
   const [saving, setSaving] = useState(false);
   const [countdown, setCountdown] = useState(3);
 
@@ -172,8 +177,7 @@ export function YearRound({
       const stats = await onSaveSong(year, songId);
       setResultsStats(stats);
       setPhase("results");
-      // Highlight and audition the #1 community song (matches saveonegame.com/music)
-      const leader = stats[0];
+      const leader = forecast[0];
       if (leader) {
         void audioEngine.play(leader.songId);
       }
@@ -195,10 +199,16 @@ export function YearRound({
   const statsMap = useMemo(() => {
     const map = new Map<string, { stat: SongVoteStat; rank: number }>();
     if (resultsStats) {
-      resultsStats.forEach((stat, idx) => map.set(stat.songId, { stat, rank: idx + 1 }));
+      const shown = live ? resultsStats : forecast;
+      let rank = 1;
+      shown.forEach((stat, idx) => {
+        const score = live ? "votes" : "percentage";
+        if (idx && stat[score] !== shown[idx - 1][score]) rank = idx + 1;
+        map.set(stat.songId, { stat, rank });
+      });
     }
     return map;
-  }, [resultsStats]);
+  }, [resultsStats, forecast, live]);
 
   if (phase === "intermission") {
     return (
@@ -240,9 +250,11 @@ export function YearRound({
         <div className="round-header-center">
           <h1 className="display-title display-title--year">{year}</h1>
           {phase === "results" && (
-            <p className="round-sub-caption">
-              {copy.globalRankings} · {copy.clickToContinue}
-            </p>
+            total ? (
+              <RankingSwitch copy={copy} live={live} onChange={setLive} total={total} />
+            ) : (
+              <p className="round-sub-caption">{copy.forecast}</p>
+            )
           )}
         </div>
 
@@ -307,7 +319,9 @@ export function YearRound({
                     <span className="cover-percent-value">
                       {rankInfo.stat.percentage.toFixed(1)}%
                     </span>
-                    <span className="cover-rank-tag">#{rankInfo.rank}</span>
+                    {(!live || rankInfo.stat.votes > 0) && (
+                      <span className="cover-rank-tag">#{rankInfo.rank}</span>
+                    )}
                   </div>
                 )}
 
