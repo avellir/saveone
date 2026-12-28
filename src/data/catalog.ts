@@ -252,8 +252,8 @@ const RAW_BY_YEAR: Record<number, CompactSong[]> = {
     ["basta-gorod-dorog-urb", "Урбан", "Баста", "RU", 46, 30],
     ["ranekti-o-tebe", "О тебе", "Ранетки", "RU", 44, 39],
     ["vintage-plohaya-devochka", "Плохая девочка", "Винтаж", "RU", 42, 150],
-    ["dj-smash-moscow-never-sleeps", "Moscow Never Sleeps", "DJ Smash", "RU", 40, 178],
-    ["kasta-vokrug-shum", "Вокруг шум", "Каста", "RU", 44, 175],
+    ["dj-smash-moscow-never-sleeps", "Moscow Never Sleeps", "DJ Smash", "RU", 40, 166],
+    ["kasta-vokrug-shum", "Вокруг шум", "Каста", "RU", 44, 187],
   ],
   2009: [
     ["nyusha-voyu-na-lunu", "Вою на Луну", "Нюша", "RU", 46, 68],
