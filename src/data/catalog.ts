@@ -246,14 +246,14 @@ const RAW_BY_YEAR: Record<number, CompactSong[]> = {
   2008: [
     ["dima-bilan-believe", "Believe", "Дима Билан", "RU", 48, 63],
     ["ani-lorak-shady-lady", "Shady Lady", "Ани Лорак", "UA", 42, 49],
-    ["noize-mc-iz-okna", "Из окна", "Noize MC", "RU", 44, 104],
-    ["infiniti-gde-ty", "Где ты", "Инфинити feat. D.I.P. Project", "RU", 61, 94],
+    ["noize-mc-iz-okna", "Из окна", "Noize MC", "RU", 44, 105],
+    ["infiniti-gde-ty", "Где ты", "Инфинити feat. D.I.P. Project", "RU", 61, 95],
     ["guf-ice-baby", "Ice Baby", "Guf", "RU", 46, 116],
     ["basta-gorod-dorog-urb", "Урбан", "Баста", "RU", 46, 30],
     ["ranekti-o-tebe", "О тебе", "Ранетки", "RU", 44, 39],
-    ["vintage-plohaya-devochka", "Плохая девочка", "Винтаж", "RU", 42, 149],
+    ["vintage-plohaya-devochka", "Плохая девочка", "Винтаж", "RU", 42, 150],
     ["dj-smash-moscow-never-sleeps", "Moscow Never Sleeps", "DJ Smash", "RU", 40, 178],
-    ["kasta-vokrug-shum", "Вокруг шум", "Каста", "RU", 44, 178],
+    ["kasta-vokrug-shum", "Вокруг шум", "Каста", "RU", 44, 175],
   ],
   2009: [
     ["nyusha-voyu-na-lunu", "Вою на Луну", "Нюша", "RU", 46, 68],
