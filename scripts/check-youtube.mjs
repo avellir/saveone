@@ -18,7 +18,7 @@ const song = { artist: "Группа", title: "Новогодняя" };
 const example = { videoId: "example1234", title: "Группа — Новогодняя", channel: "Группа" };
 const score = (suffix) => scoreVideo(song, { ...example, title: example.title + suffix });
 assert.ok(score(" (Официальный клип)") > score(" (Official Audio)"));
-for (const suffix of [" (LIVE)", " на концерте", " Концертная версия", " (Авторадио)", " (Remix)", " кавер"]) {
+for (const suffix of [" (LIVE)", " на концерте", " Концертная версия", " (Авторадио)", " (Remix)", " (phonk)", " фонк-версия", " кавер"]) {
   assert.equal(score(suffix), -1);
 }
 assert.equal(scoreVideo(song, { ...example, title: "Другой трек", channel: "Группа - Topic" }), -1);

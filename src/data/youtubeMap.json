@@ -1220,10 +1220,18 @@
     "startSec": 44
   },
   "2008-vintage-plohaya-devochka": {
-    "videoId": "OxcsdtROrkA",
-    "title": "Official video! Винтаж, ТРАВМА, SKIDRI, DVRKLXGHT - Плохая Девочка (phonk)",
-    "channel": "Velvet Music",
-    "startSec": 34
+    "videoId": "kCbxQpn4Yzo",
+    "title": "Винтаж - Плохая девочка",
+    "channel": "ELLO",
+    "startSec": 64,
+    "backups": [
+      {
+        "videoId": "gvCE8s6RsUs",
+        "title": "Плохая девочка",
+        "channel": "Vintazh - Topic",
+        "startSec": 59
+      }
+    ]
   },
   "2008-dj-smash-moscow-never-sleeps": {
     "videoId": "T5Qnipn6cZc",
@@ -1415,11 +1423,19 @@
     "channel": "Iurii Kaplan",
     "startSec": 37
   },
-  "2011-oxxxymiron-yeti-i-deti": {
-    "videoId": "AHoLxzgY8cM",
-    "title": "Жук в муравейнике",
-    "channel": "Oxxxymiron - Topic",
-    "startSec": 44
+  "2011-dzhigan-savicheva-otpusti": {
+    "videoId": "7LvGvGFAXpo",
+    "title": "Джиган feat. Юля САВИЧЕВА \"ОТПУСТИ\"/ ПРЕМЬЕРА!!!",
+    "channel": "МАКСИМ ФАДЕЕВ",
+    "startSec": 59,
+    "backups": [
+      {
+        "videoId": "UN406VAHklE",
+        "title": "Джиган ft. Юлия Савичева - Отпусти (трек)",
+        "channel": "BlackStarTV",
+        "startSec": 58
+      }
+    ]
   },
   "2011-lyapis-trubetskoy-ya-veryu": {
     "videoId": "TmFpvgOqybo",

@@ -3,7 +3,7 @@ const normalize = (value) =>
   value.normalize("NFC").toLowerCase().replaceAll("ё", "е").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 
 const events = /(?:^| )(?:мхат|live|лайв|концерт\p{L}*|concert|выступлен\p{L}*|песня (?:года|\d{2,4})|голубой огон\p{L}*|фестивал\p{L}*|нашествие|олимпийск\p{L}*|лужники|юбилей\p{L}*|акустик\p{L}*|акустическ\p{L}*|acoustic|unplugged|квартирник|авторадио|эфир\p{L}*|дискотека \d{2}\p{L}*|легенды ретро|супердискотека|живой звук|вживую|радио шансон|эх+ разгуляй|золотой граммофон|новая волна|на бис|муз тв|крокус|crocus|телеканал|шоу|суперстар|суперлайкшоу|достояние республики|фабрика звезд|вечерний ургант|премия|grand final|semi final)(?: |$)/u;
-const edits = /(?:^| )(?:караоке|karaoke|инструментал|instrumental|минусовк\p{L}*|cover|кавер\p{L}*|нейросет\p{L}*|suno|remake|ремейк|новая версия|slowed|sped up|nightcore|8d|reverb|hours?|reaction|реакция|tutorial|разбор|аккорды|piano|ringtone|remix|ремикс|пародия|parody|сборник|лучшие песни|shorts|mashup|fan|майнкрафт|fmv|ai|ретромикс)(?: |$)/u;
+const edits = /(?:^| )(?:караоке|karaoke|инструментал|instrumental|минусовк\p{L}*|cover|кавер\p{L}*|нейросет\p{L}*|suno|remake|ремейк|новая версия|slowed|sped up|nightcore|8d|reverb|hours?|reaction|реакция|tutorial|разбор|аккорды|piano|ringtone|remix|ремикс|phonk|фонк|пародия|parody|сборник|лучшие песни|shorts|mashup|fan|майнкрафт|fmv|ai|ретромикс)(?: |$)/u;
 
 export function allowedVideo({ videoId, title, channel }) {
   if (!title || !channel || !/^[\w-]{11}$/.test(videoId) || videoId === "WVRaaXTWmSE") return false;
