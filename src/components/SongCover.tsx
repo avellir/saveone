@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { memo, useState } from "react";
 import { getSongCoverUrl } from "@/data/catalog";
 import { useResolvedSongMedia } from "@/lib/mediaResolver";
 import type { Song } from "@/types/game";
@@ -51,7 +51,7 @@ interface SongCoverProps {
   className?: string;
 }
 
-export function SongCover({ song, className }: SongCoverProps) {
+export const SongCover = memo(function SongCover({ song, className }: SongCoverProps) {
   const resolved = useResolvedSongMedia(song.id);
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const [c1, c2] = getSleeveGradient(song);
@@ -91,4 +91,4 @@ export function SongCover({ song, className }: SongCoverProps) {
       </div>
     </div>
   );
-}
+});

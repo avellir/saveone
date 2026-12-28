@@ -1,15 +1,28 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useSyncExternalStore } from "react";
 import { audioEngine } from "@/lib/audioEngine";
 
 interface SeekBarProps {
-  progress: number; // 0..1
   disabled?: boolean;
   label?: string;
 }
 
-export function SeekBar({ progress, disabled = false, label = "Seek audio" }: SeekBarProps) {
+function useProgress() {
+  return useSyncExternalStore(audioEngine.subscribeProgress, audioEngine.getProgress, () => 0);
+}
+
+export function RevealProgress() {
+  const progress = useProgress();
+  return (
+    <span className="cover-progress-bar" aria-hidden="true">
+      <span className="cover-progress-fill" style={{ width: `${Math.round(progress * 100)}%` }} />
+    </span>
+  );
+}
+
+export function SeekBar({ disabled = false, label = "Seek audio" }: SeekBarProps) {
+  const progress = useProgress();
   const trackRef = useRef<HTMLDivElement | null>(null);
   const draggingRef = useRef(false);
 

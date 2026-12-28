@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { ArrowLeft } from "lucide-react";
 import { END_YEAR, START_YEAR, YEARS } from "@/data/catalog";
 import { audioEngine, type AudioStateSnapshot } from "@/lib/audioEngine";
@@ -144,7 +144,6 @@ function SaveOneAppInner() {
   const [audioState, setAudioState] = useState<AudioStateSnapshot>({
     playingSongId: null,
     isPaused: false,
-    progress: 0,
     isDemoFallback: false,
     source: "none",
     youtubeMeta: null,
@@ -197,8 +196,14 @@ function SaveOneAppInner() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
+  // A player can change a vote before the preceding write completes.
+  // Keep writes ordered per year without holding up other rounds.
+  const voteWrites = useRef(new Map<number, Promise<SongVoteStat[]>>());
+
   const fetchRankings = useCallback(async () => {
     try {
+      // The ranking screen can open while the last choice is still in flight.
+      await Promise.all(voteWrites.current.values());
       const res = await fetch("/api/rankings", { cache: "no-store" });
       if (res.ok) {
         const data = (await res.json()) as RankingsPayload;
@@ -307,7 +312,7 @@ function SaveOneAppInner() {
     setView("round");
   };
 
-  const handleSaveSong = async (
+  const handleSaveSong = useCallback((
     year: number,
     songId: string
   ): Promise<SongVoteStat[]> => {
@@ -316,21 +321,29 @@ function SaveOneAppInner() {
     setPicks(nextPicks);
     savePicks(nextPicks);
 
-    try {
-      const res = await fetch("/api/votes", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ year, songId, previousSongId }),
-      });
-      if (res.ok) {
-        const data = (await res.json()) as { songs: SongVoteStat[] };
-        return data.songs;
+    const send = async (): Promise<SongVoteStat[]> => {
+      try {
+        const res = await fetch("/api/votes", {
+          method: "POST",
+          keepalive: true,
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ year, songId, previousSongId }),
+        });
+        if (res.ok) return ((await res.json()) as { songs: SongVoteStat[] }).songs;
+      } catch {
+        // Offline picks and the forecast still work without a server response.
       }
-    } catch {
-      // Keep the local pick and show only the forecast offline.
-    }
-    return [];
-  };
+      return [];
+    };
+    const writes = voteWrites.current;
+    const prior = writes.get(year);
+    const pending = prior ? prior.then(send) : send();
+    writes.set(year, pending);
+    void pending.finally(() => {
+      if (writes.get(year) === pending) writes.delete(year);
+    });
+    return pending;
+  }, [picks]);
 
   const handleNextYear = useCallback(() => {
     audioEngine.stop();
@@ -427,11 +440,10 @@ function SaveOneAppInner() {
             aria-pressed={youtubeMode}
             title="Toggle YouTube IFrame Hook & Full-Song Mode vs Classic Audio"
             onClick={() => {
-              setYoutubeMode((prev) => {
-                const next = !prev;
-                saveYouTubeMode(next);
-                return next;
-              });
+              const next = !youtubeMode;
+              audioEngine.setYouTubeMode(next);
+              saveYouTubeMode(next);
+              setYoutubeMode(next);
             }}
           >
             <span className="yt-mode-dot" aria-hidden="true" />
@@ -491,6 +503,7 @@ function SaveOneAppInner() {
           year={activeYear}
           copy={copy}
           fastMode={fastMode}
+          youtubeMode={youtubeMode}
           onToggleFastMode={handleToggleFastMode}
           existingPickId={picks[activeYear]}
           volume={volume}
@@ -555,7 +568,11 @@ function SaveOneAppInner() {
         />
       )}
 
-      <YouTubeMiniPlayer audioState={audioState} enabled={youtubeMode} />
+      <YouTubeMiniPlayer
+        audioState={audioState}
+        enabled={youtubeMode}
+        warm={view === "tutorial" || view === "skip" || view === "round"}
+      />
     </div>
   );
 }

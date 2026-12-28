@@ -9,6 +9,7 @@ import { youtubeBridge } from "@/lib/youtubeBridge";
 interface YouTubeMiniPlayerProps {
   audioState: AudioStateSnapshot;
   enabled: boolean;
+  warm: boolean;
 }
 
 function formatSec(sec: number): string {
@@ -21,6 +22,7 @@ function formatSec(sec: number): string {
 export function YouTubeMiniPlayer({
   audioState,
   enabled,
+  warm,
 }: YouTubeMiniPlayerProps) {
   const hostRef = useRef<HTMLDivElement | null>(null);
 
@@ -35,10 +37,10 @@ export function YouTubeMiniPlayer({
   }, []);
 
   useEffect(() => {
-    if (enabled) {
+    if (enabled && warm) {
       youtubeBridge.prewarm();
     }
-  }, [enabled]);
+  }, [enabled, warm]);
 
   const isActive =
     enabled &&

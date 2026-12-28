@@ -48,6 +48,7 @@ interface YTPlayerInstance {
 }
 
 export interface YouTubePlayRequest {
+  startupBudgetMs: number;
   videoId: string;
   fallbackVideoIds: string[];
   startSeconds: number;
@@ -108,6 +109,7 @@ class YouTubeBridge {
   private candidateQueue: string[] = [];
   private pollTimer: number | null = null;
   private stallTimer: number | null = null;
+  private startupDeadline = 0;
   private startedPlaying = false;
   private startedPlayingAtMs = 0;
   private playOriginSec = 0;
@@ -339,7 +341,7 @@ class YouTubeBridge {
     if (!req) return;
     const token = this.activeToken;
     const nextCandidate = this.candidateQueue.shift();
-    if (nextCandidate && this.player) {
+    if (nextCandidate && this.player && performance.now() < this.startupDeadline) {
       this.loadCandidate(this.player, nextCandidate, req, token);
       return;
     }
@@ -383,7 +385,7 @@ class YouTubeBridge {
 
     // Nudge playback once after 1.5s if YouTube paused in CUED/UNSTARTED
     window.setTimeout(() => {
-      if (this.activeToken !== token || this.startedPlaying) return;
+      if (this.activeToken !== token || this.currentVideoId !== videoId || this.startedPlaying) return;
       try {
         player.playVideo();
       } catch {
@@ -391,11 +393,12 @@ class YouTubeBridge {
       }
     }, 1500);
 
-    // Watchdog: allow 6.5s for slower mobile/iPad Wi-Fi buffering before falling back to iTunes
+    // Divide the remaining budget between candidates without resetting it.
+    const remainingMs = this.startupDeadline - performance.now();
     this.stallTimer = window.setTimeout(() => {
       if (this.activeToken !== token || this.startedPlaying) return;
       this.handleVideoError();
-    }, 6500);
+    }, Math.max(0, this.candidateQueue.length ? Math.min(2500, remainingMs) : remainingMs));
 
     const isIOS = this.isIOSDevice();
     const YT_FADE_IN_SEC = 0.65;
@@ -473,6 +476,13 @@ class YouTubeBridge {
     const token = ++this.activeToken;
     this.activeReq = req;
     this.candidateQueue = [...req.fallbackVideoIds];
+    this.startupDeadline = performance.now() + req.startupBudgetMs;
+    // Include iframe/API readiness. onReady may never arrive on a blocked network.
+    this.stallTimer = window.setTimeout(() => {
+      if (this.activeToken !== token) return;
+      this.pauseAndResetInternal();
+      req.onFallbackNeeded();
+    }, req.startupBudgetMs);
 
     try {
       const player = await this.ensurePlayer();
@@ -480,7 +490,7 @@ class YouTubeBridge {
       this.loadCandidate(player, req.videoId, req, token);
     } catch {
       if (this.activeToken !== token) return;
-      this.activeReq = null;
+      this.pauseAndResetInternal();
       req.onFallbackNeeded();
     }
   }

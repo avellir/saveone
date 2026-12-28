@@ -1,16 +1,16 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ExternalLink, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { END_YEAR, START_YEAR, getSongsByYear } from "@/data/catalog";
 import { audioEngine, type AudioStateSnapshot } from "@/lib/audioEngine";
 import type { Copy } from "@/lib/i18n";
-import { resolveYearMediaClient } from "@/lib/mediaResolver";
-import { prefetchYearYouTubeClient } from "@/lib/youtubeResolver";
+import { resolveSongMediaClient, resolveSongsBatchClient } from "@/lib/mediaResolver";
+import { resolveYouTubeClient } from "@/lib/youtubeResolver";
 import type { Song, SongVoteStat } from "@/types/game";
 import { forecastYear } from "@/lib/rankings";
 import { RankingSwitch } from "./RankingSwitch";
-import { SeekBar } from "./SeekBar";
+import { RevealProgress, SeekBar } from "./SeekBar";
 import { SongCover } from "./SongCover";
 
 const REVEAL_PREVIEW_SEC = 15;
@@ -19,6 +19,7 @@ interface YearRoundProps {
   year: number;
   copy: Copy;
   fastMode: boolean;
+  youtubeMode: boolean;
   onToggleFastMode: () => void;
   existingPickId?: string;
   volume: number;
@@ -37,6 +38,7 @@ export function YearRound({
   year,
   copy,
   fastMode,
+  youtubeMode,
   onToggleFastMode,
   existingPickId,
   volume,
@@ -56,34 +58,16 @@ export function YearRound({
   const [live, setLive] = useState(false);
   const forecast = useMemo(() => forecastYear(year).songs, [year]);
   const total = resultsStats?.reduce((sum, row) => sum + row.votes, 0) ?? 0;
-  const [saving, setSaving] = useState(false);
   const [countdown, setCountdown] = useState(3);
 
   const holdTimerRef = useRef<number | null>(null);
   const didHoldSkipRef = useRef(false);
 
-  // Resolve hybrid covers, audio previews, and YouTube IDs for current & next year
-  useEffect(() => {
-    void resolveYearMediaClient(year).then(() => {
-      if (year < END_YEAR) {
-        void resolveYearMediaClient(year + 1);
-      }
-    });
-    // Small 350ms stagger so song #1's solo /api/youtube?id=... request finishes first
-    const ytPrefetchTimer = window.setTimeout(() => {
-      void prefetchYearYouTubeClient(year).then(() => {
-        if (year < END_YEAR) {
-          void prefetchYearYouTubeClient(year + 1);
-        }
-      });
-    }, 350);
-    return () => window.clearTimeout(ytPrefetchTimer);
-  }, [year]);
-
   // Stop any playing preview on unmount
   useEffect(() => {
     return () => {
       audioEngine.stop();
+      if (holdTimerRef.current !== null) window.clearTimeout(holdTimerRef.current);
     };
   }, []);
 
@@ -94,11 +78,6 @@ export function YearRound({
     const currentIndex = revealedCount - 1;
     const song = songs[currentIndex];
     if (!song) return;
-
-    const nextSong = songs[currentIndex + 1];
-    if (nextSong) {
-      audioEngine.preload(nextSong.id);
-    }
 
     void audioEngine.play(song.id, {
       maxDurationSec: REVEAL_PREVIEW_SEC,
@@ -112,7 +91,30 @@ export function YearRound({
         }
       },
     });
-  }, [phase, revealedCount, songs]);
+  }, [phase, revealedCount, songs, youtubeMode]);
+
+  const revealing = phase === "revealing";
+  // Only prepare metadata for the visible song and the next three cards.
+  // Adjacent windows share in-flight work. Fast mode needs covers, not ten video lookups.
+  useEffect(() => {
+    if (!revealing) return;
+    const controller = new AbortController();
+    const { signal } = controller;
+    const start = revealedCount - 1;
+    for (const [offset, song] of songs.slice(start, start + 4).entries()) {
+      void resolveSongMediaClient(song.id, { signal });
+      if (youtubeMode && offset > 0) void resolveYouTubeClient(song.id, signal);
+    }
+    return () => controller.abort();
+  }, [revealing, revealedCount, songs, youtubeMode]);
+
+  // Keep loading visible covers when the player picks before the batch completes.
+  useEffect(() => {
+    if (revealing) return;
+    const controller = new AbortController();
+    void resolveSongsBatchClient(songs.map((s) => s.id), controller.signal);
+    return () => controller.abort();
+  }, [revealing, songs]);
 
   // Intermission 3-2-1 countdown
   useEffect(() => {
@@ -169,22 +171,20 @@ export function YearRound({
     }
   };
 
-  const handleSave = async (songId: string) => {
-    if (saving) return;
-    setSaving(true);
+  const latestSave = useRef(0);
+  const handleSave = useCallback((songId: string) => {
+    const sequence = ++latestSave.current;
     setSavedSongId(songId);
-    try {
-      const stats = await onSaveSong(year, songId);
-      setResultsStats(stats);
-      setPhase("results");
-      const leader = forecast[0];
-      if (leader) {
-        void audioEngine.play(leader.songId);
-      }
-    } finally {
-      setSaving(false);
-    }
-  };
+    setLive(false);
+    setResultsStats(null);
+    setPhase("results");
+    // The forecast is local. A late response must never switch rounds or restart audio.
+    const pending = onSaveSong(year, songId);
+    if (forecast[0]) void audioEngine.play(forecast[0].songId);
+    void pending.then((stats) => {
+      if (sequence === latestSave.current) setResultsStats(stats);
+    });
+  }, [onSaveSong, forecast, year]);
 
   const handleContinueAfterResults = () => {
     audioEngine.stop();
@@ -198,8 +198,8 @@ export function YearRound({
 
   const statsMap = useMemo(() => {
     const map = new Map<string, { stat: SongVoteStat; rank: number }>();
-    if (resultsStats) {
-      const shown = live ? resultsStats : forecast;
+    if (phase === "results") {
+      const shown = live && resultsStats ? resultsStats : forecast;
       let rank = 1;
       shown.forEach((stat, idx) => {
         const score = live ? "votes" : "percentage";
@@ -208,7 +208,7 @@ export function YearRound({
       });
     }
     return map;
-  }, [resultsStats, forecast, live]);
+  }, [resultsStats, forecast, live, phase]);
 
   if (phase === "intermission") {
     return (
@@ -282,104 +282,21 @@ export function YearRound({
           const isCurrentAudio = audioState.playingSongId === song.id;
           const isPicked = savedSongId === song.id;
           const rankInfo = statsMap.get(song.id);
-          const isLeader = phase === "results" && rankInfo?.rank === 1;
-          const fullTrackUrl = `https://music.youtube.com/search?q=${encodeURIComponent(
-            `${song.artist} ${song.title}`
-          )}`;
-
           return (
-            <article
+            <SongCard
               key={song.id}
-              className={[
-                "song-card",
-                !isRevealed ? "song-card--hidden" : "",
-                isEntering ? "song-card--entering" : "",
-                isPlaying ? "song-card--playing" : "",
-                isPicked ? "song-card--picked" : "",
-                isLeader ? "song-card--leader" : "",
-              ]
-                .filter(Boolean)
-                .join(" ")}
-            >
-              <button
-                id={`btn-play-${song.id}`}
-                type="button"
-                className="cover-btn"
-                disabled={phase === "revealing"}
-                aria-label={`${isPlaying ? "Pause" : "Play"} ${song.title} by ${song.artist}`}
-                onClick={() => audioEngine.toggle(song.id, { maxDurationSec: null })}
-              >
-                <SongCover song={song} />
-
-                {phase === "results" && rankInfo && (
-                  <div className="cover-percent-overlay">
-                    {isPicked && (
-                      <span className="cover-your-pick-tag">{copy.yourPick}</span>
-                    )}
-                    <span className="cover-percent-value">
-                      {rankInfo.stat.percentage.toFixed(1)}%
-                    </span>
-                    {(!live || rankInfo.stat.votes > 0) && (
-                      <span className="cover-rank-tag">#{rankInfo.rank}</span>
-                    )}
-                  </div>
-                )}
-
-                <span className="cover-play-badge" aria-hidden="true">
-                  {isPlaying ? <Pause size={15} /> : <Play size={15} />}
-                </span>
-
-                {isCurrentAudio && phase === "revealing" && (
-                  <span className="cover-progress-bar" aria-hidden="true">
-                    <span
-                      className="cover-progress-fill"
-                      style={{ width: `${Math.round(audioState.progress * 100)}%` }}
-                    />
-                  </span>
-                )}
-              </button>
-
-              {isCurrentAudio && phase !== "revealing" && (
-                <SeekBar
-                  progress={audioState.progress}
-                  label={`Seek ${song.title}`}
-                />
-              )}
-
-              <div className="song-meta">
-                <h2 className="song-title" title={song.title}>
-                  {song.title}
-                </h2>
-                <div className="song-artist-row">
-                  <p className="song-artist" title={song.artist}>
-                    {song.artist}
-                  </p>
-                  {phase !== "revealing" && (
-                    <a
-                      href={fullTrackUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="full-song-link"
-                      title={`${copy.fullSongLabel}: ${song.artist} — ${song.title}`}
-                      onClick={() => audioEngine.pause()}
-                    >
-                      {copy.fullSongLabel}
-                      <ExternalLink size={10} aria-hidden="true" />
-                    </a>
-                  )}
-                </div>
-              </div>
-
-              <button
-                id={`btn-save-${song.id}`}
-                type="button"
-                className={`save-song-btn ${isPicked ? "save-song-btn--active" : ""}`}
-                disabled={phase === "revealing" || saving}
-                onClick={() => handleSave(song.id)}
-              >
-                {isPicked && phase === "results" ? copy.savedBadge : copy.saveBtn}
-              </button>
-            </article>
+              song={song}
+              phase={phase}
+              copy={copy}
+              isRevealed={isRevealed}
+              isEntering={isEntering}
+              isPlaying={isPlaying}
+              isCurrentAudio={isCurrentAudio}
+              isPicked={isPicked}
+              rankInfo={rankInfo}
+              live={live}
+              handleSave={handleSave}
+            />
           );
         })}
       </section>
@@ -466,3 +383,115 @@ export function YearRound({
     </main>
   );
 }
+
+interface SongCardProps {
+  song: Song;
+  phase: RoundPhase;
+  copy: Copy;
+  isRevealed: boolean;
+  isEntering: boolean;
+  isPlaying: boolean;
+  isCurrentAudio: boolean;
+  isPicked: boolean;
+  rankInfo?: { stat: SongVoteStat; rank: number };
+  live: boolean;
+  handleSave: (songId: string) => void;
+}
+
+const SongCard = memo(function SongCard({
+  song, phase, copy, isRevealed, isEntering, isPlaying, isCurrentAudio,
+  isPicked, rankInfo, live, handleSave,
+}: SongCardProps) {
+  const isLeader = phase === "results" && rankInfo?.rank === 1;
+  const fullTrackUrl = `https://music.youtube.com/search?q=${encodeURIComponent(
+    `${song.artist} ${song.title}`
+  )}`;
+
+  return (
+    <article
+      className={[
+        "song-card",
+        !isRevealed ? "song-card--hidden" : "",
+        isEntering ? "song-card--entering" : "",
+        isPlaying ? "song-card--playing" : "",
+        isPicked ? "song-card--picked" : "",
+        isLeader ? "song-card--leader" : "",
+      ]
+        .filter(Boolean)
+        .join(" ")}
+    >
+      <button
+        id={`btn-play-${song.id}`}
+        type="button"
+        className="cover-btn"
+        disabled={phase === "revealing"}
+        aria-label={`${isPlaying ? "Pause" : "Play"} ${song.title} by ${song.artist}`}
+        onClick={() => audioEngine.toggle(song.id, { maxDurationSec: null })}
+      >
+        <SongCover song={song} />
+
+        {phase === "results" && rankInfo && (
+          <div className="cover-percent-overlay">
+            {isPicked && (
+              <span className="cover-your-pick-tag">{copy.yourPick}</span>
+            )}
+            <span className="cover-percent-value">
+              {rankInfo.stat.percentage.toFixed(1)}%
+            </span>
+            {(!live || rankInfo.stat.votes > 0) && (
+              <span className="cover-rank-tag">#{rankInfo.rank}</span>
+            )}
+          </div>
+        )}
+
+        <span className="cover-play-badge" aria-hidden="true">
+          {isPlaying ? <Pause size={15} /> : <Play size={15} />}
+        </span>
+
+        {isCurrentAudio && phase === "revealing" && (
+          <RevealProgress />
+        )}
+      </button>
+
+      {isCurrentAudio && phase !== "revealing" && (
+        <SeekBar
+          label={`Seek ${song.title}`}
+        />
+      )}
+
+      <div className="song-meta">
+        <h2 className="song-title" title={song.title}>
+          {song.title}
+        </h2>
+        <div className="song-artist-row">
+          <p className="song-artist" title={song.artist}>
+            {song.artist}
+          </p>
+          {phase !== "revealing" && (
+            <a
+              href={fullTrackUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="full-song-link"
+              title={`${copy.fullSongLabel}: ${song.artist} — ${song.title}`}
+              onClick={() => audioEngine.pause()}
+            >
+              {copy.fullSongLabel}
+              <ExternalLink size={10} aria-hidden="true" />
+            </a>
+          )}
+        </div>
+      </div>
+
+      <button
+        id={`btn-save-${song.id}`}
+        type="button"
+        className={`save-song-btn ${isPicked ? "save-song-btn--active" : ""}`}
+        disabled={phase === "revealing" || (phase === "results" && isPicked)}
+        onClick={() => handleSave(song.id)}
+      >
+        {isPicked && phase === "results" ? copy.savedBadge : copy.saveBtn}
+      </button>
+    </article>
+  );
+});

@@ -274,7 +274,6 @@ export function DeathmatchView({
                   </button>
                   {isCurrent && (
                     <SeekBar
-                      progress={audioState.progress}
                       label={`Seek ${song.title}`}
                     />
                   )}

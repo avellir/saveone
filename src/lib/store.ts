@@ -4,6 +4,7 @@ import {
   CATALOG,
   YEARS,
   getSongById,
+  getSongsByYear,
 } from "@/data/catalog";
 import type {
   DeathmatchGlobalEntry,
@@ -116,8 +117,20 @@ async function loadDeltaStore(): Promise<VoteDeltaStore> {
 }
 
 export async function getYearRanking(year: number): Promise<YearRanking> {
-  const delta = await loadDeltaStore();
-  return buildYearRanking(year, delta.yearVotes);
+  if (!getRedisConfig()) {
+    return buildYearRanking(year, (await readLocalDelta()).yearVotes);
+  }
+
+  // Voting needs just this year's ten fields, never the full tournament store.
+  const ids = getSongsByYear(year).map((s) => s.id);
+  if (!ids.length) return buildYearRanking(year, {});
+  const counts = await redisCommand<Array<string | number | null>>([
+    "HMGET", "saveone:sng:votes", ...ids,
+  ]);
+  if (!counts) throw new Error("Failed to load votes");
+  return buildYearRanking(year, Object.fromEntries(
+    ids.map((id, i) => [id, Number(counts[i]) || 0])
+  ));
 }
 
 export async function recordYearVote(
@@ -145,8 +158,7 @@ export async function recordYearVote(
         await redisCommand(["HINCRBY", "saveone:sng:votes", prevValid, -1]);
       }
     }
-    const delta = await loadDeltaStore();
-    return buildYearRanking(year, delta.yearVotes);
+    return getYearRanking(year);
   }
 
   const delta = await readLocalDelta();

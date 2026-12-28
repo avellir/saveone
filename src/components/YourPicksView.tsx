@@ -138,7 +138,6 @@ export function YourPicksView({
               </button>
               {isCurrent && (
                 <SeekBar
-                  progress={audioState.progress}
                   label={`Seek ${song.title}`}
                 />
               )}

@@ -17,7 +17,6 @@ export interface YouTubeMetaSnapshot {
 export interface AudioStateSnapshot {
   playingSongId: string | null;
   isPaused: boolean;
-  progress: number; // 0..1
   isDemoFallback: boolean;
   source: MediaSource | "youtube" | "synth";
   youtubeMeta: YouTubeMetaSnapshot | null;
@@ -93,6 +92,8 @@ class SaveOneAudioEngine {
   private synthDurationMs = 6500;
   private synthStepIndex = 0;
   private playToken = 0;
+  private lookup: AbortController | null = null;
+  private videoLookup: AbortController | null = null;
 
   private getOrCreateSharedAudio(): HTMLAudioElement | null {
     if (typeof window === "undefined") return null;
@@ -148,14 +149,27 @@ class SaveOneAudioEngine {
     return {
       playingSongId: this.currentSongId,
       isPaused: this.isPaused,
-      progress: this.progress,
       isDemoFallback: this.isDemoFallback,
       source: this.source,
       youtubeMeta: this.youtubeMeta,
     };
   }
 
+  // Time updates are local to the visible scrubber. The app subscribes only
+  // to track, source and playback state changes.
+  private progressListeners = new Set<() => void>();
+  readonly getProgress = () => this.progress;
+  readonly subscribeProgress = (notify: () => void) => {
+    this.progressListeners.add(notify);
+    return () => { this.progressListeners.delete(notify); };
+  };
+
+  private emitProgress(): void {
+    for (const notify of this.progressListeners) notify();
+  }
+
   private emit(): void {
+    this.emitProgress();
     const snap = this.getSnapshot();
     for (const listener of this.listeners) {
       listener(snap);
@@ -165,6 +179,7 @@ class SaveOneAudioEngine {
   setYouTubeMode(enabled: boolean): void {
     if (this.youtubeMode === enabled) return;
     this.youtubeMode = enabled;
+    if (!enabled) this.videoLookup?.abort();
     if (!enabled && this.source === "youtube") {
       this.stop();
     }
@@ -206,16 +221,6 @@ class SaveOneAudioEngine {
     }
   }
 
-  preload(songId: string): void {
-    if (typeof window === "undefined") return;
-    if (this.youtubeMode) {
-      void resolveYouTubeClient(songId);
-    }
-    if (!isCachedAudioFresh(songId)) {
-      void resolveSongMediaClient(songId);
-    }
-  }
-
   seek(fraction: number): void {
     if (!this.currentSongId) return;
     const clamped = Math.max(0, Math.min(0.99, fraction));
@@ -223,7 +228,7 @@ class SaveOneAudioEngine {
     if (this.source === "youtube") {
       youtubeBridge.seekFraction(clamped);
       this.progress = clamped;
-      this.emit();
+      this.emitProgress();
       return;
     }
 
@@ -242,7 +247,7 @@ class SaveOneAudioEngine {
         // Ignore if not yet seekable
       }
       this.progress = clamped;
-      this.emit();
+      this.emitProgress();
       return;
     }
 
@@ -250,7 +255,7 @@ class SaveOneAudioEngine {
       this.synthElapsedMs = clamped * this.synthDurationMs;
       this.synthStartTime = performance.now();
       this.progress = clamped;
-      this.emit();
+      this.emitProgress();
     }
   }
 
@@ -280,6 +285,8 @@ class SaveOneAudioEngine {
 
     this.stopInternal(false);
     const token = ++this.playToken;
+    const lookup = new AbortController();
+    this.lookup = lookup;
     const maxDurationSec = options?.maxDurationSec ?? null;
     const skipDeezerIntro = options?.skipDeezerIntro ?? false;
     const retriedFresh = options?._retriedFresh ?? false;
@@ -308,10 +315,21 @@ class SaveOneAudioEngine {
 
     // 1. Official YouTube IFrame Mini-Player with exact chorusStartSec (when enabled)
     if (this.youtubeMode && !skipYouTube && youtubeBridge.hasHost()) {
-      const yt = await resolveYouTubeClient(songId);
+      const startedAt = performance.now();
+      const readyBackup = Boolean(isCachedAudioFresh(songId) && getCachedSongMedia(songId)?.previewUrl);
+      const budget = isSequentialReveal && readyBackup ? 4000 : 6500;
+      const videoLookup = new AbortController();
+      this.videoLookup = videoLookup;
+      const timeout = window.setTimeout(
+        () => videoLookup.abort(), readyBackup && isSequentialReveal ? 1500 : 3500
+      );
+      const yt = await resolveYouTubeClient(songId, videoLookup.signal);
+      window.clearTimeout(timeout);
+      if (this.videoLookup === videoLookup) this.videoLookup = null;
       if (this.playToken !== token) return;
 
-      if (yt?.videoId) {
+      const startupBudgetMs = budget - (performance.now() - startedAt);
+      if (this.youtubeMode && yt?.videoId && startupBudgetMs > 0) {
         this.source = "youtube";
         this.youtubeMeta = {
           videoId: yt.videoId,
@@ -321,6 +339,7 @@ class SaveOneAudioEngine {
         this.emit();
 
         await youtubeBridge.play({
+          startupBudgetMs,
           videoId: yt.videoId,
           fallbackVideoIds: yt.fallbackVideoIds,
           startSeconds: yt.startSec,
@@ -330,7 +349,7 @@ class SaveOneAudioEngine {
           onProgress: (p) => {
             if (this.playToken !== token) return;
             this.progress = p;
-            this.emit();
+            this.emitProgress();
           },
           onPlayState: (paused) => {
             if (this.playToken !== token) return;
@@ -356,7 +375,7 @@ class SaveOneAudioEngine {
       : undefined;
     if (!resolved) {
       resolved =
-        (await resolveSongMediaClient(songId, { forceFresh: retriedFresh })) ??
+        (await resolveSongMediaClient(songId, { forceFresh: retriedFresh, signal: lookup.signal })) ??
         undefined;
       if (this.playToken !== token) return;
     }
@@ -476,7 +495,7 @@ class SaveOneAudioEngine {
       const nextProgress = Math.min(1, elapsedInWindow / effectiveDur);
       if (Math.abs(nextProgress - this.progress) >= 0.005) {
         this.progress = nextProgress;
-        this.emit();
+        this.emitProgress();
       }
     };
 
@@ -600,6 +619,10 @@ class SaveOneAudioEngine {
 
   private stopInternal(emitEvent: boolean): void {
     this.playToken++;
+    this.videoLookup?.abort();
+    this.videoLookup = null;
+    this.lookup?.abort();
+    this.lookup = null;
     this.onEndedCb = null;
     this.clearTimers();
     youtubeBridge.stop();
@@ -708,7 +731,7 @@ class SaveOneAudioEngine {
       if (this.playToken !== token || this.isPaused) return;
       const elapsed = this.synthElapsedMs + (performance.now() - this.synthStartTime);
       this.progress = Math.min(1, elapsed / this.synthDurationMs);
-      this.emit();
+      this.emitProgress();
       if (elapsed >= this.synthDurationMs) {
         const cb = this.onEndedCb;
         this.stopInternal(true);
