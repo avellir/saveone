@@ -762,5 +762,81 @@
     "title": "SLAVA MARLOW - Ты Горишь Как Огонь (ПРЕМЬЕРА КЛИПА)",
     "channel": "SLAVA MARLOW",
     "startSec": 32
+  },
+  "2022-gayazovs-malinovaya-lada": {
+    "videoId": "TvEkldfa3T0",
+    "fallbackVideoIds": [
+      "1kk8LEJUUEU"
+    ],
+    "title": "GAYAZOV$ BROTHER$ — МАЛИНОВАЯ ЛАДА (ПРЕМЬЕРА КЛИПА 2021)",
+    "channel": "WOW TV",
+    "startSec": 40
+  },
+  "2022-jony-titry": {
+    "videoId": "9Jr2dCEMxis",
+    "fallbackVideoIds": [],
+    "title": "JONY - Титры",
+    "channel": "JONY",
+    "startSec": 28
+  },
+  "2022-markul-strely": {
+    "videoId": "h2MfDmyBFt8",
+    "fallbackVideoIds": [],
+    "title": "MARKUL, Тося Чайкина — Стрелы (Премьера клипа, 2022)",
+    "channel": "MARKUL",
+    "startSec": 37
+  },
+  "2022-parfeniuk-provela-ekskursiyu": {
+    "videoId": "T6h3Fp6FpQE",
+    "fallbackVideoIds": [
+      "7XSxMozkpsA"
+    ],
+    "title": "PARFENIUK – Провела екскурсію 2.0 (Official video)",
+    "channel": "PARFENIUK",
+    "startSec": 31
+  },
+  "2023-avg-ya-plachu": {
+    "videoId": "aOLXZOc2iwk",
+    "fallbackVideoIds": [],
+    "title": "A.V.G - Я плачу (Mood Video)",
+    "channel": "GOLDEN SOUND",
+    "startSec": 18
+  },
+  "2023-kravts-gio-pika-gde-proshla-ty": {
+    "videoId": "BxsuSnWUEHw",
+    "fallbackVideoIds": [
+      "I6dXiJ8r5jM"
+    ],
+    "title": "Кравц, Гио Пика - Где прошла ты (Official audio 2023)",
+    "channel": "Кравц",
+    "startSec": 22
+  },
+  "2024-jakone-kiliana-asfalt": {
+    "videoId": "1ll3FvVk6BA",
+    "fallbackVideoIds": [],
+    "title": "Jakone, Kiliana - Асфальт (Mood Video)",
+    "channel": "GOLDEN SOUND",
+    "startSec": 48
+  },
+  "2024-maks-barskih-zorepad": {
+    "videoId": "2e8nnqNXfMc",
+    "fallbackVideoIds": [],
+    "title": "Max Barskih — Зорепад [Lyric video]",
+    "channel": "Max Barskih",
+    "startSec": 57
+  },
+  "2024-wallem-harizma": {
+    "videoId": "fsiXx2Lpu1w",
+    "fallbackVideoIds": [],
+    "title": "Wallem - Харизма (Official Video, 2024)",
+    "channel": "Wallem",
+    "startSec": 28
+  },
+  "2025-drevo-smarahdove-nebo": {
+    "videoId": "PvVsdj5hE_0",
+    "fallbackVideoIds": [],
+    "title": "DREVO - СМАРАГДОВЕ НЕБО",
+    "channel": "DREVO",
+    "startSec": 40
   }
 }
