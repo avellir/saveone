@@ -342,6 +342,12 @@ class SaveOneAudioEngine {
           startupBudgetMs,
           videoId: yt.videoId,
           fallbackVideoIds: yt.fallbackVideoIds,
+          fallbackStarts: yt.fallbackStarts,
+          onCandidate: (videoId, startSec) => {
+            if (this.playToken !== token || !this.youtubeMeta) return;
+            this.youtubeMeta = { ...this.youtubeMeta, videoId, startSec };
+            this.emit();
+          },
           startSeconds: yt.startSec,
           maxDurationSec,
           volume: this.volume * 100,

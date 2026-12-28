@@ -51,6 +51,8 @@ export interface YouTubePlayRequest {
   startupBudgetMs: number;
   videoId: string;
   fallbackVideoIds: string[];
+  fallbackStarts?: Record<string, number>;
+  onCandidate?: (videoId: string, startSec: number) => void;
   startSeconds: number;
   maxDurationSec: number | null;
   volume: number; // 0..100
@@ -342,7 +344,11 @@ class YouTubeBridge {
     const token = this.activeToken;
     const nextCandidate = this.candidateQueue.shift();
     if (nextCandidate && this.player && performance.now() < this.startupDeadline) {
-      this.loadCandidate(this.player, nextCandidate, req, token);
+      const startSeconds = req.fallbackStarts?.[nextCandidate] ?? req.startSeconds;
+      const next = { ...req, videoId: nextCandidate, startSeconds };
+      this.activeReq = next;
+      next.onCandidate?.(nextCandidate, startSeconds);
+      this.loadCandidate(this.player, nextCandidate, next, token);
       return;
     }
     const fallback = req.onFallbackNeeded;

@@ -1,842 +1,2320 @@
 {
-  "1990-irina-allegrova-strannik": {
-    "videoId": "SZ5BSHCL8xc",
-    "fallbackVideoIds": [
-      "0RY7YYulRSw",
-      "CAEmX_d3F9Y"
-    ],
-    "title": "АУДИО  Ирина Аллегрова \"Странник\"",
-    "channel": "Ирина Аллегрова",
-    "startSec": 52
-  },
-  "1990-kar-men-london-goodbye": {
-    "videoId": "zCd1cYnG4LI",
-    "fallbackVideoIds": [
-      "ylpNEb31k4U"
-    ],
-    "title": "Car-man «Лондон, гуд бай» (1990)",
-    "channel": "Good Old Times",
-    "startSec": 119
+  "1990-kino-kukushka": {
+    "videoId": "iXk8QXhr7Fk",
+    "title": "Кукушка",
+    "channel": "Kino - Topic",
+    "startSec": 76
   },
   "1990-kino-konchitsya-leto": {
-    "videoId": "6VqiMQoMXmw",
-    "fallbackVideoIds": [
-      "bNp2jmLPL_Q",
-      "Xk7v8Kp_6n0"
-    ],
-    "title": "Kino - Summer is ending / Кино - Кончится лето",
-    "channel": "Omnistar East",
-    "startSec": 154
+    "videoId": "8L9twaOEYhY",
+    "title": "Кончится лето",
+    "channel": "Kino - Topic",
+    "startSec": 31
   },
-  "1990-kino-kukushka": {
-    "videoId": "vM2O-weQuEA",
-    "fallbackVideoIds": [
-      "PJXT7L--8Hs",
-      "e6RerCTY38M"
-    ],
-    "title": "КИНО | КУКУШКА",
-    "channel": "mrPhakel",
-    "startSec": 76
+  "1990-lyube-atas": {
+    "videoId": "dw5ToimDJjg",
+    "title": "Атас",
+    "channel": "Любэ - Topic",
+    "startSec": 54
   },
   "1990-kombinatsiya-american-boy": {
     "videoId": "W7hAo28NCXc",
-    "fallbackVideoIds": [
-      "oC6Ecj4TmEk",
-      "cOecKBnsJCM"
-    ],
     "title": "Комбинация - American Boy",
     "channel": "МЕДИАТЕКА ДЖЕМ",
     "startSec": 77
   },
   "1990-laskoviy-may-rozoviy-vecher": {
     "videoId": "dezX61f3Ycg",
-    "fallbackVideoIds": [
-      "84zp_kXIdP4",
-      "QV7-K4VvNis"
-    ],
     "title": "Ласковый Май (Солист Юра Шатунов) - Розовый вечер",
     "channel": "Ласковый Май",
     "startSec": 49
   },
-  "1990-lyube-atas": {
-    "videoId": "w6YD5dZgD7Y",
-    "fallbackVideoIds": [
-      "601uVIvin-Y",
-      "e5gsyO0C6jQ"
-    ],
-    "title": "Soviet Song | Атас! | Atas! [Любэ/Lyube] (English lyrics) [HQ Audio]",
-    "channel": "Russian Musician",
-    "startSec": 128
+  "1990-kar-men-london-goodbye": {
+    "videoId": "ylpNEb31k4U",
+    "title": "CarMan - Лондон, гуд бай",
+    "channel": "StarPro",
+    "startSec": 85
   },
   "1990-nautilus-ya-hochu-byt-s-toboy": {
-    "videoId": "w_I4lnmKkPM",
-    "fallbackVideoIds": [
-      "OQXpXWPtulk"
-    ],
-    "title": "Nautilus Pompilius - Ya hochu byt' s toboy",
-    "channel": "asfuura",
-    "startSec": 105
+    "videoId": "VcGJl9iF5Gs",
+    "title": "Я хочу быть с тобой",
+    "channel": "Наутилус Помпилиус - Topic",
+    "startSec": 53
+  },
+  "1990-agata-kristi-viva-kalman": {
+    "videoId": "ATn-jBgM7PE",
+    "title": "Viva kalman",
+    "channel": "Агата Кристи - Topic",
+    "startSec": 40
+  },
+  "1990-irina-allegrova-strannik": {
+    "videoId": "CAEmX_d3F9Y",
+    "title": "Ирина Аллегрова  Клип \"Странник\"",
+    "channel": "Ирина Аллегрова",
+    "startSec": 48
   },
   "1990-oleg-gazmanov-esaul": {
-    "videoId": "RgjErDVUdcg",
-    "fallbackVideoIds": [
-      "IMZIhevUzeY",
-      "U8P45EOGL1Q"
-    ],
-    "title": "Oleg Gazmanov - Yesaul / Олег Газманов - Есаул",
-    "channel": "Omnistar East",
-    "startSec": 70
+    "videoId": "IMZIhevUzeY",
+    "title": "Олег Газманов - Есаул - Видеоклип 1991 @МыИз90х",
+    "channel": "Мы из 90х",
+    "startSec": 47
   },
-  "1991-bravo-vasya": {
-    "videoId": "43RDuxe7CzM",
-    "fallbackVideoIds": [
-      "kan5DVwisIk",
-      "0LIJhZjWN4w"
-    ],
-    "title": "Браво \"Вася\"",
-    "channel": "Браво | Bravo",
-    "startSec": 50
-  },
-  "1991-ddt-chto-takoe-osen": {
-    "videoId": "LvaYk-phy14",
-    "fallbackVideoIds": [
-      "ZeIE-_gz7E4",
-      "cJlosQrLS4w"
-    ],
-    "title": "ДДТ — Что такое осень (Official Music Video)",
-    "channel": "officialddt",
-    "startSec": 44
-  },
-  "1991-kar-men-san-frantsisko": {
-    "videoId": "I5lh4E9DlRA",
-    "fallbackVideoIds": [
-      "2ipw2c5HiVc",
-      "0DFLdzbzU7w"
-    ],
-    "title": "Кар-Мэн - Сан-Франциско",
-    "channel": "Музыка конца ХХ века",
-    "startSec": 40
+  "1991-tehnologiya-nazhmi-na-knopku": {
+    "videoId": "0bshk2Ithlk",
+    "title": "Технология - Нажми на кнопку, 1991",
+    "channel": "ТЕХНОЛОГИЯ",
+    "startSec": 58
   },
   "1991-kombinatsiya-buhgalter": {
     "videoId": "8eXc8A6MbYY",
-    "fallbackVideoIds": [
-      "c51pjQpMu_4",
-      "uUlReluWHJc"
-    ],
     "title": "Комбинация - Бухгалтер",
     "channel": "ДЖЕМ",
     "startSec": 124
   },
   "1991-sektor-gaza-lirika": {
-    "videoId": "p2ZbgHYONHk",
-    "fallbackVideoIds": [
-      "ifb3v_Fi8XE",
-      "u1QrG0gK91Y"
-    ],
-    "title": "Сектор газа - Туман",
-    "channel": "VG Music Label",
-    "startSec": 46
+    "videoId": "6Anm-1Q2hjc",
+    "title": "Сектор Газа - Туман / Клип (Финальная версия.1996 г.)",
+    "channel": "Сектор Газа ВидеоколлекциЯ",
+    "startSec": 42
+  },
+  "1991-bogdan-titomir-delay-kak-ya": {
+    "videoId": "v6A8yVDq-sg",
+    "title": "Богдан Титомир - Делай как я (2007)",
+    "channel": "Богдан Титомир",
+    "startSec": 34
+  },
+  "1991-ddt-chto-takoe-osen": {
+    "videoId": "LvaYk-phy14",
+    "title": "ДДТ — Что такое осень (Official Music Video)",
+    "channel": "officialddt",
+    "startSec": 44
   },
   "1991-tatyana-bulanova-ne-plach": {
-    "videoId": "d-QQ0_TL-yY",
-    "fallbackVideoIds": [
-      "qXFYhXRHyNc",
-      "WoW7iO26FRQ"
-    ],
-    "title": "Татьяна Буланова «Не плачь»",
-    "channel": "SerHen’ry",
-    "startSec": 51
+    "videoId": "qXFYhXRHyNc",
+    "title": "Татьяна Буланова - Не плачь (Official Video, 1991) @MELOMAN-HIT",
+    "channel": "MELOMAN HIT",
+    "startSec": 48
   },
-  "1991-tehnologiya-nazhmi-na-knopku": {
-    "videoId": "BbDtAD5WFX4",
-    "fallbackVideoIds": [
-      "0bshk2Ithlk",
-      "M-aV9SbwVGU"
-    ],
-    "title": "Технология - Нажми на кнопку! | Official Audio | 2024",
-    "channel": "Первое Музыкальное",
-    "startSec": 46
+  "1991-kar-men-san-frantsisko": {
+    "videoId": "372kTW2pL_c",
+    "title": "Сан-Франциско",
+    "channel": "Кар-Мэн - Topic",
+    "startSec": 63
+  },
+  "1991-irina-allegrova-mladshiy-leytenant": {
+    "videoId": "O4mqDmDc4aQ",
+    "title": "Mladshij lejtenant",
+    "channel": "Irina Allegrova - Topic",
+    "startSec": 60
+  },
+  "1991-bravo-vasya": {
+    "videoId": "43RDuxe7CzM",
+    "title": "Браво \"Вася\"",
+    "channel": "Браво | Bravo",
+    "startSec": 50
   },
   "1991-vova-presnyakov-zurbagan": {
     "videoId": "URDmFECTQnA",
-    "fallbackVideoIds": [
-      "bIBSieHz9Hs",
-      "hMwSoFyVFtk"
-    ],
     "title": "Владимир Пресняков – Стюардесса по имени Жанна 2.0 (official audio)",
     "channel": "Velvet Music",
     "startSec": 58
   },
+  "1992-ddt-dozhd": {
+    "videoId": "S1NNhkPPNYA",
+    "title": "ДДТ - Дождь (Official video)",
+    "channel": "Navigator Records",
+    "startSec": 161
+  },
+  "1992-natalya-vetlitskaya-posmotri-v-glaza": {
+    "videoId": "O8_t0y1lELo",
+    "title": "Наталья Ветлицкая - Посмотри в глаза I Official Video I 1992",
+    "channel": "Первое Музыкальное",
+    "startSec": 42
+  },
+  "1992-malchishnik-seks-bez-pereryva": {
+    "videoId": "vP1KFv6KG3U",
+    "title": "Последний раз",
+    "channel": "Мальчишник - Topic",
+    "startSec": 59
+  },
+  "1992-irina-allegrova-ugonshchitsa": {
+    "videoId": "C7OvGs79244",
+    "title": "Ирина Аллегрова Клип \"Фотография 9х12\"",
+    "channel": "Ирина Аллегрова",
+    "startSec": 33
+  },
+  "1992-lyube-ne-valyay-duraka-amerika": {
+    "videoId": "IzyLMbl0Bh0",
+    "title": "Не валяй дурака, Америка!",
+    "channel": "Любэ - Topic",
+    "startSec": 34
+  },
   "1992-alena-apina-ksusha": {
     "videoId": "i3BKno94r1E",
-    "fallbackVideoIds": [
-      "SdKDPF7IIqM",
-      "_CYK9zdnq0s"
-    ],
     "title": "Алёна Апина - Ксюша (Official Video)",
     "channel": "Алёна Апина",
     "startSec": 48
   },
   "1992-bravo-doroga-v-oblaka": {
     "videoId": "8jVLw-ov-Y8",
-    "fallbackVideoIds": [
-      "BdDZxsIxwAo",
-      "iMTc7JqOsp8"
-    ],
     "title": "Браво \"Московский бит\"",
     "channel": "Браво | Bravo",
     "startSec": 57
   },
-  "1992-ddt-dozhd": {
-    "videoId": "S1NNhkPPNYA",
-    "fallbackVideoIds": [
-      "SKTCfK5pPCI",
-      "T6l2sxN7AfQ"
-    ],
-    "title": "ДДТ - Дождь (Official video)",
-    "channel": "Navigator Records",
-    "startSec": 161
-  },
-  "1992-irina-allegrova-ugonshchitsa": {
-    "videoId": "TtDJ-xjTLSM",
-    "fallbackVideoIds": [
-      "C7OvGs79244",
-      "Bg3BY8LjDEM"
-    ],
-    "title": "АУДИО  Ирина Аллегрова \"Фотография 9х12\"",
-    "channel": "Ирина Аллегрова",
-    "startSec": 33
-  },
-  "1992-lyube-ne-valyay-duraka-amerika": {
-    "videoId": "y_IObE7MIqs",
-    "fallbackVideoIds": [
-      "DeZ0IazFT1k",
-      "NQtDgU_AywQ"
-    ],
-    "title": "ЛЮБЭ - Не валяй дурака, Америка",
-    "channel": "Matvey Music",
-    "startSec": 141
-  },
-  "1992-malchishnik-seks-bez-pereryva": {
-    "videoId": "xJUG7LUF0pY",
-    "fallbackVideoIds": [
-      "hBUdlAlordY",
-      "AWYterVrspo"
-    ],
-    "title": "Мальчишник  в последний раз",
-    "channel": "lavrentiy Pavlovich",
-    "startSec": 42
-  },
-  "1992-mashina-vremeni-odnazhdy-mir": {
-    "videoId": "THwPZNo4dy0",
-    "fallbackVideoIds": [
-      "pNISWV-l-cY",
-      "2qXYBo8k8Ac"
-    ],
-    "title": "Машина Времени - Однажды мир прогнётся под нас (Official Video)",
-    "channel": "Машина Времени",
-    "startSec": 41
-  },
-  "1992-natalya-vetlitskaya-posmotri-v-glaza": {
-    "videoId": "Gl_tBa7Xyqs",
-    "fallbackVideoIds": [
-      "ZoJkUHiHf4c",
-      "zODFXNGaORk"
-    ],
-    "title": "Наталья Ветлицкая - Посмотри в глаза | Official Audio | 2020",
-    "channel": "Первое Музыкальное",
-    "startSec": 121
-  },
   "1992-nautilus-progulki-po-vode": {
     "videoId": "12Np_1_SqIQ",
-    "fallbackVideoIds": [
-      "U1S8NDnAPrE",
-      "29l3BXaOGrM"
-    ],
     "title": "Nautilus Pompilius - Прогулки по воде (Видеоклип, ноябрь 1991)",
     "channel": "Вячеслав Бутусов (Архив)",
     "startSec": 52
   },
+  "1992-mashina-vremeni-odnazhdy-mir": {
+    "videoId": "THwPZNo4dy0",
+    "title": "Машина Времени - Однажды мир прогнётся под нас (Official Video)",
+    "channel": "Машина Времени",
+    "startSec": 41
+  },
   "1992-sofia-rotaru-hutoryanka": {
-    "videoId": "SuB986ZX6PA",
-    "fallbackVideoIds": [
-      "YMWExC8gU38"
-    ],
-    "title": "София Ротару \"Хуторянка\"",
-    "channel": "Анатолий Бакулин",
-    "startSec": 39
+    "videoId": "4RMv_Taj6n8",
+    "title": "Хуторянка",
+    "channel": "София Ротару - Topic",
+    "startSec": 38
+  },
+  "1993-mikhail-shufutinsky-3-sentyabrya": {
+    "videoId": "6GIPnEGPJqU",
+    "title": "«Третье сентября» – М. Шуфутинский (1994)",
+    "channel": "Аполлинариум: библиотека искусств",
+    "startSec": 82,
+    "backups": [
+      {
+        "videoId": "PQ02jz-UgeA",
+        "title": "Михаил Шуфутинский - Третье сентября (3-е сентября)",
+        "channel": "Alexey Dubodelov",
+        "startSec": 83
+      }
+    ]
+  },
+  "1993-sektor-gaza-lirika-93": {
+    "videoId": "GeXXBAJWucI",
+    "title": "Lirika",
+    "channel": "Sektor Gaza - Topic",
+    "startSec": 48
   },
   "1993-agata-kristi-kak-na-voyne": {
     "videoId": "W-YSYFkRNvg",
-    "fallbackVideoIds": [],
     "title": "Агата Кристи — Как на войне (Официальный клип / 1993)",
     "channel": "Агата Кристи",
-    "startSec": 66
-  },
-  "1993-chayf-nikto-ne-uslyshit": {
-    "videoId": "Bukg9rxUq3g",
-    "fallbackVideoIds": [
-      "rgfMD0MR2l0",
-      "Q41vt9pFd4E"
-    ],
-    "title": "ЧАЙФ - Никто не услышит (Ой-йо)",
-    "channel": "ЧАЙФ",
-    "startSec": 35
-  },
-  "1993-elbrus-shura-ne-ver-slezam": {
-    "videoId": "aBo5DxhJ12w",
-    "fallbackVideoIds": [
-      "PG4iD1FI9Xw"
-    ],
-    "title": "Анжелика Варум – Зимняя вишня",
-    "channel": "Анжелика Варум",
-    "startSec": 48
+    "startSec": 66,
+    "backups": [
+      {
+        "videoId": "1fm1XCJAY0s",
+        "title": "Как на войне",
+        "channel": "Агата Кристи - Topic",
+        "startSec": 69
+      }
+    ]
   },
   "1993-kay-metov-position-2": {
-    "videoId": "Wqe4M4iHw4Y",
-    "fallbackVideoIds": [],
-    "title": "Кай Метов - Position 2 (1998)",
-    "channel": "Кай Метов",
-    "startSec": 101
+    "videoId": "LNSrcNj5zgk",
+    "title": "Кай Метов - Position 2 (1994)",
+    "channel": "KaiMetovOfficial",
+    "startSec": 41
   },
-  "1993-leonid-agutin-bosonogiy-malchik": {
-    "videoId": "IETmlaOGm2M",
-    "fallbackVideoIds": [
-      "IBMCeBMK5FY",
-      "bZnFUppr_rs"
-    ],
-    "title": "Леонид Агутин – Босоногий мальчик («Счастливый случай», 1993 г.)",
-    "channel": "Леонид Агутин | Фан-Зона",
-    "startSec": 26
+  "1993-valeriy-syutkin-7000-nad-zemley": {
+    "videoId": "cB3D1yzoYl0",
+    "title": "Валерий Сюткин — \"7 тысяч над землей\" (ОФИЦИАЛЬНЫЙ КЛИП, 1995)",
+    "channel": "Валерий Сюткин",
+    "startSec": 27
   },
   "1993-linda-malo-ognya": {
     "videoId": "IwAuCdO62UU",
-    "fallbackVideoIds": [
-      "KHDoVCVU_-c",
-      "AagbrZA5KcI"
-    ],
     "title": "Линда - Мало Огня",
     "channel": "Линда",
     "startSec": 44
   },
-  "1993-mikhail-shufutinsky-3-sentyabrya": {
-    "videoId": "WVRaaXTWmSE",
-    "fallbackVideoIds": [
-      "C-5t1DLMYV8"
-    ],
-    "title": "Михаил Шуфутинский - 3 сентября",
-    "channel": "Радио Шансон",
-    "startSec": 124
+  "1993-chayf-nikto-ne-uslyshit": {
+    "videoId": "_L6llVnTIeo",
+    "title": "Никто не услышит. Первая версия клипа",
+    "channel": "ЧАЙФ",
+    "startSec": 40
+  },
+  "1993-elbrus-shura-ne-ver-slezam": {
+    "videoId": "aBo5DxhJ12w",
+    "title": "Анжелика Варум – Зимняя вишня",
+    "channel": "Анжелика Варум",
+    "startSec": 48,
+    "backups": [
+      {
+        "videoId": "j5TqWRaybIA",
+        "title": "Анжелика Варум - Зимняя вишня (Official Video) 1996",
+        "channel": "MELOMAN VIDEO",
+        "startSec": 46
+      }
+    ]
   },
   "1993-na-na-faina": {
     "videoId": "t60fy9fVjYM",
-    "fallbackVideoIds": [
-      "er_Ip8zCxiY",
-      "2GILEtFQd4M"
-    ],
     "title": "На-На - Фаина (клип)",
     "channel": "Группа На-На",
     "startSec": 45
   },
-  "1993-sektor-gaza-lirika-93": {
-    "videoId": "PaVeLLZePD0",
-    "fallbackVideoIds": [
-      "vajmiCzqbUo",
-      "-gGvSEojSmM"
-    ],
-    "title": "СЕКТОР ГАЗА - Лирика (Официальный клип)",
-    "channel": "Video Studio",
-    "startSec": 48
-  },
-  "1993-valeriy-syutkin-7000-nad-zemley": {
-    "videoId": "cB3D1yzoYl0",
-    "fallbackVideoIds": [
-      "ReCl_OfB1eM"
-    ],
-    "title": "Валерий Сюткин — \"7 тысяч над землей\" (ОФИЦИАЛЬНЫЙ КЛИП, 1995)",
-    "channel": "Валерий Сюткин",
-    "startSec": 27
+  "1993-leonid-agutin-bosonogiy-malchik": {
+    "videoId": "9uQIHIUpyEs",
+    "title": "Босоногий мальчик",
+    "channel": "Леонид Агутин - Topic",
+    "startSec": 38
   },
   "1994-agata-kristi-opium-dlya-nikogo": {
-    "videoId": "jD6YbqDnq8k",
-    "fallbackVideoIds": [
-      "s8BrffDg3bA"
-    ],
-    "title": "Опиум Для Никого",
+    "videoId": "Ty8QVhtdsgI",
+    "title": "Агата Кристи — Опиум для никого (Официальный клип / 1995)",
     "channel": "Агата Кристи",
-    "startSec": 52
-  },
-  "1994-chizh-o-lyubvi": {
-    "videoId": "dL-VxP_wbbk",
-    "fallbackVideoIds": [
-      "0ET1971tUaE",
-      "ukj46NMo2C4"
-    ],
-    "title": "Чиж & Co - О любви (Аудио)",
-    "channel": "Navigator Records",
-    "startSec": 37
-  },
-  "1994-igor-nikolaev-vypyem-za-lyubov": {
-    "videoId": "ozYjakb_py4",
-    "fallbackVideoIds": [],
-    "title": "Игорь Николаев - ВЫПЬЕМ ЗА ЛЮБОВЬ | Официальный видеоклип",
-    "channel": "Игорь Николаев",
-    "startSec": 60
-  },
-  "1994-irina-bilyk-ty-miy": {
-    "videoId": "W_KK-jl9JhQ",
-    "fallbackVideoIds": [
-      "UoDHwJ34dHc",
-      "F2Vmn-J5Rg4"
-    ],
-    "title": "Ірина Білик - Ти мій (1995)",
-    "channel": "MAXIONIA",
-    "startSec": 46
-  },
-  "1994-leonid-agutin-hop-hey-lala-ley": {
-    "videoId": "mlhfnvTmaek",
-    "fallbackVideoIds": [],
-    "title": "Леонид Агутин – Хоп Хей Лала-Лей [Официальное видео]",
-    "channel": "Леонид Агутин",
-    "startSec": 55
-  },
-  "1994-lyube-kombat": {
-    "videoId": "kSnIIOqeYYo",
-    "fallbackVideoIds": [
-      "Enop9D-sdQ0",
-      "IGYc0R3q_0k"
-    ],
-    "title": "ЛЮБЭ  - Комбат",
-    "channel": "ZEBRA ",
-    "startSec": 44
-  },
-  "1994-natasha-koroleva-malenkaya-strana": {
-    "videoId": "7G-4stvjEwQ",
-    "fallbackVideoIds": [
-      "iHNupwlZUAw",
-      "0_1CEI6TYSI"
-    ],
-    "title": "Наташа Королева   Маленькая страна КЛИП  / 1995",
-    "channel": "Наташа Королёва",
-    "startSec": 33
+    "startSec": 59
   },
   "1994-nautilus-krylya": {
     "videoId": "HWt-xY4gUJA",
-    "fallbackVideoIds": [
-      "Hoa8_wqnZvo",
-      "8s8IMeeS5qE"
-    ],
     "title": "NAUTILUS POMPILIUS  - \"Крылья\".1995",
     "channel": "Архив Nautilus Pompilius",
     "startSec": 52
   },
+  "1994-irina-bilyk-ty-miy": {
+    "videoId": "W_KK-jl9JhQ",
+    "title": "Ірина Білик - Ти мій (1995)",
+    "channel": "MAXIONIA",
+    "startSec": 46
+  },
+  "1994-lyube-kombat": {
+    "videoId": "d1pABMCtf3M",
+    "title": "Комбат",
+    "channel": "Любэ - Topic",
+    "startSec": 68
+  },
+  "1994-valeriy-meladze-sera": {
+    "videoId": "L0Obnmn1s_g",
+    "title": "Сэра",
+    "channel": "Valery Meladze - Topic",
+    "startSec": 47,
+    "backups": [
+      {
+        "videoId": "d5bhQUEA5d4",
+        "title": "Валерий Меладзе - Сэра",
+        "channel": "Velvet Music",
+        "startSec": 49
+      }
+    ]
+  },
+  "1994-igor-nikolaev-vypyem-za-lyubov": {
+    "videoId": "ozYjakb_py4",
+    "title": "Игорь Николаев  - ВЫПЬЕМ ЗА ЛЮБОВЬ | Официальный видеоклип",
+    "channel": "Игорь Николаев",
+    "startSec": 60
+  },
+  "1994-chizh-o-lyubvi": {
+    "videoId": "YTLYSkiOuOk",
+    "title": "О любви",
+    "channel": "Чиж & Co - Topic",
+    "startSec": 50
+  },
   "1994-tatyana-ovsienko-zhenskoe-schaste": {
     "videoId": "cmwNzq_Zxxs",
-    "fallbackVideoIds": [
-      "0gKIssmNuJc",
-      "uug2G0lyIUI"
-    ],
     "title": "Татьяна Овсиенко - Женское счастье (Official Video, 1996) @MELOMAN-HIT",
     "channel": "MELOMAN HIT",
     "startSec": 42
   },
-  "1994-valeriy-meladze-sera": {
-    "videoId": "d5bhQUEA5d4",
-    "fallbackVideoIds": [
-      "6GTm4e5rzPc",
-      "0OY1j4Pb_Bo"
-    ],
-    "title": "Валерий Меладзе - Сэра",
-    "channel": "Velvet Music",
-    "startSec": 49
+  "1994-leonid-agutin-hop-hey-lala-ley": {
+    "videoId": "mlhfnvTmaek",
+    "title": "Леонид Агутин – Хоп Хей Лала-Лей [Официальное видео]",
+    "channel": "Леонид Агутин",
+    "startSec": 55
   },
-  "1995-agata-kristi-skazochnaya-tayga": {
-    "videoId": "_Le3iBaecOg",
-    "fallbackVideoIds": [
-      "0YjgnNlcKYY",
-      "09Kj-BUUWuQ"
-    ],
-    "title": "Агата Кристи - Сказочная тайга",
-    "channel": "StarPro",
-    "startSec": 103
+  "1994-natasha-koroleva-malenkaya-strana": {
+    "videoId": "7G-4stvjEwQ",
+    "title": "Наташа Королева   Маленькая страна КЛИП  / 1995",
+    "channel": "Наташа Королёва",
+    "startSec": 33
   },
-  "1995-alena-sviridova-rozoviy-flamingo": {
-    "videoId": "V8aQ8Tnz8Q4",
-    "fallbackVideoIds": [
-      "HmsCc6eQRpA",
-      "o_1LG9j-LnY"
-    ],
-    "title": "Алёна Свиридова - Розовый фламинго (Official Video) 1994",
-    "channel": "MELOMAN VIDEO",
-    "startSec": 62
+  "1995-valeriy-meladze-krasivo": {
+    "videoId": "hjAet-r-mfE",
+    "title": "Не тревожь мне душу, скрипка",
+    "channel": "Valery Meladze - Topic",
+    "startSec": 93
   },
   "1995-andrey-gubin-malchik-brodyaga": {
     "videoId": "mjh7TJjgurM",
-    "fallbackVideoIds": [],
     "title": "Андрей Губин - Мальчик-бродяга | Official Video | 1995",
     "channel": "Первое Музыкальное",
     "startSec": 48
   },
+  "1995-agata-kristi-skazochnaya-tayga": {
+    "videoId": "GELtmwSvSDk",
+    "title": "Агата Кристи — Сказочная тайга (Официальный клип / 1995)",
+    "channel": "Агата Кристи",
+    "startSec": 58
+  },
+  "1995-sektor-gaza-30-let": {
+    "videoId": "b1FFaPx4ENE",
+    "title": "30 Let",
+    "channel": "Sektor Gaza - Topic",
+    "startSec": 38
+  },
+  "1995-alena-sviridova-rozoviy-flamingo": {
+    "videoId": "V8aQ8Tnz8Q4",
+    "title": "Алёна Свиридова - Розовый фламинго (Official Video) 1994",
+    "channel": "MELOMAN VIDEO",
+    "startSec": 62
+  },
+  "1995-vopli-vidopliasova-vesna": {
+    "videoId": "aLq0gHTvt8w",
+    "title": "Весна",
+    "channel": "Vopli Vidopliasova - Topic",
+    "startSec": 47
+  },
+  "1995-ivanushki-tuchi": {
+    "videoId": "x7t-_0Tbt-8",
+    "title": "Иванушки Int. - Вселенная (1995) HD 4K 60-fps *CD-sound*",
+    "channel": "ИванушкИ HD Клипы",
+    "startSec": 44
+  },
   "1995-chizh-fantom": {
     "videoId": "OaagAmLYSlU",
-    "fallbackVideoIds": [
-      "9XewOH8co2o",
-      "MDJlxMYjqPM"
-    ],
     "title": "Чиж & Co - Фантом (Аудио)",
     "channel": "Navigator Records",
     "startSec": 48
   },
   "1995-irina-bilyk-tak-prosto": {
     "videoId": "loeQ1BKpI6Q",
-    "fallbackVideoIds": [
-      "l2jCL7CK4L8",
-      "bI3hWMkqUOM"
-    ],
     "title": "Ірина Білик - Так просто",
     "channel": "yangol1",
     "startSec": 45
   },
-  "1995-ivanushki-tuchi": {
-    "videoId": "a38D1r5n-_0",
-    "fallbackVideoIds": [
-      "zTanw_DBnLA",
-      "HCksGqtUIuM"
-    ],
-    "title": "Иванушки International - Вселенная",
-    "channel": "USTAS-Music collection",
+  "1995-lada-dance-devochka-noch": {
+    "videoId": "Yk81UE3059w",
+    "title": "Baby Tonight (Девочка ночь)",
+    "channel": "Лада Дэнс - Topic",
     "startSec": 44
   },
-  "1995-lada-dance-devochka-noch": {
-    "videoId": "f9cNNI65PqM",
-    "fallbackVideoIds": [],
-    "title": "Лада Дэнс - Девочка ночь",
-    "channel": "МЕДИАТЕКА ДЖЕМ",
-    "startSec": 42
+  "1996-ivanushki-tuchi-96": {
+    "videoId": "X5Z9-4JV99c",
+    "title": "ИВАНУШКИ Int. - Тучи",
+    "channel": "Иванушки International",
+    "startSec": 159
   },
-  "1995-sektor-gaza-30-let": {
-    "videoId": "HFg83HoNuCM",
-    "fallbackVideoIds": [
-      "hOt7OZGHyB4",
-      "UEu4At6nKCY"
-    ],
-    "title": "Сектор Газа   30 лет",
-    "channel": "Evgeny Rusich",
-    "startSec": 42
+  "1996-linda-vorona": {
+    "videoId": "54CkirSI-ms",
+    "title": "Линда - Ворона",
+    "channel": "Линда",
+    "startSec": 40
   },
-  "1995-valeriy-meladze-krasivo": {
-    "videoId": "uhxnAHf0UzI",
-    "fallbackVideoIds": [
-      "dR9aMZ5HarY",
-      "VV1hvkVSwas"
-    ],
-    "title": "Валерий Меладзе - Не тревожь мне душу, скрипка",
-    "channel": "Velvet Music",
-    "startSec": 116
+  "1996-korol-i-shut-lesnik": {
+    "videoId": "2BdJ8piaEkA",
+    "title": "Лесник",
+    "channel": "Король и Шут - Topic",
+    "startSec": 59
   },
-  "1995-vopli-vidopliasova-vesna": {
-    "videoId": "X0DGNu6L0-8",
-    "fallbackVideoIds": [
-      "Q7KzEH3DQSY",
-      "tzG8VYMbFlo"
-    ],
-    "title": "Воплі Відоплясова - ВЕСНА",
-    "channel": "Воплі Відоплясова",
-    "startSec": 101
+  "1996-tatyana-bulanova-yasniy-moy-svet": {
+    "videoId": "ah8cIW6KWPM",
+    "title": "Татьяна Буланова - Ясный мой свет (Official Video, 1996) @MELOMAN-HIT",
+    "channel": "MELOMAN HIT",
+    "startSec": 38
+  },
+  "1996-valeriy-meladze-samba-belogo-motylka": {
+    "videoId": "SAUbHAwTJ-Y",
+    "title": "Валерий Меладзе - Самба белого мотылька",
+    "channel": "meladzeofficial",
+    "startSec": 63
   },
   "1996-blestyashchie-tam-tolko-tam": {
     "videoId": "-VITCJBvx7M",
-    "fallbackVideoIds": [
-      "F7XAQNRn638"
-    ],
     "title": "Группа \"Блестящие\" - \"Только там\" (Официальное видео)",
     "channel": "группа Блестящие - официальный канал",
     "startSec": 44
   },
   "1996-el-kravchuk-nichogo-ne-boyus": {
     "videoId": "tEJoYtR2vvQ",
-    "fallbackVideoIds": [
-      "NTAZ_oAoGcw",
-      "7IztrzHmRyA"
-    ],
     "title": "EL Кравчук — Доля (Official video) (1997)",
     "channel": "EL Кравчук",
     "startSec": 179
   },
-  "1996-ivanushki-tuchi-96": {
-    "videoId": "X5Z9-4JV99c",
-    "fallbackVideoIds": [
-      "rzou-7MOoSs",
-      "m3i1zv5SafI"
-    ],
-    "title": "ИВАНУШКИ Int. - Тучи",
-    "channel": "Иванушки International",
-    "startSec": 159
-  },
-  "1996-korol-i-shut-lesnik": {
-    "videoId": "lLiD0WRwGGA",
-    "fallbackVideoIds": [
-      "U1URs4yG-YY",
-      "iAJphgwS9x0"
-    ],
-    "title": "Король и Шут - Лесник",
-    "channel": "Nazghul007",
-    "startSec": 38
-  },
-  "1996-linda-vorona": {
-    "videoId": "54CkirSI-ms",
-    "fallbackVideoIds": [
-      "37kL4tI5kFg",
-      "BM9hh7zQNMY"
-    ],
-    "title": "Линда - Ворона",
-    "channel": "Линда",
-    "startSec": 40
-  },
   "1996-maksim-fadeev-tantsy-na-steklah-early": {
     "videoId": "U8bfSNIASds",
-    "fallbackVideoIds": [
-      "9O_5nbeX2BA",
-      "b0Ymw8ruTUk"
-    ],
     "title": "Максим Фадеев - Беги по небу",
     "channel": "МАКСИМ ФАДЕЕВ",
     "startSec": 75
   },
   "1996-ruki-vverh-malysh": {
-    "videoId": "gPWNiCf4M-Q",
-    "fallbackVideoIds": [
-      "MuWQZyXrvaA",
-      "YeQ_GU2e29Y"
-    ],
-    "title": "Руки Вверх - Малыш",
-    "channel": "РУКИ ВВЕРХ!",
-    "startSec": 42
+    "videoId": "C3dnM1qoRmU",
+    "title": "Малыш",
+    "channel": "Ruki Vverh - Topic",
+    "startSec": 51
   },
-  "1996-tatyana-bulanova-yasniy-moy-svet": {
-    "videoId": "C-2yoYYFCmM",
-    "fallbackVideoIds": [
-      "R8r8BX57RNM",
-      "ah8cIW6KWPM"
-    ],
-    "title": "Татьяна Буланова - Ясный мой свет (1996)",
-    "channel": "Татьяна Буланова",
+  "1997-mumiy-troll-vladivostok-2000": {
+    "videoId": "nj5nuYYrZvg",
+    "title": "Мумий Тролль - Владивосток 2000",
+    "channel": "Мумий Тролль (Mumiy Troll)",
     "startSec": 44
   },
-  "1996-valeriy-meladze-samba-belogo-motylka": {
-    "videoId": "SAUbHAwTJ-Y",
-    "fallbackVideoIds": [
-      "dXu6M0H_ti8",
-      "jPTK2S-0bbc"
-    ],
-    "title": "Валерий Меладзе - Самба белого мотылька",
-    "channel": "meladzeofficial",
-    "startSec": 63
+  "1997-ruki-vverh-student": {
+    "videoId": "tIC2YV7SPXk",
+    "title": "Руки Вверх! - Студент",
+    "channel": "ДЖЕМ",
+    "startSec": 72
+  },
+  "1997-mumiy-troll-utekay": {
+    "videoId": "Ok1-XYV3k60",
+    "title": "Мумий Тролль — Утекай",
+    "channel": "Мумий Тролль (Mumiy Troll)",
+    "startSec": 40
+  },
+  "1997-shura-holodnaya-luna": {
+    "videoId": "vShihyoTzKY",
+    "title": "Холодная луна",
+    "channel": "Шура - Topic",
+    "startSec": 59
+  },
+  "1997-hi-fi-ne-dano": {
+    "videoId": "I_NOApAZBrc",
+    "title": "Hi-Fi - Не дано | Video 1998",
+    "channel": "Первое Музыкальное",
+    "startSec": 37
+  },
+  "1997-lyapis-trubetskoy-au": {
+    "videoId": "iL93bN-InCk",
+    "title": "Ляпис Трубецкой - АУ",
+    "channel": "StarPro",
+    "startSec": 39
+  },
+  "1997-otpetie-moshenniki-brosay-kurit": {
+    "videoId": "x2pBGDrz9Tk",
+    "title": "Отпетые Мошенники - Всяко разно | Official Video | 1998",
+    "channel": "Первое Музыкальное",
+    "startSec": 42
+  },
+  "1997-nataliya-mogilevskaya-la-la-la": {
+    "videoId": "L87WROh-Xbk",
+    "title": "Наталья Могилевская - Ла-ла-ла",
+    "channel": "Наталія Могилевська",
+    "startSec": 44
+  },
+  "1997-shura-tvori-dobro-early": {
+    "videoId": "joO1qpl-ysQ",
+    "title": "Shura | Шура - Отшумели летние дожди | Official Video | 1998",
+    "channel": "Первое Музыкальное",
+    "startSec": 45
+  },
+  "1997-grigoriy-leps-natali": {
+    "videoId": "_mLAFrU9-VA",
+    "title": "Григорий Лепс - Натали (Official Video, 1995) @MELOMAN-HIT",
+    "channel": "MELOMAN HIT",
+    "startSec": 47
   },
   "1998-ruki-vverh-kroshka-moya": {
     "videoId": "AwXKXl692KU",
-    "fallbackVideoIds": [
-      "tO91c8vbT7A",
-      "P9lQ5d9jN0w"
-    ],
     "title": "Руки Вверх - Крошка моя",
     "channel": "РУКИ ВВЕРХ!",
     "startSec": 58
   },
+  "1998-splean-vyhoda-net": {
+    "videoId": "SDTD4pL0mLc",
+    "title": "СПЛИН - Выхода нет [Клип]",
+    "channel": "Официальный канал группы Сплин",
+    "startSec": 48
+  },
+  "1998-okean-elzy-tam-de-nas-nema": {
+    "videoId": "CBOO8SMr1t8",
+    "title": "Океан Ельзи - Там, де нас нема | Tam de nas nema (official video)",
+    "channel": "Океан Ельзи",
+    "startSec": 42
+  },
+  "1998-ivanushki-topolinii-puh": {
+    "videoId": "UUryvYF8tUs",
+    "title": "ИВАНУШКИ Int. - Тополиный пух",
+    "channel": "Иванушки International",
+    "startSec": 42
+  },
+  "1998-andrey-gubin-zima-holoda": {
+    "videoId": "_BsG-ZNF39g",
+    "title": "Андрей Губин «Зима-Холода»┃Официальная и рабочая версии клипа",
+    "channel": "АНДРЕЙ ГУБИН 🎼 СООБЩЕСТВО ",
+    "startSec": 42
+  },
+  "1998-korol-i-shut-kukla-kolduna": {
+    "videoId": "yUp01GbQxTw",
+    "title": "Кукла колдуна",
+    "channel": "Король и Шут - Topic",
+    "startSec": 53
+  },
+  "1998-lyapis-trubetskoy-v-plate-belom": {
+    "videoId": "DEaMKXqZj4I",
+    "title": "Ляпис Трубецкой - В Платье Белом",
+    "channel": "StarPro",
+    "startSec": 51
+  },
+  "1998-ruki-vverh-chuzhie-guby": {
+    "videoId": "60w93RcyKeg",
+    "title": "Руки Вверх - Чужие губы",
+    "channel": "РУКИ ВВЕРХ!",
+    "startSec": 34
+  },
+  "1998-tnmk-zroby-meni-hip-hop": {
+    "videoId": "PeIyv4nSme4",
+    "title": "ТНМК - Зроби мені хіп хоп (480р)",
+    "channel": "ТНМК",
+    "startSec": 39
+  },
+  "1998-gosti-iz-budushchego-begi-ot-menya": {
+    "videoId": "j_0dq27gG7k",
+    "title": "Гости из будущего - Беги от меня | Official Video | 1999",
+    "channel": "Первое Музыкальное",
+    "startSec": 50
+  },
+  "1999-zemfira-arivederchi": {
+    "videoId": "llja-5fmVJk",
+    "title": "Земфира — Ариведерчи (Official Video)",
+    "channel": "zemfira",
+    "startSec": 28
+  },
+  "1999-zhuki-batareyka": {
+    "videoId": "QIf27aH7e8c",
+    "title": "Жуки - Батарейка",
+    "channel": "группа Жуки",
+    "startSec": 34
+  },
+  "1999-zemfira-iskala": {
+    "videoId": "i5PA9DQMIPY",
+    "title": "ромашки",
+    "channel": "Земфира - Topic",
+    "startSec": 50
+  },
+  "1999-demo-solnyshko": {
+    "videoId": "jYjTijTtlHU",
+    "title": "DEMO - ДЕМО – Солнышко 🔅",
+    "channel": "ДЕМО",
+    "startSec": 42
+  },
+  "1999-ruki-vverh-18-mne-uzhe-99": {
+    "videoId": "g8NmE4hF34s",
+    "title": "Руки вверх! - Алешка",
+    "channel": "Руки Вверх",
+    "startSec": 53
+  },
+  "1999-virus-ty-menya-ne-ishchi": {
+    "videoId": "EbbU7m-6Q4M",
+    "title": "Ты меня не ищи",
+    "channel": "Вирус - Topic",
+    "startSec": 57
+  },
+  "1999-alsou-zimniy-son": {
+    "videoId": "eP4ElRfquDA",
+    "title": "Алсу / Alsou. Клип - \"Зимний сон\" / 1999",
+    "channel": "АЛСУ • ALSOU",
+    "startSec": 47
+  },
+  "1999-otpetie-moshenniki-lyubi-menya-lyubi": {
+    "videoId": "XOoNJPLlKjY",
+    "title": "Отпетые Мошенники-\"люби меня люби\"",
+    "channel": "Отпетые Мошенники",
+    "startSec": 72
+  },
+  "1999-diskoteka-avariya-novogodnyaya": {
+    "videoId": "xviBEvbxgZ0",
+    "title": "Дискотека Авария — Новогодняя (Официальный клип, 1999) [HQ]",
+    "channel": "ДИСКОТЕКА АВАРИЯ",
+    "startSec": 37
+  },
+  "1999-chayf-argentina-yamayka": {
+    "videoId": "Rrk9-ewDjJY",
+    "title": "Аргентина-Ямайка - 5:0",
+    "channel": "ЧАЙФ",
+    "startSec": 31
+  },
   "2000-bi2-polkovniku-nikto-ne-pishet": {
     "videoId": "1u7WN2zBEDc",
-    "fallbackVideoIds": [
-      "O-Cmr1oNJCI",
-      "kTLfsxOnF18"
-    ],
     "title": "Би-2 — Полковнику никто не пишет (2000)",
     "channel": "Би-2",
     "startSec": 39
   },
+  "2000-tatu-ya-soshla-s-uma": {
+    "videoId": "-F-JfWqMG6g",
+    "title": "t.A.T.u. - Я сошла с ума (Ya Soshla S Uma)",
+    "channel": "tatu",
+    "startSec": 81
+  },
+  "2000-ruki-vverh-18-mne-uzhe": {
+    "videoId": "Hxab_Sr132o",
+    "title": "Руки Вверх! - 18 мне уже",
+    "channel": "Руки Вверх",
+    "startSec": 27
+  },
+  "2000-smyslovye-gallyutsinatsii-vechno-molodoy": {
+    "videoId": "-Qg7AnCysaE",
+    "title": "Вечно молодой",
+    "channel": "Smyslovye Gallyutsinatsii - Topic",
+    "startSec": 39
+  },
+  "2000-okean-elzy-911": {
+    "videoId": "lD6PAE_STj4",
+    "title": "Океан Ельзи - 911 (official video)",
+    "channel": "Океан Ельзи",
+    "startSec": 45
+  },
+  "2000-detsl-vecherinka": {
+    "videoId": "kveer8jngJ8",
+    "title": "Децл - вечеринка у Децла дома",
+    "channel": "Decl will stay with us",
+    "startSec": 40
+  },
+  "2000-chicherina-tu-lu-la": {
+    "videoId": "Jv13SGNJCwA",
+    "title": "Чичерина - Ту лу ла | Official Video | 2000",
+    "channel": "Первое Музыкальное",
+    "startSec": 59
+  },
+  "2000-zemfira-hochesh": {
+    "videoId": "xpJ_fYyAeYk",
+    "title": "Земфира — Хочешь? (Official Video)",
+    "channel": "zemfira",
+    "startSec": 20
+  },
+  "2000-tantsy-minus-gorod": {
+    "videoId": "3F6LfmkOeVs",
+    "title": "Танцы Минус - Город",
+    "channel": "ТАНЦЫ МИНУС",
+    "startSec": 42
+  },
+  "2000-via-gra-popytka-5": {
+    "videoId": "4HvFuzOP8ys",
+    "title": "Попытка №5",
+    "channel": "VIA GRA (ВИА ГРА) - Topic",
+    "startSec": 49
+  },
+  "2001-tatu-nas-ne-dogonyat": {
+    "videoId": "zOhH8cp93lE",
+    "title": "t.A.T.u. - Нас не догонят (Клип, 2001)",
+    "channel": "t.A.T.u. Music",
+    "startSec": 46,
+    "backups": [
+      {
+        "videoId": "KA3Jb6eA0uo",
+        "title": "Нас не догонят",
+        "channel": "t.A.T.u. - Topic",
+        "startSec": 75
+      }
+    ]
+  },
+  "2001-bi2-serebro": {
+    "videoId": "fg8vstq0e8g",
+    "title": "Серебро",
+    "channel": "Би-2 - Topic",
+    "startSec": 59
+  },
+  "2001-bi2-splean-fellini": {
+    "videoId": "QbT38c8VRKY",
+    "title": "СПЛИН — Феллини (feat. Би-2) [Клип]",
+    "channel": "Официальный канал группы Сплин",
+    "startSec": 50
+  },
+  "2001-splean-moe-serdtse": {
+    "videoId": "-UzDZMNZQ7Q",
+    "title": "СПЛИН — Моё сердце [Клип]",
+    "channel": "Официальный канал группы Сплин",
+    "startSec": 48
+  },
+  "2001-korol-i-shut-prygnu-so-skaly": {
+    "videoId": "AykAUJYvW_c",
+    "title": "Король и Шут Прыгну со скалы",
+    "channel": "КОРОЛЬ И ШУТ",
+    "startSec": 23
+  },
+  "2001-okean-elzy-kvetka": {
+    "videoId": "v8fGSmP3D38",
+    "title": "Океан Ельзи - Квітка | Kvitka  (official video)",
+    "channel": "Океан Ельзи",
+    "startSec": 65
+  },
+  "2001-nochnye-snaypery-31-vesna": {
+    "videoId": "OKORZwSEMNE",
+    "title": "31-я весна (new version)",
+    "channel": "Ночные Снайперы - Topic",
+    "startSec": 43
+  },
+  "2001-kasta-na-poryadok-vyshe": {
+    "videoId": "MP0nvei6IUM",
+    "title": "Каста — На порядок выше (Official Video)",
+    "channel": "Каста",
+    "startSec": 24
+  },
+  "2001-tantsy-minus-polovinka": {
+    "videoId": "WgimiwDYdVQ",
+    "title": "Половинка",
+    "channel": "Танцы Минус - Topic",
+    "startSec": 33
+  },
+  "2001-verka-serduchka-hop-hop": {
+    "videoId": "Lb5SCg1f0cI",
+    "title": "VERKA SERDUCHKA — ГОП ГОП ГОП [OFFICIAL VIDEO]",
+    "channel": "mamamusic",
+    "startSec": 29
+  },
+  "2002-bi2-moy-rok-n-roll": {
+    "videoId": "8Qfb6G05oqo",
+    "title": "Би-2 — Мой рок-н-ролл (2002, remastered)",
+    "channel": "Би-2",
+    "startSec": 31
+  },
+  "2002-diskoteka-avariya-esli-hochesh-ostatsya": {
+    "videoId": "AsMTTh5Z1j8",
+    "title": "Дискотека Авария — Если хочешь остаться (Официальный клип, 2005) [HQ]",
+    "channel": "ДИСКОТЕКА АВАРИЯ",
+    "startSec": 44
+  },
+  "2002-korol-i-shut-proklyatiy-stariy-dom": {
+    "videoId": "Wy8AXZTIcEQ",
+    "title": "«Король и Шут» - «Проклятый Старый Дом»",
+    "channel": "thekorolishut",
+    "startSec": 71
+  },
+  "2002-korni-ya-teryayu-korni": {
+    "videoId": "9lPgEuFLiyM",
+    "title": "КОРНИ - Я теряю корни",
+    "channel": "группа КОРНИ",
+    "startSec": 38
+  },
+  "2002-zemfira-beskonechnost": {
+    "videoId": "A29cDw57qWQ",
+    "title": "Земфира — Бесконечность (Official Video)",
+    "channel": "zemfira",
+    "startSec": 46
+  },
+  "2002-fabrika-pro-lyubov": {
+    "videoId": "SYVDWRzk4aM",
+    "title": "ФАБРИКА - Про любовь",
+    "channel": "Matvey Music",
+    "startSec": 30
+  },
+  "2002-avram-russo-daleko-daleko": {
+    "videoId": "O2KeucryxoY",
+    "title": "Кристина Орбакайте и Авраам Руссо - Просто любить тебя (Official Video) [HD Remastered]",
+    "channel": "Кристина Орбакайте",
+    "startSec": 71
+  },
+  "2002-reflex-non-stop": {
+    "videoId": "Zmdg7CUn9cw",
+    "title": "REFLEX — Сойти с ума (Official Video) [Full HD Remastered Version]",
+    "channel": "REFLEXMUSIC",
+    "startSec": 39
+  },
+  "2002-ruki-vverh-on-tebya-tseluet": {
+    "videoId": "INn9B5ZA8u0",
+    "title": "Он тебя целует",
+    "channel": "Ruki Vverh - Topic",
+    "startSec": 69
+  },
   "2002-via-gra-stop-stop-stop": {
     "videoId": "zU54T_mmjNc",
-    "fallbackVideoIds": [],
     "title": "ВИА Гра - Стоп! Стоп! Стоп!",
     "channel": "StarPro",
     "startSec": 34
   },
-  "2006-dima-bilan-never-let-you-go": {
-    "videoId": "zcoGTd6I1PM",
-    "fallbackVideoIds": [],
-    "title": "Дима Билан - Невозможное возможно",
-    "channel": "bilanofficial",
+  "2003-skryabin-spyn-sobi-sama": {
+    "videoId": "GZmTZLIoHt8",
+    "title": "Скрябін — Спи собі сама [Official Video]",
+    "channel": "Кузьма Скрябін",
+    "startSec": 46
+  },
+  "2003-verka-serduchka-vse-budet-horosho": {
+    "videoId": "KRVhWPignvU",
+    "title": "VERKA SERDUCHKA - Все будет хорошо (Official Video)",
+    "channel": "VERKA SERDUCHKA OFFICIAL",
+    "startSec": 46
+  },
+  "2003-via-gra-ne-ostavlyay-menya-lyubimiy": {
+    "videoId": "FFtbgbq-KnU",
+    "title": "ВИА Гра - Не оставляй меня, любимый! (Official Video)",
+    "channel": "ВИА Гра",
+    "startSec": 46
+  },
+  "2003-zveri-dozhdi-pistolety": {
+    "videoId": "CTQxNgCejVg",
+    "title": "Звери - Дожди-пистолеты",
+    "channel": "Группа Звери",
+    "startSec": 42
+  },
+  "2003-glyukoza-nevesta": {
+    "videoId": "u1ekWih_7V8",
+    "title": "Глюк'oZa - Невеста",
+    "channel": "Glukoza",
+    "startSec": 84
+  },
+  "2003-5nizza-soldat": {
+    "videoId": "pjfn5J7R5lM",
+    "title": "Солдат",
+    "channel": "5'nizza - Topic",
+    "startSec": 25
+  },
+  "2003-valeriya-chasiki": {
+    "videoId": "HO0JNMnzFd8",
+    "title": "Валерия - Часики (2004)",
+    "channel": "Руслан Вихарев",
     "startSec": 44
+  },
+  "2003-leningrad-www": {
+    "videoId": "XveGQdHa18I",
+    "title": "Leningrad — WWW / Ленинград — WWW",
+    "channel": "Ленинград",
+    "startSec": 24
+  },
+  "2003-katya-lel-moy-marmeladnyy": {
+    "videoId": "Tn-z95ev64s",
+    "title": "Катя Лель - Мой мармеладный",
+    "channel": "МАКСИМ ФАДЕЕВ",
+    "startSec": 52,
+    "backups": [
+      {
+        "videoId": "rsXJ7KApMU8",
+        "title": "Катя Лель - Мой мармеладный",
+        "channel": "Katya Lel",
+        "startSec": 52
+      }
+    ]
+  },
+  "2003-serega-cherniy-bumer-early": {
+    "videoId": "PbluShSGa1s",
+    "title": "ВИА Гра feat. Валерий Меладзе - Океан и три реки (Official Video)",
+    "channel": "ВИА Гра",
+    "startSec": 48
+  },
+  "2004-serega-cherniy-bumer": {
+    "videoId": "Dmfptk3V2ps",
+    "title": "Чёрный бумер Серёга (клип 2004)",
+    "channel": "P1xed Musik",
+    "startSec": 42
+  },
+  "2004-zveri-rayony-kvartaly": {
+    "videoId": "1EozE3URh-8",
+    "title": "Районы-кварталы",
+    "channel": "ZVERI - Topic",
+    "startSec": 39
+  },
+  "2004-ruslana-wild-dances": {
+    "videoId": "clEGEoHNZgo",
+    "title": "Ruslana - Дикі танці (Official Video)",
+    "channel": "Ruslana",
+    "startSec": 68
+  },
+  "2004-uma2rman-praskovya": {
+    "videoId": "sgYh9nV2298",
+    "title": "Уматурман (Umaturman) - Прасковья",
+    "channel": "umaturmanmusicvideos",
+    "startSec": 46
+  },
+  "2004-faktor-2-krasavitsa": {
+    "videoId": "HsaL9yrfeKo",
+    "title": "Фактор 2 - Красавица",
+    "channel": "ELLO",
+    "startSec": 48
+  },
+  "2004-via-gra-prityazhenya-bolshe-net": {
+    "videoId": "DAS0KyNY-wo",
+    "title": "Притяженья больше нет",
+    "channel": "VIA GRA (ВИА ГРА) - Topic",
+    "startSec": 50
+  },
+  "2004-hi-fi-sedmoy-lepestok": {
+    "videoId": "qQ4JASPXBLE",
+    "title": "Hi-Fi - Седьмой лепесток - TOP HIT 2003",
+    "channel": "Первое Музыкальное",
+    "startSec": 33
+  },
+  "2004-splean-romans": {
+    "videoId": "29lSd5ucOOI",
+    "title": "СПЛИН - Романс [Клип]",
+    "channel": "Официальный канал группы Сплин",
+    "startSec": 49
+  },
+  "2004-irina-bilyk-sneg": {
+    "videoId": "CquJgiItWOs",
+    "title": "Ірина Білик - Снег [OFFICIAL VIDEO]",
+    "channel": "mamamusic",
+    "startSec": 52
+  },
+  "2004-skryabin-stari-fotohrafii": {
+    "videoId": "LIqeDVeWeHY",
+    "title": "Скрябін — Старі фотографії [Official Video]",
+    "channel": "Кузьма Скрябін",
+    "startSec": 36
+  },
+  "2005-okean-elzy-bez-boyu": {
+    "videoId": "bbkEVJgrBUs",
+    "title": "Океан Ельзи - Без бою | Bez boyu (official video)",
+    "channel": "Океан Ельзи",
+    "startSec": 47
+  },
+  "2005-zveri-do-skoroy-vstrechi": {
+    "videoId": "DF6W1XD25Dc",
+    "title": "Звери - До скорой встречи",
+    "channel": "Группа Звери",
+    "startSec": 38
+  },
+  "2005-skryabin-lyudy-yak-korabli": {
+    "videoId": "FWH7lRJ6mPw",
+    "title": "Скрябін — Люди як кораблі [Official Video]",
+    "channel": "Кузьма Скрябін",
+    "startSec": 47
+  },
+  "2005-uma2rman-nochnoy-dozor": {
+    "videoId": "Ep_90pbhroA",
+    "title": "Uma Turman  \"Проститься\"",
+    "channel": "1irfir",
+    "startSec": 50
+  },
+  "2005-gorod-312-ostanus": {
+    "videoId": "4tVriTuoll8",
+    "title": "ГОРОД 312 - Останусь",
+    "channel": "Город312",
+    "startSec": 48
+  },
+  "2005-dimabilan-na-beregu-neba": {
+    "videoId": "9-Q3hCgH0dw",
+    "title": "Дима Билан - На берегу неба (Премьера клипа 2004 года)",
+    "channel": "bilanofficial2021",
+    "startSec": 46
+  },
+  "2005-a-studio-uletayu": {
+    "videoId": "Q2RY38t9Dmc",
+    "title": "A`Studio — Улетаю",
+    "channel": "A'Studio Official",
+    "startSec": 47
+  },
+  "2005-meladze-salyut-vera": {
+    "videoId": "SuY5Qr49s8I",
+    "title": "Салют, Вера",
+    "channel": "Valery Meladze - Topic",
+    "startSec": 50,
+    "backups": [
+      {
+        "videoId": "y0o4j1qnO6Y",
+        "title": "Валерий Меладзе - Салют, Вера",
+        "channel": "ELLO",
+        "startSec": 57
+      }
+    ]
+  },
+  "2005-irina-dubtsova-o-nem": {
+    "videoId": "I5xrK4uoi3k",
+    "title": "Ирина Дубцова - О нём",
+    "channel": "StarPro",
+    "startSec": 47
+  },
+  "2005-banda-plachut-nebesa": {
+    "videoId": "Ks9rWg63-iM",
+    "title": "Банда - Плачут небеса",
+    "channel": "StarPro",
+    "startSec": 30
   },
   "2006-maksim-znaesh-li-ty": {
     "videoId": "Q8WJz-DmPVg",
-    "fallbackVideoIds": [
-      "_v8fXKA5DI8",
-      "3j6nfeQOu-0"
-    ],
     "title": "МакSим - Знаешь ли ты (официальный клип)",
     "channel": "Maksim",
     "startSec": 119
   },
-  "2008-dima-bilan-believe": {
-    "videoId": "uE9oiDOsEmU",
-    "fallbackVideoIds": [
-      "-72s4WzUcKI"
-    ],
-    "title": "Дима Билан - Believe",
+  "2006-bumboks-vahteram": {
+    "videoId": "tnZPDs9qepA",
+    "title": "Бумбокс - Вахтерам | Official Video",
+    "channel": "Moon Records",
+    "startSec": 32
+  },
+  "2006-basta-moya-igra": {
+    "videoId": "cQsr3AbuNkw",
+    "title": "Баста - Моя игра (Бонус)",
+    "channel": "GAZ LIVE",
+    "startSec": 47
+  },
+  "2006-banderos-columbia-pictures": {
+    "videoId": "z2AmjZbEWgE",
+    "title": "Банд'Эрос - Коламбия Пикчерз не представляет",
+    "channel": "BanderosMusic",
+    "startSec": 49
+  },
+  "2006-gorod-312-vne-zony-dostupa": {
+    "videoId": "ttgQkPUf1JA",
+    "title": "ГОРОД 312 - Вне зоны доступа",
+    "channel": "Город312",
+    "startSec": 70
+  },
+  "2006-dima-bilan-never-let-you-go": {
+    "videoId": "zcoGTd6I1PM",
+    "title": "Дима Билан - Невозможное возможно",
     "channel": "bilanofficial",
-    "startSec": 69
+    "startSec": 44
+  },
+  "2006-byanka-byli-tantsy": {
+    "videoId": "a6mMHh4mYQo",
+    "title": "БЬЯНКА - Были танцы",
+    "channel": "БЬЯНКА",
+    "startSec": 27
+  },
+  "2006-tina-karol-show-me-your-love": {
+    "videoId": "1uGQ-IdtlwA",
+    "title": "Тіна Кароль/ Tina Karol - Ноченька (Official Video)",
+    "channel": "Tina Karol",
+    "startSec": 55
+  },
+  "2006-tima-ti-v-klube": {
+    "videoId": "Bn-UVyGTLfs",
+    "title": "Тимати - В клубе feat. DJ Dlee (Official video)",
+    "channel": "Тимати",
+    "startSec": 36
+  },
+  "2006-okean-elzy-vidpusti": {
+    "videoId": "F4ZGl4j8vJc",
+    "title": "Океан Ельзи - Відпусти | Vidpusty (official video)",
+    "channel": "Океан Ельзи",
+    "startSec": 64
+  },
+  "2007-stigmata-sentyabr": {
+    "videoId": "EziHx_07vX0",
+    "title": "STIGMATA - СЕНТЯБРЬ (OFFICIAL VIDEO, 2007)",
+    "channel": "stigmataworld",
+    "startSec": 64
+  },
+  "2007-centr-gorod-dorog": {
+    "videoId": "peg2ocijmIQ",
+    "title": "CENTR - Город Дорог (feat. Баста)",
+    "channel": "CENTR",
+    "startSec": 57
+  },
+  "2007-verka-serduchka-dancing-lasha-tumbai": {
+    "videoId": "M8q-Yq8GZAk",
+    "title": "VERKA SERDUCHKA — DANCING LASHA TUMBAI  [OFFICIAL VIDEO]",
+    "channel": "mamamusic",
+    "startSec": 19
+  },
+  "2007-serebro-song-1": {
+    "videoId": "JWCJJk3AwYY",
+    "title": "SEREBRO - Song #1 (Official Video) [Russian Version]",
+    "channel": "SEREBRO Videos",
+    "startSec": 42
+  },
+  "2007-grigoriy-leps-ryumka-vodki": {
+    "videoId": "W-1mCRDn21g",
+    "title": "Григорий Лепс - Рюмка водки на столе (Official video)",
+    "channel": "Григорий Лепс",
+    "startSec": 67,
+    "backups": [
+      {
+        "videoId": "R6JsNEKvfuU",
+        "title": "Григорий Лепс - Рюмка водки на столе (official Video 2003)",
+        "channel": "MELOMAN MUSIC",
+        "startSec": 67
+      }
+    ]
+  },
+  "2007-maksim-moy-ray": {
+    "videoId": "MsvUscdzkAc",
+    "title": "МакSим - Мой Рай (официальный клип)",
+    "channel": "Maksim",
+    "startSec": 54
+  },
+  "2007-potap-i-nastya-ne-para": {
+    "videoId": "N2i0xvcFUZ0",
+    "title": "Потап и Настя - Не пара",
+    "channel": "Потап и Настя",
+    "startSec": 26
+  },
+  "2007-quest-pistols-ya-ustal": {
+    "videoId": "ZYZs7VwB1ZY",
+    "title": "Я устал",
+    "channel": "Quest Pistols Show - Topic",
+    "startSec": 28
+  },
+  "2007-bumboks-ta4to": {
+    "videoId": "9jFOKH3brQc",
+    "title": "Бумбокс - Та4то | Official Video",
+    "channel": "Moon Records",
+    "startSec": 40
+  },
+  "2007-animal-jazz-tri-poloski": {
+    "videoId": "spDy95Sww6k",
+    "title": "Animal ДжаZ - Три полоски (Official Video)",
+    "channel": "animaljazzband",
+    "startSec": 53
+  },
+  "2008-dima-bilan-believe": {
+    "videoId": "q1VvQ4bJmfo",
+    "title": "Дима Билан - Believe (Премьера клипа 2010 года)",
+    "channel": "bilanofficial2021",
+    "startSec": 48
+  },
+  "2008-ani-lorak-shady-lady": {
+    "videoId": "DxvXeQvAmH0",
+    "title": "Ани Лорак - Shady Lady",
+    "channel": "ELLO",
+    "startSec": 45
+  },
+  "2008-noize-mc-iz-okna": {
+    "videoId": "uW4UqmQQbRQ",
+    "title": "Noize MC — Из окна (официальный клип)",
+    "channel": "Noize MC",
+    "startSec": 44
+  },
+  "2008-infiniti-gde-ty": {
+    "videoId": "wz3PVmsNRaM",
+    "title": "Инфинити - Где ты (клип)",
+    "channel": "ИНФИНИТИ | OFFICIAL CHANNEL",
+    "startSec": 61
+  },
+  "2008-guf-ice-baby": {
+    "videoId": "UQBKbbxlCuk",
+    "title": "Ice Baby",
+    "channel": "Guf - Topic",
+    "startSec": 74
+  },
+  "2008-basta-gorod-dorog-urb": {
+    "videoId": "UdepXZtOOWE",
+    "title": "Баста - Урбан (Под гнетом свинцового купола)",
+    "channel": "okevideo",
+    "startSec": 46
+  },
+  "2008-ranekti-o-tebe": {
+    "videoId": "aeAyyDtRNs0",
+    "title": "Ранетки - О тебе (Official Video 2007) | HD Remastered 1080p",
+    "channel": "Pushnonino",
+    "startSec": 44
+  },
+  "2008-vintage-plohaya-devochka": {
+    "videoId": "OxcsdtROrkA",
+    "title": "Official video! Винтаж, ТРАВМА, SKIDRI, DVRKLXGHT - Плохая Девочка (phonk)",
+    "channel": "Velvet Music",
+    "startSec": 34
+  },
+  "2008-dj-smash-moscow-never-sleeps": {
+    "videoId": "T5Qnipn6cZc",
+    "title": "DJ SMASH — MOSCOW NEVER SLEEPS (HD, Remastered official video)",
+    "channel": "DJ SMASH",
+    "startSec": 40
+  },
+  "2008-kasta-vokrug-shum": {
+    "videoId": "8zHjanBzZt8",
+    "title": "Каста — Вокруг шум (Official Video)",
+    "channel": "Каста",
+    "startSec": 54
+  },
+  "2009-nyusha-voyu-na-lunu": {
+    "videoId": "0MoM3mmFryQ",
+    "title": "Нюша - Вою на луну",
+    "channel": "StarPro",
+    "startSec": 37
+  },
+  "2009-quest-pistols-belaya-strekoza-lyubvi": {
+    "videoId": "mWEDjWEJulQ",
+    "title": "Quest Pistols   Белая стрекоза любви видеоклип",
+    "channel": "Технологии Лидерства",
+    "startSec": 42
+  },
+  "2009-basta-lyubov-bez-pamyati": {
+    "videoId": "DeusN1JVh8o",
+    "title": "Баста - Любовь Без Памяти",
+    "channel": "gazgazgolder",
+    "startSec": 48
+  },
+  "2009-potap-i-nastya-na-rayone": {
+    "videoId": "xmYHJ3HP5NE",
+    "title": "ПОТАП И НАСТЯ КАМЕНСКИХ НА РАЙОНЕ",
+    "channel": "Elechka007",
+    "startSec": 40
+  },
+  "2009-gradusy-rezhisser": {
+    "videoId": "V1MK9244sE8",
+    "title": "Градусы — Режиссер (Официальный клип!)",
+    "channel": "Группа Градусы",
+    "startSec": 47
+  },
+  "2009-vintage-eva": {
+    "videoId": "MjLmxN7XdSA",
+    "title": "Винтаж - Ева",
+    "channel": "ELLO",
+    "startSec": 58
+  },
+  "2009-23-45-5ivesta-ya-budu": {
+    "videoId": "xzM1D4oaaSI",
+    "title": "23:45 feat. 5Sta - Я Буду Твоей Малышкой / I Will Be Your Loving Baby",
+    "channel": "2345TV",
+    "startSec": 49
+  },
+  "2009-valeriy-meladze-vopreki": {
+    "videoId": "MIXlan9XwWA",
+    "title": "Вопреки",
+    "channel": "Valery Meladze - Topic",
+    "startSec": 49,
+    "backups": [
+      {
+        "videoId": "l0md-YScA_M",
+        "title": "Валерий Меладзе - Вопреки (к/ф Адмиралъ)",
+        "channel": "ELLO",
+        "startSec": 52
+      }
+    ]
+  },
+  "2009-bumboks-nalivay": {
+    "videoId": "nNjDeaytupc",
+    "title": "Бумбокс - Поліна (Full HD)",
+    "channel": "Moon Records",
+    "startSec": 39
+  },
+  "2009-grigoriy-leps-ya-tebe-ne-veryu": {
+    "videoId": "C9oQenbeaSg",
+    "title": "Григорий Лепс И Ирина Аллегрова - Я тебе не верю",
+    "channel": "Григорий Лепс",
+    "startSec": 50,
+    "backups": [
+      {
+        "videoId": "jt0xdbjVazM",
+        "title": "Григорий Лепс и Ирина Аллегрова - Я тебе не верю (Official Video) 2007",
+        "channel": "MELOMAN VIDEO",
+        "startSec": 73
+      }
+    ]
+  },
+  "2010-elka-provans": {
+    "videoId": "mV5xJT7BnzE",
+    "title": "Ёлка - Прованс",
+    "channel": "ELLO",
+    "startSec": 58
+  },
+  "2010-dan-balan-chica-bomb": {
+    "videoId": "PhdzJMLOC3A",
+    "title": "Chica Bomb",
+    "channel": "Dan Balan - Topic",
+    "startSec": 48
+  },
+  "2010-vera-brezhneva-lyubov-spaset-mir": {
+    "videoId": "z0rwAWz7K0o",
+    "title": "Вера Брежнева - Любовь спасет мир",
+    "channel": "ELLO",
+    "startSec": 45
+  },
+  "2010-okean-elzy-ya-tak-hochu": {
+    "videoId": "ll4fBm1apsA",
+    "title": "Океан Ельзи - Я так хочу... | Yа tak khochu (official video)",
+    "channel": "Океан Ельзи",
+    "startSec": 42
+  },
+  "2010-nyusha-ne-perebivay": {
+    "videoId": "Ip_VtvZSsQY",
+    "title": "Нюша - Не Перебивай",
+    "channel": "StarPro",
+    "startSec": 67
+  },
+  "2010-dan-balan-vera-brezhneva-lepestkami-slez": {
+    "videoId": "EGbOa65jOm0",
+    "title": "Dan Balan и Вера Брежнева - Лепестками Слез (Official Video)",
+    "channel": "Dan Balan",
+    "startSec": 43
+  },
+  "2010-lyapis-trubetskoy-voiny-sveta-early": {
+    "videoId": "bZGLQiZLm5k",
+    "title": "Ляпис Трубецкой - Африка",
+    "channel": "StarPro",
+    "startSec": 42
+  },
+  "2010-slava-odinochestvo": {
+    "videoId": "d0ju3TFSKbg",
+    "title": "Слава - Одиночество",
+    "channel": "StarPro",
+    "startSec": 46
+  },
+  "2010-quest-pistols-ya-tvoy-narkotik": {
+    "videoId": "R_4JRCBnx7E",
+    "title": "Quest Pistols - Я твой наркотик | Official Music Video",
+    "channel": "Quest Pistols",
+    "startSec": 55
   },
   "2010-loboda-revolyutsiya": {
     "videoId": "NB3Gfu0Chs0",
-    "fallbackVideoIds": [
-      "PizD1OI0nOQ"
-    ],
     "title": "LOBODA - Революция",
     "channel": "LOBODA",
     "startSec": 67
   },
   "2011-serebro-mama-lyuba": {
-    "videoId": "rFvV5_UnSeM",
-    "fallbackVideoIds": [
-      "Ouf151l7mSs",
-      "oeFe1wc1LEg"
-    ],
-    "title": "SEREBRO - МАМА ЛЮБА",
-    "channel": "МАКСИМ ФАДЕЕВ",
-    "startSec": 102
+    "videoId": "UGXOlNt9-mU",
+    "title": "SEREBRO - Мама Люба",
+    "channel": "MOLLY",
+    "startSec": 64
+  },
+  "2011-ivan-dorn-stytsamen": {
+    "videoId": "dQvv8DmZMg8",
+    "title": "Иван Дорн — Стыцамэн",
+    "channel": "Ivan Dorn",
+    "startSec": 18
+  },
+  "2011-elka-okolo-tebya": {
+    "videoId": "wmk92eIV0bk",
+    "title": "Ёлка - Около тебя",
+    "channel": "Velvet Music",
+    "startSec": 41
+  },
+  "2011-potap-i-nastya-chumachechaya-vesna": {
+    "videoId": "JC7sE-lhVLg",
+    "title": "Потап и Настя - Чумачечая Весна",
+    "channel": "Потап и Настя",
+    "startSec": 39
+  },
+  "2011-nyusha-vybirat-chudo": {
+    "videoId": "eTddA9XS7Ws",
+    "title": "Клип Нюша - Выбирать Чудо",
+    "channel": "Max Production",
+    "startSec": 46
+  },
+  "2011-gradusy-golaya": {
+    "videoId": "fou72UMdG0k",
+    "title": "Градусы — Голая (Официальный клип!)",
+    "channel": "Группа Градусы",
+    "startSec": 60
+  },
+  "2011-valentin-strykalo-nashe-leto": {
+    "videoId": "VMS30oV8ApE",
+    "title": "Валентин Стрыкало - Наше лето",
+    "channel": "Iurii Kaplan",
+    "startSec": 37
+  },
+  "2011-oxxxymiron-yeti-i-deti": {
+    "videoId": "AHoLxzgY8cM",
+    "title": "Жук в муравейнике",
+    "channel": "Oxxxymiron - Topic",
+    "startSec": 44
+  },
+  "2011-lyapis-trubetskoy-ya-veryu": {
+    "videoId": "TmFpvgOqybo",
+    "title": "Ляпис Трубецкой - Я верю",
+    "channel": "StarPro",
+    "startSec": 76
+  },
+  "2011-dima-bilan-ya-prosto-lyublyu-tebya": {
+    "videoId": "JY9z1j_800U",
+    "title": "Dima Bilan - I just love you",
+    "channel": "ELLO",
+    "startSec": 57
+  },
+  "2012-maks-korzh-nebo-pomozhet-nam": {
+    "videoId": "ywiWakhl7Yw",
+    "title": "Макс Корж - Небо поможет нам (official video)",
+    "channel": "Max Korzh",
+    "startSec": 41
+  },
+  "2012-ivan-dorn-severnoe-siyanie": {
+    "videoId": "k5yhnd395-g",
+    "title": "Иван Дорн - Северное сияние (Full HD)",
+    "channel": "Moon Records",
+    "startSec": 39
+  },
+  "2012-polina-gagarina-spektakl-okonchen": {
+    "videoId": "fT8ElbZTGdg",
+    "title": "Полина Гагарина - Спектакль окончен",
+    "channel": "ELLO",
+    "startSec": 46,
+    "backups": [
+      {
+        "videoId": "OUopNZ8yARY",
+        "title": "Полина Гагарина - Спектакль окончен",
+        "channel": "Velvet Music",
+        "startSec": 48
+      }
+    ]
+  },
+  "2012-ivan-dorn-sinimi-zheltymi-krasnymi": {
+    "videoId": "7iuLTeYBcYg",
+    "title": "Иван Дорн - Синими, Жёлтыми, Красными (Full HD)",
+    "channel": "Moon Records",
+    "startSec": 85
+  },
+  "2012-maks-korzh-gde-ya": {
+    "videoId": "WvpfvzgxGmI",
+    "title": "Макс Корж - Где я (official video)",
+    "channel": "Max Korzh",
+    "startSec": 38
+  },
+  "2012-grigoriy-leps-samyy-luchshiy-den": {
+    "videoId": "0g8c16O9htY",
+    "title": "Григорий Лепс — Самый лучший день",
+    "channel": "Григорий Лепс",
+    "startSec": 46
+  },
+  "2012-loboda-40-gradusov": {
+    "videoId": "Xxg6Gvn63ps",
+    "title": "LOBODA - 40 Градусов (Нравится)",
+    "channel": "LOBODA",
+    "startSec": 79
+  },
+  "2012-nervy-batarei": {
+    "videoId": "oIE5WiJ9oow",
+    "title": "Нервы - Батареи",
+    "channel": "StarPro",
+    "startSec": 46
   },
   "2012-nyusha-vospominanie": {
     "videoId": "FOjSvcFjmlo",
-    "fallbackVideoIds": [
-      "jRwdnaPSInM"
-    ],
     "title": "NYUSHA / НЮША - Воспоминание (Official clip) HD",
     "channel": "NYUSHA MUSIC",
     "startSec": 57
   },
+  "2012-timati-leps-london": {
+    "videoId": "djIAgcCnFmE",
+    "title": "Тимати feat. Григорий Лепс - Лондон (official video)",
+    "channel": "Тимати",
+    "startSec": 68
+  },
   "2013-okean-elzy-obiymy": {
     "videoId": "--Wokwe4-i0",
-    "fallbackVideoIds": [
-      "4WNKIg00VSQ",
-      "-lJKm0mL4B0"
-    ],
     "title": "Океан Ельзи - Обійми | Obijmy (2013, official video)",
     "channel": "Океан Ельзи",
     "startSec": 41
   },
+  "2013-maks-korzh-zhit-v-kayf": {
+    "videoId": "EsX-0VBb0j0",
+    "title": "Макс Корж — Жить в кайф (official video)",
+    "channel": "Max Korzh",
+    "startSec": 43
+  },
+  "2013-maks-korzh-motylek": {
+    "videoId": "sdnbZkKvVDY",
+    "title": "Макс Корж — Мотылёк (official video)",
+    "channel": "Max Korzh",
+    "startSec": 46
+  },
+  "2013-natali-o-bozhe-kakoy-muzhchina": {
+    "videoId": "SYAf3JEB7Xc",
+    "title": "Натали - О Боже, какой мужчина! [Official Video]",
+    "channel": "Натали",
+    "startSec": 44
+  },
+  "2013-serebro-malo-tebya": {
+    "videoId": "KqJsZ1_1-F0",
+    "title": "Мало тебя",
+    "channel": "Serebro - Topic",
+    "startSec": 39
+  },
+  "2013-valentin-strykalo-ya-byu-zhenshchin-i-detey": {
+    "videoId": "d-iiIzio_7g",
+    "title": "Кладбище самолетов",
+    "channel": "Valentin Strykalo - Topic",
+    "startSec": 30
+  },
+  "2013-basta-chistyy-kayf": {
+    "videoId": "TrYDqioMU5M",
+    "title": "Баста - ЧК (Чистый Кайф)",
+    "channel": "GAZ LIVE",
+    "startSec": 48
+  },
+  "2013-the-hardkiss-make-up": {
+    "videoId": "ZJAYHQty9Gk",
+    "title": "THE HARDKISS - Make-Up (official video)",
+    "channel": "The HARDKISS",
+    "startSec": 42
+  },
+  "2013-egor-kreed-samaya-samaya-early": {
+    "videoId": "qr_59cjYjzQ",
+    "title": "Егор Крид и Виктория Боня - Надо Ли (Премьера клипа, 2014)",
+    "channel": "BlackStarTV",
+    "startSec": 45
+  },
+  "2013-nargiz-ty-moya-nezhnost": {
+    "videoId": "jMPmttnTNN8",
+    "title": "Наргиз   Ты моя нежность  Official Video  БГ превод",
+    "channel": "Любима Музика",
+    "startSec": 50
+  },
+  "2014-lyapis-trubetskoy-voiny-sveta": {
+    "videoId": "0mJufc_5TLs",
+    "title": "Ляпис Трубецкой – Воины Света | Unnofficial video",
+    "channel": "BRUTTO NOSTRA",
+    "startSec": 44
+  },
+  "2014-egor-kreed-samaya-samaya": {
+    "videoId": "bFHak21e230",
+    "title": "Егор Крид - Самая Самая (Премьера клипа, 2014)",
+    "channel": "BlackStarTV",
+    "startSec": 36
+  },
+  "2014-mot-mama-ya-v-dubae": {
+    "videoId": "Lnw_18RfhBc",
+    "title": "Мот - Мама, я в Дубае (Премьера клипа, 2014)",
+    "channel": "МОТ",
+    "startSec": 48
+  },
+  "2014-tina-karol-zhizn-prodolzhaetsya": {
+    "videoId": "p30fTzPP1ow",
+    "title": "Тіна Кароль/Tina Karol - Жизнь продолжается (Official Video)",
+    "channel": "Tina Karol",
+    "startSec": 42
+  },
+  "2014-maks-korzh-vybiray-sebe-chudo": {
+    "videoId": "BNRAr5PYBsk",
+    "title": "Макс Корж - Не выдумывай (official video)",
+    "channel": "Max Korzh",
+    "startSec": 54
+  },
+  "2014-bi2-kompromis": {
+    "videoId": "Rqf3J4ZOPCw",
+    "title": "Би-2 – Компромисс",
+    "channel": "Би-2",
+    "startSec": 53
+  },
   "2014-lsp-bezumie": {
     "videoId": "GRvRIS--JRo",
-    "fallbackVideoIds": [
-      "gfdQZCNMZQw"
-    ],
     "title": "ЛСП & Oxxxymiron - Безумие (Remix)",
     "channel": "oxxxymironofficial",
     "startSec": 120
   },
-  "2017-griby-taet-led": {
-    "videoId": "UURSeja9yF8",
-    "fallbackVideoIds": [
-      "_FcvmypiHg4"
-    ],
-    "title": "Грибы - Тает Лёд (Official Music Video)",
-    "channel": "Star Think Records",
+  "2014-jah-khalib-tvoya-sonnaya-ulybka": {
+    "videoId": "0vUdZSsjYjs",
+    "title": "Jah Khalib – Сжигая дотла",
+    "channel": "Jah Khalib",
+    "startSec": 44
+  },
+  "2014-loboda-gorod-pod-zapretom": {
+    "videoId": "q7Nay_xBoeo",
+    "title": "LOBODA - \"Город под запретом\" (GPz)",
+    "channel": "LOBODA",
+    "startSec": 48
+  },
+  "2014-iowa-marshrutka": {
+    "videoId": "_TazBWWgOeQ",
+    "title": "IOWA - Маршрутка",
+    "channel": "bestolochstudio",
     "startSec": 42
+  },
+  "2015-oxxxymiron-gorod-pod-podoshvoy": {
+    "videoId": "XBleNfmkScA",
+    "title": "Oxxxymiron - Город под подошвой (2015)",
+    "channel": "oxxxymironofficial",
+    "startSec": 50
+  },
+  "2015-vremya-i-steklo-imya-505": {
+    "videoId": "n3Go8ub9a1k",
+    "title": "Время и Стекло - Имя 505",
+    "channel": "Время и Стекло",
+    "startSec": 35
+  },
+  "2015-skriptonit-eto-lyubov": {
+    "videoId": "auxmsD0ZXek",
+    "title": "Это любовь",
+    "channel": "Skryptonite - Topic",
+    "startSec": 48
+  },
+  "2015-basta-samsara-early": {
+    "videoId": "ByEDNOcu7bg",
+    "title": "Где нас нет",
+    "channel": "Oxxxymiron - Topic",
+    "startSec": 54
+  },
+  "2015-pharaoh-black-siemens": {
+    "videoId": "KgxhBT9Ni8U",
+    "title": "Удаленный клип PHARAOH-BLACK SIEMENS",
+    "channel": "Ofnik Top",
+    "startSec": 40
+  },
+  "2015-alekseev-pyanoe-solntse": {
+    "videoId": "Zki6xPc7hK0",
+    "title": "ALEKSEEV – Пьяное солнце (official video)",
+    "channel": "ALEKSEEV",
+    "startSec": 47
+  },
+  "2015-skriptonit-vecherinka": {
+    "videoId": "k8AlziJpQBw",
+    "title": "Вечеринка",
+    "channel": "Skryptonite - Topic",
+    "startSec": 38
+  },
+  "2015-tina-karol-sdatsya-ty-vsegda-uspeesh": {
+    "videoId": "kG46IzgdB0Y",
+    "title": "Тіна Кароль/ Tina Karol- Сдаться ты всегда успеешь (Official Video)",
+    "channel": "Tina Karol",
+    "startSec": 84
+  },
+  "2015-timati-baklazhan": {
+    "videoId": "TP5Br2WUBNs",
+    "title": "Тимати feat. Рекорд Оркестр - Баклажан (Лада Седан)",
+    "channel": "Тимати",
+    "startSec": 67
+  },
+  "2015-monatik-mokraya": {
+    "videoId": "8R4x0wXo8sk",
+    "title": "Quest Pistols Show – Мокрая (Official Music Video 4K)",
+    "channel": "QUEST PISTOLS SHOW",
+    "startSec": 45
+  },
+  "2016-griby-kopy": {
+    "videoId": "2M6Kh40-508",
+    "title": "Грибы - Интро",
+    "channel": "ГРИБЫ",
+    "startSec": 71
+  },
+  "2016-monatik-kruzhit": {
+    "videoId": "BfFK1oQaO80",
+    "title": "MONATIK - Кружит (Official Video)",
+    "channel": "MONATIK",
+    "startSec": 44
+  },
+  "2016-basta-vypusknoy": {
+    "videoId": "woCjlrBBJko",
+    "title": "Баста - Выпускной (Медлячок)",
+    "channel": "GAZ LIVE",
+    "startSec": 63
+  },
+  "2016-miyagi-tamada": {
+    "videoId": "nAPPw08bZhs",
+    "title": "#тамада (Сингл)",
+    "channel": "Miyagi & Andy Panda - Topic",
+    "startSec": 47
+  },
+  "2016-miyagi-i-got-love": {
+    "videoId": "nidQCt_HEsY",
+    "title": "Miyagi & Эндшпиль feat. Рем Дигга - I Got Love (Official Video)",
+    "channel": "Hajime",
+    "startSec": 42
+  },
+  "2016-leningrad-eksponat": {
+    "videoId": "et281UHNoOU",
+    "title": "Ленинград — Экспонат",
+    "channel": "Ленинград",
+    "startSec": 144
+  },
+  "2016-jah-khalib-leylya": {
+    "videoId": "m96VzAzvb8Q",
+    "title": "Jah Khalib - Лейла | Official video",
+    "channel": "WOW TV",
+    "startSec": 58
+  },
+  "2016-loboda-tvoi-glaza": {
+    "videoId": "qkORoLpYJek",
+    "title": "LОВОDА – Твои глаза [Если бы песня была о том, что происходит в клипе]",
+    "channel": "LOBODA",
+    "startSec": 45
+  },
+  "2016-maks-barskih-tumany": {
+    "videoId": "QCnqGF--GQ0",
+    "title": "Туманы",
+    "channel": "Max Barskih - Topic",
+    "startSec": 64
+  },
+  "2016-maks-korzh-malyy-povzroslel": {
+    "videoId": "napUAIh4UE0",
+    "title": "Макс Корж - Малый повзрослел (official video)",
+    "channel": "Max Korzh",
+    "startSec": 33
+  },
+  "2017-griby-taet-led": {
+    "videoId": "_FcvmypiHg4",
+    "title": "Грибы - Тает Лёд",
+    "channel": "ГРИБЫ",
+    "startSec": 40
+  },
+  "2017-allj-feduk-rozovoe-vino": {
+    "videoId": "wOBnq0Ewz5k",
+    "title": "Элджей & Feduk - Розовое вино",
+    "channel": "FEDUK",
+    "startSec": 37
+  },
+  "2017-lsp-monetka": {
+    "videoId": "unrs1wnz0r4",
+    "title": "ЛСП - Монетка",
+    "channel": "ЛСП",
+    "startSec": 42
+  },
+  "2017-basta-sansara": {
+    "videoId": "aiCL0-U9WxI",
+    "title": "Баста - Сансара (при уч. Д.Арбенина, A.Ф.Скляр, С.Бобунец, SunSay, Ант (25/17) и Скриптонит)",
+    "channel": "GAZ LIVE",
+    "startSec": 84
+  },
+  "2017-pharaoh-dikaya-lyubov": {
+    "videoId": "oz_ke2Gwe04",
+    "title": "Дико, например",
+    "channel": "PHARAOH - Topic",
+    "startSec": 28
+  },
+  "2017-t-fest-uleti": {
+    "videoId": "cBr5OfF_0RM",
+    "title": "T-Fest – Улети (клип)",
+    "channel": "Galstyan",
+    "startSec": 44
+  },
+  "2017-maks-korzh-gory-po-koleno": {
+    "videoId": "WujKJpxaUHk",
+    "title": "Макс Корж - Горы по колено (Official video)",
+    "channel": "Max Korzh",
+    "startSec": 49
+  },
+  "2017-skriptonit-polozhenie": {
+    "videoId": "E8axM7OVLa8",
+    "title": "Скриптонит - Положение",
+    "channel": "Кто-то неизвестный ",
+    "startSec": 44
+  },
+  "2017-face-burger": {
+    "videoId": "yfF0RBxY1PY",
+    "title": "FACE - БУРГЕР (prod. by Pack Man)",
+    "channel": "FACE",
+    "startSec": 24
+  },
+  "2017-artik-asti-nedelimy": {
+    "videoId": "St9BslKyfgE",
+    "title": "ARTIK & ASTI - Неделимы (Official Video)",
+    "channel": "SELF MADE MUSIC",
+    "startSec": 49,
+    "backups": [
+      {
+        "videoId": "rXdNrXtzKqc",
+        "title": "Artik & Asti - Неделимы | Official video",
+        "channel": "WOW TV",
+        "startSec": 54
+      }
+    ]
+  },
+  "2018-kazka-plakala": {
+    "videoId": "5Fv19KVVya8",
+    "title": "KAZKA — Плакала [Official Video]",
+    "channel": "KAZKA",
+    "startSec": 60
+  },
+  "2018-molchat-doma-sudno": {
+    "videoId": "RwBB45M6Hxk",
+    "title": "Molchat Doma - Sudno (Молчат Дома - Судно) /Boris Ryzhy (БОРИС РЫЖИЙ)",
+    "channel": "HomoExMachina",
+    "startSec": 52
+  },
+  "2018-tima-belorusskih-mokrye-krossy": {
+    "videoId": "CDjz4JzET00",
+    "title": "Мокрые кроссы",
+    "channel": "Тима Белорусских - Topic",
+    "startSec": 48
+  },
+  "2018-rauf-faik-detstvo": {
+    "videoId": "m-el0pQLQE4",
+    "title": "Rauf & Faik — детство (Official video)",
+    "channel": "Rauf & Faik",
+    "startSec": 67
+  },
+  "2018-monetochka-kazhdyy-raz": {
+    "videoId": "qyrDASgwAI8",
+    "title": "Каждый раз",
+    "channel": "Монеточка - Topic",
+    "startSec": 40
+  },
+  "2018-little-big-skibidi": {
+    "videoId": "mDFBTdToRmw",
+    "title": "LITTLE BIG – SKIBIDI (official music video)",
+    "channel": "Little Big",
+    "startSec": 31
+  },
+  "2018-big-baby-tape-gimme-the-loot": {
+    "videoId": "tSLQTfsmrkY",
+    "title": "Gimme The Loot",
+    "channel": "Big Baby Tape - Topic",
+    "startSec": 33
+  },
+  "2018-matrang-meduza": {
+    "videoId": "mRyuWVDSLvU",
+    "title": "Медуза",
+    "channel": "MATRANG - Topic",
+    "startSec": 39
+  },
+  "2018-cygo-panda-e": {
+    "videoId": "0_wQc-6uAME",
+    "title": "CYGO - Panda E",
+    "channel": "StarPro",
+    "startSec": 32
+  },
+  "2018-allj-minimal": {
+    "videoId": "l8Mt3Y3bwL8",
+    "title": "Элджей - Минимал(official audio,2018)",
+    "channel": "Элджей - Russian Rap",
+    "startSec": 44
+  },
+  "2019-zivert-life": {
+    "videoId": "9LtaOKsbhBk",
+    "title": "Zivert - Life | Премьера клипа",
+    "channel": "Zivert",
+    "startSec": 38
+  },
+  "2019-jony-kometa": {
+    "videoId": "yM1QjdoLmxQ",
+    "title": "JONY - Комета",
+    "channel": "Atlantic Records Russia",
+    "startSec": 48
+  },
+  "2019-artik-asti-grustnyy-dens": {
+    "videoId": "XnrXCpHBor8",
+    "title": "Artik & Asti feat. Артем Качер - Грустный дэнс (Official Video)",
+    "channel": "SELF MADE MUSIC",
+    "startSec": 46
+  },
+  "2019-tima-belorusskih-vitaminka": {
+    "videoId": "zn0XeYg0hIs",
+    "title": "Тима Белорусских - Витаминка (Премьера официального клипа)",
+    "channel": "KAUFMAN MUSIC",
+    "startSec": 46
+  },
+  "2019-maks-korzh-shantazh": {
+    "videoId": "O321R3JvCpM",
+    "title": "Макс Корж - Шантаж (Official video)",
+    "channel": "Max Korzh",
+    "startSec": 28
+  },
+  "2019-kizaru-dezhavyu": {
+    "videoId": "_9FrzeRmqTs",
+    "title": "Kizaru - Дежавю (КЛИП)",
+    "channel": "Sanchez3d19 ",
+    "startSec": 42
+  },
+  "2019-niletto-lyubimka": {
+    "videoId": "xSgT4ZtT5M0",
+    "title": "NILETTO - Любимка (Премьера клипа)",
+    "channel": "NILETTO",
+    "startSec": 38
   },
   "2019-hammali-navai-pryatki": {
     "videoId": "p39HcuQNlg4",
-    "fallbackVideoIds": [],
     "title": "HammAli & Navai - Прятки ( 2019 )",
     "channel": "HammAli & Navai",
     "startSec": 35
   },
+  "2019-skriptonit-moskva-lyubit": {
+    "videoId": "V8XsbtoGKtg",
+    "title": "Скриптонит - Москва любит... [Official Audio]",
+    "channel": "Skryptonite",
+    "startSec": 58
+  },
+  "2019-monatik-love-it-ritm": {
+    "videoId": "QRynDodppjo",
+    "title": "MONATIK — LOVE IT ритм (Official video)",
+    "channel": "MONATIK",
+    "startSec": 47
+  },
+  "2020-cream-soda-plachu-na-tehno": {
+    "videoId": "L1Snj1Pt-Hs",
+    "title": "Cream Soda & Хлеб - Плачу на техно (премьера клипа)",
+    "channel": "Чикен Карри",
+    "startSec": 43
+  },
+  "2020-miyagi-andy-panda-minor": {
+    "videoId": "4EfM6rPmxow",
+    "title": "Miyagi & Andy Panda - Minor (Mood Video)",
+    "channel": "Hajime",
+    "startSec": 38
+  },
+  "2020-morgenshtern-cadillac": {
+    "videoId": "-7n4t0cbVD4",
+    "title": "MORGENSHTERN & Элджей - Cadillac (СЛИВ КЛИПА, 2020)",
+    "channel": "MORGENSHTERN",
+    "startSec": 39
+  },
+  "2020-slava-marlow-snova-ya-napivayus": {
+    "videoId": "hQ71f7dFj6Y",
+    "title": "SLAVA MARLOW - СНОВА Я НАПИВАЮСЬ (Премьера Клипа! Хит 2020!)",
+    "channel": "SLAVA MARLOW",
+    "startSec": 27
+  },
+  "2020-dorofeeva-gorit": {
+    "videoId": "yjrpGqaN6Fs",
+    "title": "DOROFEEVA - gorit (Official Music Video)",
+    "channel": "DOROFEEVA",
+    "startSec": 52
+  },
+  "2020-wellboy-gusi-early": {
+    "videoId": "u2XDNUHL_JM",
+    "title": "Ваня Дмитриенко - Венера-Юпитер",
+    "channel": "Ваня Дмитриенко",
+    "startSec": 48
+  },
+  "2020-rakhim-fendi": {
+    "videoId": "YqX2rUH7G28",
+    "title": "Rakhim - Fendi (Official Music Video)",
+    "channel": "Rakhim",
+    "startSec": 58
+  },
+  "2020-dabro-yunost": {
+    "videoId": "aqsgyOhrRMY",
+    "title": "Dabro - Юность (Official video)",
+    "channel": "Группа Dabro / Дабро",
+    "startSec": 65
+  },
+  "2020-the-limba-xo": {
+    "videoId": "C3UV02D8W5A",
+    "title": "The Limba & Andro - X.O (Mood video)",
+    "channel": "The Limba",
+    "startSec": 79
+  },
+  "2020-little-big-uno": {
+    "videoId": "L_dWvTCdDQ4",
+    "title": "Little Big - Uno - Russia 🇷🇺 - Official Music Video - Eurovision 2020",
+    "channel": "Eurovision Song Contest",
+    "startSec": 43,
+    "backups": [
+      {
+        "videoId": "ZQTd8_838Oc",
+        "title": "UNO",
+        "channel": "Little Big - Topic",
+        "startSec": 33
+      }
+    ]
+  },
+  "2021-go-a-shum": {
+    "videoId": "U7-dxzp6Jvs",
+    "title": "Go_A - SHUM - Ukraine 🇺🇦 Official Music Video - Eurovision 2021",
+    "channel": "Eurovision Song Contest",
+    "startSec": 53
+  },
+  "2021-big-baby-tape-kizaru-bandana": {
+    "videoId": "vfFEXUksSGY",
+    "title": "99 Problems",
+    "channel": "Big Baby Tape - Topic",
+    "startSec": 54
+  },
+  "2021-miyagi-andy-panda-patron": {
+    "videoId": "Zv5Kj6kyRgY",
+    "title": "Miyagi & Andy Panda - Патрон (Official Video)",
+    "channel": "Hajime",
+    "startSec": 42
+  },
+  "2021-hammali-navai-ptichka": {
+    "videoId": "x105Z3X-NK0",
+    "title": "HammAli & Navai - Птичка (Премьера клипа)",
+    "channel": "HammAli & Navai",
+    "startSec": 46
+  },
+  "2021-artik-asti-isterichka": {
+    "videoId": "86M00G0jfy0",
+    "title": "Artik & Asti - Истеричка (Official Video)",
+    "channel": "SELF MADE MUSIC",
+    "startSec": 44
+  },
   "2021-lyusya-chebotina-solntse-monako": {
     "videoId": "sfd2xj9xtN0",
-    "fallbackVideoIds": [],
     "title": "Люся Чеботина - Солнце Монако (ПРЕМЬЕРА КЛИПА)",
     "channel": "ЛЮСЯ ЧЕБОТИНА",
     "startSec": 45
   },
   "2021-slava-marlow-ty-gorish-kak-ogon": {
     "videoId": "oqls_8L9R28",
-    "fallbackVideoIds": [],
     "title": "SLAVA MARLOW - Ты Горишь Как Огонь (ПРЕМЬЕРА КЛИПА)",
     "channel": "SLAVA MARLOW",
     "startSec": 32
   },
+  "2021-og-buda-bandit": {
+    "videoId": "xQv4JsaBeTo",
+    "title": "OG Buda - Бандит",
+    "channel": "OG BUDA",
+    "startSec": 43
+  },
+  "2021-oxxxymiron-kto-ubil-marka": {
+    "videoId": "q92DWs1MwRA",
+    "title": "OXXXYMIRON — КТО УБИЛ МАРКА?",
+    "channel": "oxxxymironofficial",
+    "startSec": 42
+  },
+  "2021-galibri-mavik-federiko-fellini": {
+    "videoId": "NltqAVF03pc",
+    "title": "Федерико Феллини",
+    "channel": "Galibri & Mavik - Topic",
+    "startSec": 38
+  },
+  "2022-kalush-stefania": {
+    "videoId": "Z8Z51no1TD0",
+    "title": "Kalush Orchestra - Stefania (Official Video Eurovision 2022)",
+    "channel": "Kalush Orchestra",
+    "startSec": 39
+  },
+  "2022-anna-asti-po-baram": {
+    "videoId": "Cf2ASJCa_Iw",
+    "title": "ANNA ASTI - По барам (Премьера клипа 2022)",
+    "channel": "ANNA ASTI",
+    "startSec": 47
+  },
   "2022-gayazovs-malinovaya-lada": {
     "videoId": "TvEkldfa3T0",
-    "fallbackVideoIds": [
-      "1kk8LEJUUEU"
-    ],
     "title": "GAYAZOV$ BROTHER$ — МАЛИНОВАЯ ЛАДА (ПРЕМЬЕРА КЛИПА 2021)",
     "channel": "WOW TV",
     "startSec": 40
   },
-  "2022-jony-titry": {
-    "videoId": "9Jr2dCEMxis",
-    "fallbackVideoIds": [],
-    "title": "JONY - Титры",
-    "channel": "JONY",
-    "startSec": 28
-  },
   "2022-markul-strely": {
     "videoId": "h2MfDmyBFt8",
-    "fallbackVideoIds": [],
-    "title": "MARKUL, Тося Чайкина — Стрелы (Премьера клипа, 2022)",
+    "title": "MARKUL, Тося Чайкина — Стрелы (Премьера клипа, 2022)",
     "channel": "MARKUL",
     "startSec": 37
   },
+  "2022-instasamka-za-dengi-da": {
+    "videoId": "rn-fGxWlnhM",
+    "title": "INSTASAMKA - ЗА ДЕНЬГИ ДА (Премьера клипа, 2023, prod. realmoneyken)",
+    "channel": "INSTASAMKA",
+    "startSec": 40
+  },
   "2022-parfeniuk-provela-ekskursiyu": {
     "videoId": "T6h3Fp6FpQE",
-    "fallbackVideoIds": [
-      "7XSxMozkpsA"
-    ],
     "title": "PARFENIUK – Провела екскурсію 2.0 (Official video)",
     "channel": "PARFENIUK",
     "startSec": 31
   },
+  "2022-miyagi-endshpil-silhouette": {
+    "videoId": "e_atyw0IDqg",
+    "title": "Miyagi & Эндшпиль - Silhouette (Official Video)",
+    "channel": "Hajime",
+    "startSec": 91
+  },
+  "2022-xolidayboy-moya-huliganka": {
+    "videoId": "u-gaETffwYM",
+    "title": "XOLIDAYBOY - Моя Хулиганка (Official Video)",
+    "channel": "XOLIDAYBOY",
+    "startSec": 34
+  },
+  "2022-sadsvit-kaseta": {
+    "videoId": "EGLoIaHwKfE",
+    "title": "SadSvit - Касета (Cassette 2021)",
+    "channel": "SadSvit",
+    "startSec": 42
+  },
+  "2022-jony-titry": {
+    "videoId": "9Jr2dCEMxis",
+    "title": "JONY - Титры",
+    "channel": "JONY ",
+    "startSec": 28
+  },
+  "2023-aiyel-pyyala": {
+    "videoId": "tE_7HeBZgYE",
+    "title": "АИГЕЛ – Пыяла («Пыяла») // AIGEL – Piyala (Piyala, 2020) [Tatar | English | Russian subtitles]",
+    "channel": "АИГЕЛ AIGEL",
+    "startSec": 37
+  },
+  "2023-anna-asti-tsaritsa": {
+    "videoId": "d8-3ffuTTZ8",
+    "title": "ANNA ASTI - ЦАРИЦА ( Премьера клипа 2023 )",
+    "channel": "ANNA ASTI",
+    "startSec": 46
+  },
+  "2023-klavdia-petrivna-znaydy-mene": {
+    "videoId": "82YXySmzq9k",
+    "title": "Klavdia Petrivna — Знайди мене",
+    "channel": "Klavdia Petrivna",
+    "startSec": 43
+  },
   "2023-avg-ya-plachu": {
     "videoId": "aOLXZOc2iwk",
-    "fallbackVideoIds": [],
     "title": "A.V.G - Я плачу (Mood Video)",
     "channel": "GOLDEN SOUND",
     "startSec": 18
   },
+  "2023-yak-tak-pohliad": {
+    "videoId": "WHQygkIG8xs",
+    "title": "YAKTAK feat. SOBOL - Погляд",
+    "channel": "YAKTAK",
+    "startSec": 46
+  },
+  "2023-friendly-thug-52-ngg-legit-check": {
+    "videoId": "mKdmtbkYBaA",
+    "title": "Legit Check",
+    "channel": "FRIENDLY THUG 52 NGG - Topic",
+    "startSec": 33
+  },
+  "2023-moya-mishel-zima-v-serdtse": {
+    "videoId": "9PQ_Ny-Hnag",
+    "title": "Как снимали клип Моя Мишель - «Зима в сердце»",
+    "channel": "Моя Мишель",
+    "startSec": 33
+  },
+  "2023-basta-moya-igra-23": {
+    "videoId": "DeuBXrjv_V4",
+    "title": "XOLIDAYBOY - Пожары (Official Video)",
+    "channel": "XOLIDAYBOY",
+    "startSec": 53
+  },
   "2023-kravts-gio-pika-gde-proshla-ty": {
     "videoId": "BxsuSnWUEHw",
-    "fallbackVideoIds": [
-      "I6dXiJ8r5jM"
-    ],
     "title": "Кравц, Гио Пика - Где прошла ты (Official audio 2023)",
     "channel": "Кравц",
     "startSec": 22
   },
+  "2023-kombayn-komnata-kultury": {
+    "videoId": "OMC7yyCC9Zk",
+    "title": "Комната культуры - Поезда | «Посмотри на музыку»",
+    "channel": "Комната культуры",
+    "startSec": 53
+  },
+  "2024-alyona-alyona-jerry-heil-teresa-maria": {
+    "videoId": "k_8cNbF8FLI",
+    "title": "alyona alyona & Jerry Heil - Teresa & Maria | Ukraine 🇺🇦 | Official Music Video | Eurovision 2024",
+    "channel": "Eurovision Song Contest",
+    "startSec": 51
+  },
+  "2024-klavdia-petrivna-ya-shchaslyva": {
+    "videoId": "3Rk6jQhLqiM",
+    "title": "Klavdia Petrivna — Я тобі брехала",
+    "channel": "Klavdia Petrivna",
+    "startSec": 40
+  },
+  "2024-artem-pivovarov-klavdia-baraban": {
+    "videoId": "6_g1OBNtCiY",
+    "title": "Артем Пивоваров х Klavdia Petrivna - Барабан",
+    "channel": "Artem Pivovarov",
+    "startSec": 37
+  },
   "2024-jakone-kiliana-asfalt": {
     "videoId": "1ll3FvVk6BA",
-    "fallbackVideoIds": [],
     "title": "Jakone, Kiliana - Асфальт (Mood Video)",
     "channel": "GOLDEN SOUND",
     "startSec": 48
   },
-  "2024-maks-barskih-zorepad": {
-    "videoId": "2e8nnqNXfMc",
-    "fallbackVideoIds": [],
-    "title": "Max Barskih — Зорепад [Lyric video]",
-    "channel": "Max Barskih",
-    "startSec": 57
-  },
   "2024-wallem-harizma": {
     "videoId": "fsiXx2Lpu1w",
-    "fallbackVideoIds": [],
     "title": "Wallem - Харизма (Official Video, 2024)",
     "channel": "Wallem",
     "startSec": 28
   },
+  "2024-bearwolf-godzilla": {
+    "videoId": "hywptyoNpAs",
+    "title": "Bearwolf - GODZILLA (mood video)",
+    "channel": "Valeriya_Bearwolf",
+    "startSec": 29
+  },
+  "2024-alblak-52-nice-to-meet-you": {
+    "videoId": "ZzxkzTGhz8Y",
+    "title": "ALBLAK 52 — Nice To Meet You",
+    "channel": "ALBLAK 52",
+    "startSec": 39
+  },
+  "2024-dorofeeva-hartbit": {
+    "videoId": "Lwdg7IiYKQg",
+    "title": "DOROFEEVA - Хартбіт (Official Music Video)",
+    "channel": "DOROFEEVA",
+    "startSec": 43
+  },
+  "2024-maks-barskih-zorepad": {
+    "videoId": "2e8nnqNXfMc",
+    "title": "Max Barskih  — Зорепад [Lyric video]",
+    "channel": "Max Barskih",
+    "startSec": 57
+  },
+  "2024-mona-navika": {
+    "videoId": "IDJ4wiBU8cU",
+    "title": "Три дня дождя, MONA — Прощание (melancholia, Album 2023)",
+    "channel": "Три дня дождя",
+    "startSec": 62
+  },
+  "2025-homay-ay-yola": {
+    "videoId": "V88rmlzIp5k",
+    "title": "AY YOLA - Homay (Premiere 2025. Official music video / Премьера 2025. Официальный клип)",
+    "channel": "AY YOLA ",
+    "startSec": 31
+  },
+  "2025-ziferblat-bird-of-pray": {
+    "videoId": "OJ1x2aiL7ks",
+    "title": "Ziferblat - Bird of Pray | Ukraine 🇺🇦 | Official Music Video | #Eurovision2025",
+    "channel": "Eurovision Song Contest",
+    "startSec": 53
+  },
+  "2025-parfeniuk-vrubay": {
+    "videoId": "8M9p8fiJ-o8",
+    "title": "PARFENIUK - Врубай (Official video)",
+    "channel": "PARFENIUK",
+    "startSec": 37
+  },
+  "2025-betsy-sigma-boy": {
+    "videoId": "ueNY30Cs8Lk",
+    "title": "Betsy, Мария Янковская – Sigma Boy (Official Music Video)",
+    "channel": "Бэтси Girl",
+    "startSec": 31
+  },
+  "2025-dzhigan-hudi": {
+    "videoId": "A6yOGCCU3dE",
+    "title": "Джиган, Artik & Asti, NILETTO - Худи (ПРЕМЬЕРА КЛИПА 2024)",
+    "channel": "Heartfelt Songs",
+    "startSec": 44
+  },
+  "2025-dorofeeva-a-ya-vse-plakala": {
+    "videoId": "hkXsoPZVvFE",
+    "title": "DOROFEEVA ft. LEBIGA - А я все плакала (Official Music Video)",
+    "channel": "DOROFEEVA",
+    "startSec": 44
+  },
+  "2025-klavdia-petrivna-ya-shchaslyva-25": {
+    "videoId": "5NdY00-Xc6M",
+    "title": "Klavdia Petrivna — Я щаслива (Лікарі кажуть)",
+    "channel": "Klavdia Petrivna",
+    "startSec": 39
+  },
+  "2025-shumei-bureviyamy": {
+    "videoId": "UU5ZSrR8FV4",
+    "title": "SHUMEI x ZLATA OGNEVICH - Буревіями (Official Music Video)",
+    "channel": "SHUMEI ",
+    "startSec": 46
+  },
+  "2025-monatik-a-shcho": {
+    "videoId": "3MrTQz8Q-nY",
+    "title": "MONATIK — А що? (Official video)",
+    "channel": "MONATIK",
+    "startSec": 44
+  },
   "2025-drevo-smarahdove-nebo": {
     "videoId": "PvVsdj5hE_0",
-    "fallbackVideoIds": [],
     "title": "DREVO - СМАРАГДОВЕ НЕБО",
     "channel": "DREVO",
     "startSec": 40
+  },
+  "2026-yaktak-endorfin": {
+    "videoId": "7p5hbZi3OKI",
+    "title": "YAKTAK - Ендорфін",
+    "channel": "YAKTAK",
+    "startSec": 44
+  },
+  "2026-dorofeeva-nitrohlitseryn": {
+    "videoId": "icwCJa2EYKU",
+    "title": "DOROFEEVA - Нітрогліцерин (Official Dance Video)",
+    "channel": "DOROFEEVA",
+    "startSec": 38
+  },
+  "2026-anna-asti-topit": {
+    "videoId": "6cYfrYngRRI",
+    "title": "Топит",
+    "channel": "ANNA ASTI - Topic",
+    "startSec": 52
+  },
+  "2026-zivert-egoistka": {
+    "videoId": "1LAZR3gK_uw",
+    "title": "Zivert - Эгоистка | Премьера клипа",
+    "channel": "Zivert",
+    "startSec": 42
+  },
+  "2026-skriptonit-tsepi": {
+    "videoId": "Ikhdq26l7Xk",
+    "title": "Цепи",
+    "channel": "Skryptonite - Topic",
+    "startSec": 33
+  },
+  "2026-tri-dnya-dozhdya-otpuskay": {
+    "videoId": "5jGhAD7UWT4",
+    "title": "Три дня дождя - Отпускай",
+    "channel": "Три дня дождя",
+    "startSec": 52
+  },
+  "2026-basta-na-zare": {
+    "videoId": "5kfPCxXZPdA",
+    "title": "Баста - На заре («Альянс» Cover)",
+    "channel": "GAZ LIVE",
+    "startSec": 48
+  },
+  "2026-miyagi-polovina-moya": {
+    "videoId": "kC14VaC--vQ",
+    "title": "MiyaGi & Эндшпиль   Половина моя  Official Video",
+    "channel": "MiyaGi [Λ S Λ T Λ] Эндшпиль",
+    "startSec": 44
+  },
+  "2026-t-fest-vremya-igrat": {
+    "videoId": "S1iMSXcNyBw",
+    "title": "Время играть",
+    "channel": "T-Fest - Topic",
+    "startSec": 29
+  },
+  "2026-artem-pivovarov-ochi": {
+    "videoId": "YXHFciW4eys",
+    "title": "Артем Пивоваров х Quest Pistols - Очі",
+    "channel": "Artem Pivovarov",
+    "startSec": 44
   }
 }

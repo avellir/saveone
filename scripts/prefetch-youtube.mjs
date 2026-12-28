@@ -1,8 +1,6 @@
 #!/usr/bin/env node
 /**
- * Pre-resolves official embeddable YouTube video IDs (preferring studio Topic /
- * Official Audio uploads so chorusStartSec aligns accurately) into
- * src/data/youtubeMap.json.
+ * Adds missing official music videos or studio recordings to youtubeMap.json.
  *
  * Usage:
  *   node scripts/prefetch-youtube.mjs                # all 370 songs
@@ -10,14 +8,10 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { scoreVideo } from "../src/lib/youtubePolicy.mjs";
 
 const CATALOG_PATH = path.join(process.cwd(), "src", "data", "catalog.ts");
 const OUT_PATH = path.join(process.cwd(), "src", "data", "youtubeMap.json");
-
-const LIVE_OR_BAD_RE =
-  /(?:^|[\s([\-–—.,!|])(live|лайв|концерт|concert|выступление|выступ|песня\s*[-–]?\s*\d{2,4}|песня года|голубой огон|новогодн|фестиваль|нашествие|олимпийск|лужники|юбилейн|15 лет|20 лет|25 лет|30 лет|акустик|acoustic|unplugged|квартирник|авторадио|эфир|дискотека\s*\d{2}|легенды ретро|супердискотека|телевидени|советском тв|ремастер|karaoke|караоке|instrumental|минус|минусовк|cover|кавер|slowed|sped up|nightcore|8d|reverb|1 hour|10 hours|reaction|реакция|tutorial|разбор|аккорды|guitar lesson|piano|ringtone|remix|ремикс|пародия|parody)(?:$|[\s)\]\-–—.,!|])/i;
-const GOOD_STUDIO_RE =
-  /\b(topic|official audio|audio|премьера трека|official music video|official video|официальный клип|официальное аудио|клип|lyric)\b/i;
 
 function parseCatalog() {
   const src = fs.readFileSync(CATALOG_PATH, "utf8");
@@ -54,26 +48,11 @@ async function checkEmbeddable(videoId) {
   }
 }
 
-function scoreVideo(song, title, channel) {
-  const combined = `${title} ${channel}`.toLowerCase();
-  if (LIVE_OR_BAD_RE.test(combined) && !LIVE_OR_BAD_RE.test(song.title)) {
-    return -100;
-  }
-  const cleanTitle = song.title.replace(/\s*\([^)]*\)\s*/g, " ").trim().toLowerCase();
-  const cleanArtist = song.artist.split(/\b(?:feat\.?|ft\.?|&|,|и)\b/i)[0].trim().toLowerCase();
-  let score = 0;
-  if (cleanTitle && combined.includes(cleanTitle)) score += 45;
-  if (cleanArtist && combined.includes(cleanArtist)) score += 35;
-  if (channel.toLowerCase().endsWith("- topic")) score += 45;
-  else if (GOOD_STUDIO_RE.test(combined)) score += 22;
-  return score;
-}
-
 async function resolveOne(song) {
   const cleanArtist = song.artist.split(/\b(?:feat\.?|ft\.?|&|,|и)\b/i)[0].trim();
   const cleanTitle = song.title.replace(/\s*\([^)]*\)\s*/g, " ").trim();
   const queries = [
-    `${cleanArtist} ${cleanTitle} "Provided to YouTube"`,
+    `${cleanArtist} ${cleanTitle} официальный клип`,
     `${cleanArtist} ${cleanTitle} official audio`,
     `${cleanArtist} ${cleanTitle} studio`,
   ];
@@ -103,8 +82,8 @@ async function resolveOne(song) {
       seen.add(id);
       const oe = await checkEmbeddable(id);
       if (!oe) continue;
-      const score = scoreVideo(song, oe.title, oe.author_name);
-      if (score >= 25) {
+      const score = scoreVideo(song, { videoId: id, title: oe.title, channel: oe.author_name });
+      if (score >= 60) {
         scored.push({ videoId: id, title: oe.title, channel: oe.author_name, score });
       }
       if (scored.length >= 3 && scored.some((c) => c.score >= 85)) break;
@@ -116,7 +95,6 @@ async function resolveOne(song) {
   scored.sort((a, b) => b.score - a.score);
   return {
     videoId: scored[0].videoId,
-    fallbackVideoIds: scored.slice(1, 3).map((s) => s.videoId),
     title: scored[0].title,
     channel: scored[0].channel,
     startSec: song.chorusStartSec,

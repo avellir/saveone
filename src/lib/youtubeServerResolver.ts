@@ -1,25 +1,8 @@
 import { getSongById } from "@/data/catalog";
-import youtubeMapRaw from "@/data/youtubeMap.json";
+import { curatedVideo, type ResolvedYouTubeVideo } from "./youtubeCatalog";
+import { scoreVideo, hookTime } from "./youtubePolicy.mjs";
+export type { ResolvedYouTubeVideo } from "./youtubeCatalog";
 import type { Song } from "@/types/game";
-
-export interface ResolvedYouTubeVideo {
-  songId: string;
-  videoId: string;
-  fallbackVideoIds: string[];
-  title: string;
-  channel: string;
-  startSec: number;
-}
-
-interface PreResolvedYouTubeEntry {
-  videoId: string;
-  fallbackVideoIds?: string[];
-  title?: string;
-  channel?: string;
-  startSec?: number;
-}
-
-const PRE_RESOLVED_YT = youtubeMapRaw as Record<string, PreResolvedYouTubeEntry>;
 
 const YT_CACHE_TTL_MS = 12 * 60 * 60 * 1000;
 const YT_MISS_TTL_MS = 10 * 60 * 1000;
@@ -33,15 +16,6 @@ interface CacheEntry {
 
 const ytCache = new Map<string, CacheEntry>();
 const ytInflight = new Map<string, Promise<ResolvedYouTubeVideo | null>>();
-
-const LIVE_OR_BAD_RE =
-  /(?:^|[\s([\-–—.,!|@])(live|лайв|концерт|concert|выступление|выступ|песня\s*[-–]?\s*\d{2,4}|песня года|голубой огон|новогодн|фестиваль|нашествие|олимпийск|лужники|юбилейн|15 лет|20 лет|25 лет|30 лет|акустик|acoustic|unplugged|квартирник|авторадио|эфир|дискотека\s*\d{2}|легенды ретро|супердискотека|телевидени|советском тв|ремастер|ретромикс|karaoke|караоке|instrumental|минус|минусовк|cover|кавер|ai cover|нейросет|suno|remake|ремейк|новая версия|slowed|sped up|nightcore|8d|reverb|1 hour|10 hours|reaction|реакция|tutorial|разбор|аккорды|guitar lesson|piano|ringtone|remix|ремикс|пародия|parody|хитзахитом|хит за хитом|суперхит 90)(?:$|[\s)\]\-–—.,!|])/i;
-
-const GOOD_STUDIO_RE =
-  /\b(topic|official audio|audio|премьера трека|official music video|official video|официальный клип|официальное аудио|клип|lyric)\b/i;
-
-const OFFICIAL_LABEL_RE =
-  /(starpro|первое музыкальное|navigator records|velvet music|soyuz music|мистерия звука|медиатека джем|джем|warner music|sony music|universal music|meloman|ellotv|ello|black star|gazgolder|monolit|студия союз)/i;
 
 async function fetchTextWithTimeout(url: string): Promise<string | null> {
   const controller = new AbortController();
@@ -93,32 +67,6 @@ async function checkEmbeddable(videoId: string): Promise<OEmbedResult | null> {
   } finally {
     clearTimeout(timer);
   }
-}
-
-function scoreVideo(song: Song, title: string, channel: string): number {
-  const combined = `${title} ${channel}`.toLowerCase();
-  const channelLower = channel.toLowerCase();
-
-  if (LIVE_OR_BAD_RE.test(combined) && !LIVE_OR_BAD_RE.test(song.title)) {
-    return -100;
-  }
-
-  const cleanTitle = song.title.replace(/\s*\([^)]*\)\s*/g, " ").trim().toLowerCase();
-  const cleanArtist = song.artist
-    .split(/\b(?:feat\.?|ft\.?|&|,|и)\b/i)[0]
-    .trim()
-    .toLowerCase();
-
-  let score = 0;
-  if (cleanTitle && combined.includes(cleanTitle)) score += 45;
-  if (cleanArtist && combined.includes(cleanArtist)) score += 35;
-
-  if (channelLower.endsWith("- topic")) score += 55;
-  else if (cleanArtist && channelLower.includes(cleanArtist)) score += 42;
-  else if (OFFICIAL_LABEL_RE.test(channelLower)) score += 30;
-  else if (GOOD_STUDIO_RE.test(combined)) score += 15;
-
-  return score;
 }
 
 async function extractCandidateIdsViaDataApi(query: string): Promise<string[] | null> {
@@ -200,11 +148,6 @@ async function extractCandidateIds(query: string): Promise<string[]> {
   return Array.from(new Set(matches)).slice(0, 6);
 }
 
-/**
- * Queries YouTube's crowd-sourced "Most Replayed" heatmap via youtubei/v1/next
- * and picks the peak intensity timestamp in the middle of the song (14%..74%),
- * backing up 2s so playback lands right on the start of the legendary chorus!
- */
 async function detectMostReplayedHookSec(
   videoId: string,
   fallbackSec: number
@@ -259,21 +202,7 @@ async function detectMostReplayedHookSec(
       score: Number(m[3]),
     }));
 
-    const totalSec = markers[markers.length - 1]?.startSec ?? 0;
-    if (totalSec < 60) return fallbackSec;
-
-    // Ignore 0:00 intro peak and final outro; pick peak replay intensity in [14%..74%]
-    const minSec = Math.max(22, Math.round(totalSec * 0.14));
-    const maxSec = Math.round(totalSec * 0.74);
-    const candidates = markers.filter(
-      (m) => m.startSec >= minSec && m.startSec <= maxSec && m.score >= 0.35
-    );
-    if (candidates.length === 0) return fallbackSec;
-
-    candidates.sort((a, b) => b.score - a.score);
-    const peak = candidates[0];
-    // Back up 2 seconds so we catch the downbeat/first lyric of the chorus
-    return Math.max(18, peak.startSec - 2);
+    return hookTime(markers, fallbackSec);
   } catch {
     return fallbackSec;
   } finally {
@@ -291,8 +220,8 @@ async function searchYouTubeEmbeddable(
 
   // Fast 1-query studio lookup first; only issue fallback query if 0 valid studio matches
   const queries = [
+    `${cleanArtist} ${cleanTitle} официальный клип`,
     `${cleanArtist} ${cleanTitle} official audio`,
-    `${cleanArtist} ${cleanTitle}`,
   ];
 
   const scored: {
@@ -312,8 +241,8 @@ async function searchYouTubeEmbeddable(
     const oembeds = await Promise.all(ids.map((id) => checkEmbeddable(id)));
     for (const oe of oembeds) {
       if (!oe) continue;
-      const score = scoreVideo(song, oe.title, oe.author_name);
-      if (score >= 45) {
+      const score = scoreVideo(song, { videoId: oe.videoId, title: oe.title, channel: oe.author_name });
+      if (score >= 60) {
         scored.push({
           videoId: oe.videoId,
           title: oe.title,
@@ -338,7 +267,8 @@ async function searchYouTubeEmbeddable(
   return {
     songId: song.id,
     videoId: top.videoId,
-    fallbackVideoIds: scored.slice(1, 3).map((s) => s.videoId),
+    fallbackVideoIds: [],
+    fallbackStarts: {},
     title: top.title,
     channel: top.channel,
     startSec: hookStartSec,
@@ -351,17 +281,8 @@ export async function resolveYouTubeForSong(
   const song = getSongById(songId);
   if (!song) return null;
 
-  const pre = PRE_RESOLVED_YT[songId];
-  if (pre?.videoId) {
-    return {
-      songId,
-      videoId: pre.videoId,
-      fallbackVideoIds: pre.fallbackVideoIds ?? [],
-      title: pre.title ?? `${song.artist} — ${song.title}`,
-      channel: pre.channel ?? song.artist,
-      startSec: pre.startSec ?? song.chorusStartSec,
-    };
-  }
+  const pre = curatedVideo(songId);
+  if (pre) return pre;
 
   const now = Date.now();
   const cached = ytCache.get(songId);
