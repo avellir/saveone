@@ -1481,11 +1481,19 @@
     "channel": "Moon Records",
     "startSec": 85
   },
-  "2012-maks-korzh-gde-ya": {
-    "videoId": "WvpfvzgxGmI",
-    "title": "Макс Корж - Где я (official video)",
-    "channel": "Max Korzh",
-    "startSec": 38
+  "2012-vladi-sochinyay-mechty": {
+    "videoId": "3c09THxNmKA",
+    "title": "Влади — Сочиняй мечты (feat. Уля из Wow Band) (Official Video)",
+    "channel": "Каста",
+    "startSec": 61,
+    "backups": [
+      {
+        "videoId": "DQcIlDytBn8",
+        "title": "Сочиняй мечты",
+        "channel": "Каста - Topic",
+        "startSec": 50
+      }
+    ]
   },
   "2012-grigoriy-leps-samyy-luchshiy-den": {
     "videoId": "0g8c16O9htY",
@@ -1505,11 +1513,19 @@
     "channel": "StarPro",
     "startSec": 46
   },
-  "2012-nyusha-vospominanie": {
-    "videoId": "FOjSvcFjmlo",
-    "title": "NYUSHA / НЮША - Воспоминание (Official clip) HD",
-    "channel": "NYUSHA MUSIC",
-    "startSec": 57
+  "2012-5sta-family-vmeste-my": {
+    "videoId": "87qSqrGariI",
+    "title": "5sta Family - Вместе Мы",
+    "channel": "5sta Family",
+    "startSec": 47,
+    "backups": [
+      {
+        "videoId": "YCcHfAn2jas",
+        "title": "5sta Family - Вместе мы",
+        "channel": "ELLO",
+        "startSec": 47
+      }
+    ]
   },
   "2012-timati-leps-london": {
     "videoId": "djIAgcCnFmE",
@@ -1553,11 +1569,19 @@
     "channel": "Valentin Strykalo - Topic",
     "startSec": 30
   },
-  "2013-basta-chistyy-kayf": {
-    "videoId": "TrYDqioMU5M",
-    "title": "Баста - ЧК (Чистый Кайф)",
-    "channel": "GAZ LIVE",
-    "startSec": 48
+  "2013-pizza-oruzhie": {
+    "videoId": "LbLQm5taP0o",
+    "title": "ГРУППА ПИЦЦА - Оружие (Премьера! Официальный клип)",
+    "channel": "Группа PIZZA/Пицца",
+    "startSec": 34,
+    "backups": [
+      {
+        "videoId": "4Br7QbZCSpo",
+        "title": "Оружие",
+        "channel": "PIZZA - Topic",
+        "startSec": 33
+      }
+    ]
   },
   "2013-the-hardkiss-make-up": {
     "videoId": "ZJAYHQty9Gk",

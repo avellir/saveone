@@ -1004,6 +1004,11 @@
     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/55/aa/da/55aada9b-59b4-9b20-cf5e-91d6b576e906/mzaf_9279244402626791587.plus.aac.p.m4a",
     "source": "itunes"
   },
+  "2012-5sta-family-vmeste-my": {
+    "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d3/b6/6a/d3b66a4b-04d1-8497-8f48-c6cf508de4b2/0.jpg/600x600bb.jpg",
+    "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/de/7f/10/de7f10e8-df43-d982-4eef-4d7d61dc8ba8/mzaf_16568133505456904285.plus.aac.p.m4a",
+    "source": "itunes"
+  },
   "2012-grigoriy-leps-samyy-luchshiy-den": {
     "coverUrl": "https://cdn-images.dzcdn.net/images/cover/72eda3d897fdfaac88125ac76b7b9135/1000x1000-000000-80-0-0.jpg",
     "previewUrl": null,
@@ -1024,19 +1029,9 @@
     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5f/c2/bc/5fc2bca2-10c1-63ac-2b7d-ef421dbd8e11/mzaf_15385895606614701914.plus.aac.p.m4a",
     "source": "itunes"
   },
-  "2012-maks-korzh-gde-ya": {
-    "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/bc/8a/b7/bc8ab731-6bbf-748b-876b-d9ca9e894826/cover.jpg/600x600bb.jpg",
-    "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/95/5a/52/955a52d5-223a-7f7e-c1a9-4c880e6bce5a/mzaf_2249982244263580276.plus.aac.p.m4a",
-    "source": "itunes"
-  },
   "2012-maks-korzh-nebo-pomozhet-nam": {
     "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/bc/8a/b7/bc8ab731-6bbf-748b-876b-d9ca9e894826/cover.jpg/600x600bb.jpg",
     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/62/08/e3/6208e326-8405-0922-a359-bd02e4df10fa/mzaf_9772943987822868439.plus.aac.p.m4a",
-    "source": "itunes"
-  },
-  "2012-nyusha-vospominanie": {
-    "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/55/1e/54/551e540a-ec54-2775-fed1-0e44becf2f9e/cover.jpg/600x600bb.jpg",
-    "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/82/54/e7/8254e7bf-3af9-a97a-ded5-49bd60ff597b/mzaf_605321556547408657.plus.aac.p.m4a",
     "source": "itunes"
   },
   "2012-polina-gagarina-spektakl-okonchen": {
@@ -1049,9 +1044,9 @@
     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/67/09/4c/67094c6a-ee70-ea88-738b-ba33649a39da/mzaf_3341062402817965217.plus.aac.p.m4a",
     "source": "itunes"
   },
-  "2013-basta-chistyy-kayf": {
-    "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b9/77/8c/b9778cfc-d904-1597-066e-fde88775a0a1/cover.jpg/600x600bb.jpg",
-    "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c1/ec/85/c1ec85a8-0a31-e540-aa74-5d01854d6786/mzaf_1347679318192354632.plus.aac.p.m4a",
+  "2012-vladi-sochinyay-mechty": {
+    "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5c/d5/81/5cd581b6-6634-17b6-20bd-30725174342d/3616405802872_cover.jpg/600x600bb.jpg",
+    "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b0/4d/94/b04d94b0-a28e-535e-19b3-f926b1dc9841/mzaf_16150259678421882052.plus.aac.p.m4a",
     "source": "itunes"
   },
   "2013-egor-kreed-samaya-samaya-early": {
@@ -1082,6 +1077,11 @@
   "2013-okean-elzy-obiymy": {
     "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/ac/69/a2/ac69a2ad-f756-5ae9-5e47-b1a98b51efaa/mzm.zaxhhvyc.jpg/600x600bb.jpg",
     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/49/08/de/4908de11-0fb4-6d1e-a089-db004e4ff678/mzaf_12803258068509752850.plus.aac.p.m4a",
+    "source": "itunes"
+  },
+  "2013-pizza-oruzhie": {
+    "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/db/3e/2c/db3e2c7c-571f-99e6-6e33-81c6181c2a4f/img.jpg/600x600bb.jpg",
+    "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6c/00/6d/6c006d30-c2e3-d493-04da-917a7480e77f/mzaf_2444055406837368803.plus.aac.p.m4a",
     "source": "itunes"
   },
   "2013-serebro-malo-tebya": {
