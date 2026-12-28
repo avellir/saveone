@@ -427,11 +427,19 @@
     "channel": "группа Блестящие - официальный канал",
     "startSec": 44
   },
-  "1996-el-kravchuk-nichogo-ne-boyus": {
-    "videoId": "tEJoYtR2vvQ",
-    "title": "EL Кравчук — Доля (Official video) (1997)",
-    "channel": "EL Кравчук",
-    "startSec": 179
+  "1996-agata-kristi-dva-korablya": {
+    "videoId": "wofNfRL29Ig",
+    "title": "Агата Кристи - Два корабля (1996, сл. и муз. Глеб Самойлов)",
+    "channel": "Агата Кристи",
+    "startSec": 78,
+    "backups": [
+      {
+        "videoId": "LIaJ0huGoZk",
+        "title": "Агата Кристи — Два корабля (Официальный клип / 1997)",
+        "channel": "Агата Кристи",
+        "startSec": 78
+      }
+    ]
   },
   "1996-maksim-fadeev-tantsy-na-steklah-early": {
     "videoId": "U8bfSNIASds",
@@ -439,11 +447,19 @@
     "channel": "МАКСИМ ФАДЕЕВ",
     "startSec": 75
   },
-  "1996-ruki-vverh-malysh": {
-    "videoId": "C3dnM1qoRmU",
-    "title": "Малыш",
-    "channel": "Ruki Vverh - Topic",
-    "startSec": 51
+  "1996-murat-nasyrov-malchik-hochet-v-tambov": {
+    "videoId": "i853cmySVq0",
+    "title": "Мальчик хочет в Тамбов",
+    "channel": "Мурат Насыров - Topic",
+    "startSec": 19,
+    "backups": [
+      {
+        "videoId": "MkSeISwUbV4",
+        "title": "Мальчик хочет в Тамбов",
+        "channel": "Мурат Насыров - Topic",
+        "startSec": 19
+      }
+    ]
   },
   "1997-mumiy-troll-vladivostok-2000": {
     "videoId": "nj5nuYYrZvg",
@@ -951,7 +967,15 @@
     "videoId": "DF6W1XD25Dc",
     "title": "Звери - До скорой встречи",
     "channel": "Группа Звери",
-    "startSec": 38
+    "startSec": 90,
+    "backups": [
+      {
+        "videoId": "sGg1Q1KEQgc",
+        "title": "До скорой встречи!",
+        "channel": "ZVERI - Topic",
+        "startSec": 36
+      }
+    ]
   },
   "2005-skryabin-lyudy-yak-korabli": {
     "videoId": "FWH7lRJ6mPw",

@@ -107,9 +107,9 @@ const RAW_BY_YEAR: Record<number, CompactSong[]> = {
     ["valeriy-meladze-samba-belogo-motylka", "Самба белого мотылька", "Валерий Меладзе", "GE", 48, 77],
     ["blestyashchie-tam-tolko-tam", "Там, только там", "Блестящие", "RU", 44, 30],
     ["nochnye-snaypery-31-vesna-early", "Асфальт", "Смысловые галлюцинации", "RU", 45, 12],
-    ["el-kravchuk-nichogo-ne-boyus", "Доля", "EL Кравчук", "UA", 42, 5],
+    ["agata-kristi-dva-korablya", "Два корабля", "Агата Кристи", "RU", 78, 98],
     ["maksim-fadeev-tantsy-na-steklah-early", "Беги по небу", "Максим Фадеев", "RU", 50, 19],
-    ["ruki-vverh-malysh", "Малыш", "Руки Вверх!", "RU", 42, 210],
+    ["murat-nasyrov-malchik-hochet-v-tambov", "Мальчик хочет в Тамбов", "Мурат Насыров", "KZ", 19, 117],
   ],
   1997: [
     ["mumiy-troll-vladivostok-2000", "Владивосток 2000", "Мумий Тролль", "RU", 44, 214],
@@ -209,7 +209,7 @@ const RAW_BY_YEAR: Record<number, CompactSong[]> = {
   ],
   2005: [
     ["okean-elzy-bez-boyu", "Без бою", "Океан Ельзи", "UA", 46, 84],
-    ["zveri-do-skoroy-vstrechi", "До скорой встречи", "Звери", "RU", 44, 156],
+    ["zveri-do-skoroy-vstrechi", "До скорой встречи", "Звери", "RU", 36, 156],
     ["skryabin-lyudy-yak-korabli", "Люди, як кораблі", "Скрябін", "UA", 48, 41],
     ["uma2rman-nochnoy-dozor", "Проститься", "Uma2rman", "RU", 50, 73],
     ["gorod-312-ostanus", "Останусь", "Город 312", "CIS", 48, 91],
